@@ -182,7 +182,7 @@ Acceptance:
 
 ### OCA-W4B — tokenizer-accurate, loss-aware retrieval
 
-Depends on W0B2 and existing W4. Deliver actual tokenizer adapter(s), task-conditioned ranker, scope extraction, per-ref cost accounting and omission audit.
+Depends on W0B2, existing W4 and the W7 golden-question corpus. Deliver actual tokenizer adapter(s), task-conditioned ranker, scope extraction, per-ref cost accounting and omission audit.
 
 Acceptance:
 - True tokenizer used when model/client profile is configured; byte estimate remains an explicitly labelled fallback.
@@ -192,7 +192,7 @@ Acceptance:
 
 ### OCA-W11B — expanded universal MCP/query surface and client handoff
 
-Depends on W0B2/W4/W11; domain joins expand as W15/W2/W10 become available. Implement the nine tools in section 3 over the same backend, with repo_ref auto-resolution, explicit SHA pinning, filters, pagination and health/freshness.
+Depends on W0B2/W4/W11; W15 temporal joins expand as W15/W2/W10 become available. Implement the nine tools in section 3 over the same backend, with repo_ref auto-resolution, explicit SHA pinning, filters, pagination and health/freshness.
 
 Acceptance:
 - MCP tools/list proves only the approved read-only surface.

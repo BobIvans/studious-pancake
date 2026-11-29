@@ -4,8 +4,8 @@
   "base_main_sha": "0a0c8ad9b58d866eab3e8dbac5e7b9d6c241fb54",
   "design_source": {
     "pr": 666,
-    "head": "68474f43",
-    "note": "final actualized #666 head (main 0a0c8ad9 merged + delivery crosswalk + review fixes); bb38a1fe retained as historical snapshot",
+    "head": "26b6196a",
+    "note": "final actualized #666 head (main 0a0c8ad9 merged + delivery crosswalk + review fixes incl. W4B/W11B dependency prose); 68474f43 and bb38a1fe retained as historical snapshots",
     "historical_snapshot_sha": "bb38a1fe"
   },
   "master_dependency_dag": {

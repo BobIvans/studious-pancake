@@ -1,0 +1,39 @@
+{
+  "schema": "studious.w4c.correction-round-receipt.v1",
+  "date": "2026-11-30",
+  "branch": "codex/oca-w4c-web3-strategy-intel-2026-11-22",
+  "final_head": "91282518",
+  "prior_head": "3ef0f9f8",
+  "correction_commit": {
+    "sha": "91282518",
+    "title": "fix(OCA-W4C): review-closure re-apply — MCP config_checksum passthrough + P3 branch/pagination tests",
+    "scope": "mcp_server.py (web3_data_trace inputSchema config_checksum property + handler passthrough); tests re-applied (generation-mismatch / zero-attribution INSUFFICIENT_EVIDENCE branches; pagination limit=0 / cursor=-1 ValueError)"
+  },
+  "fresh_review": {
+    "scope": "commit 91282518 only, plus regression hunt and security delta",
+    "items": {
+      "mcp_config_checksum_passthrough_chain": "PASS (schema line 184, handler line 257, web3_tools.py:74 forwards to build_diagnostics)",
+      "re_added_tests": "PASS (16 passed targeted)",
+      "regression_hunt": "PASS (120 passed / 3 failed = exactly the known pre-existing Windows-asyncio set on clean main)",
+      "allowlist": "PASS (exactly 11 TOOL_DEFINITIONS; all explicit count assertions green)",
+      "security_delta": "PASS (config_checksum = plain-string compare + dict echo only; constant SQL, no shell/format-string/network)",
+      "worktree_hygiene": "PASS (no fix_*.py scratch; only untracked artifacts/ runtime data)"
+    },
+    "new_findings": "none (no P0/P1/P2 introduced)",
+    "verdict": "READY"
+  },
+  "ci": {
+    "head": "91282518",
+    "result": "all checks green",
+    "previously_pending_now_pass": ["Repository verification", "pr357", "pr358"]
+  },
+  "safety": {
+    "live": "HARD_DENIED",
+    "sign_enabled": false,
+    "send_enabled": false,
+    "execution_authority": "NONE",
+    "merge_authority": "HUMAN_ONLY",
+    "merged": false
+  },
+  "related": {"design_pr": 666, "design_head_final": "26b6196a", "w4c_pr": 717}
+}

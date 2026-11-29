@@ -181,6 +181,7 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
                 "lender_ref": {"type": "string"},
                 "strategy_ref": {"type": "string"},
                 "target_ref": {"type": "string"},
+                "config_checksum": {"type": "string"},
             },
             "required": ["repo_sha", "action"],
         },
@@ -253,6 +254,7 @@ class McpServer:
             strategy_ref=args.get("strategy_ref"),
             target_ref=args.get("target_ref"),
             repo_root=self._plane.repo_root,
+            config_checksum=args.get("config_checksum"),
         )
 
     def _tool_graph_query(self, args: dict[str, Any]) -> dict[str, Any]:

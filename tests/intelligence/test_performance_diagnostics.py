@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import pytest
+
 from pathlib import Path
 
 from src.intelligence.performance_diagnostics import (
     STATUS_ASSOCIATED_STAGE,
     STATUS_CAUSALITY_SUPPORTED,
+    STATUS_INSUFFICIENT_EVIDENCE,
     STATUS_CAUSALITY_PROVEN,
     STATUS_LOW_SAMPLE,
     STATUS_OBSERVED_ANOMALY,
@@ -250,3 +253,68 @@ def test_no_cross_cohort_contamination(tmp_path: Path) -> None:
     assert STATUS_OBSERVED_ANOMALY not in alpha_statuses
     beta_statuses = {f["status"] for f in result_beta["sections"]["anomaly_candidates"]}
     assert STATUS_OBSERVED_ANOMALY in beta_statuses
+
+
+def test_generation_mismatch_and_zero_attribution_branches(tmp_path: Path) -> None:
+    """P3 coverage: both INSUFFICIENT_EVIDENCE branches exercised directly."""
+    adapter = default_vertical_adapter(tmp_path / "events.sqlite")
+    for index in range(2):
+        run_vertical(
+            adapter,
+            logical_opportunity_id=f"gen-a-{index}",
+            strategy_ref="strategy-gen",
+        )
+    # Zero-attributed: request a strategy that never captured anything.
+    result = build_diagnostics(
+        store=adapter._store,
+        repo_sha="0a0c8ad9b58d866eab3e8dbac5e7b9d6c241fb54",
+        config_checksum="vertical-config-v1",
+        strategy_ref="strategy-never-captured",
+    )
+    assert result["status"] == STATUS_INSUFFICIENT_EVIDENCE
+    assert result["cohort"]["attribution_status"] == "INSUFFICIENT_EVIDENCE"
+    # Generation mismatch: same strategy captured under a different generation.
+    mismatched = build_diagnostics(
+        store=adapter._store,
+        repo_sha="0a0c8ad9b58d866eab3e8dbac5e7b9d6c241fb54",
+        config_checksum="gen-other",
+        strategy_ref="strategy-gen",
+    )
+    assert mismatched["status"] == STATUS_INSUFFICIENT_EVIDENCE
+    assert mismatched["cohort"]["excluded_config_mismatch"] == 10
+
+
+def test_pagination_limit_validation(tmp_path: Path) -> None:
+    """P3 coverage: limit/cursor validation raises instead of looping."""
+    from src.intelligence.repo_graph.query_ops import domain_catalog, graph_query
+    from src.intelligence.repo_graph.service import resolve_repo_sha
+    from src.intelligence.repo_graph.graph_build import build_graph
+    from tests.intelligence.test_repo_graph import (
+        CONFIG_JSON,
+        CORE_PY,
+        TEST_PY,
+        UTIL_PY,
+        _commit_all,
+    )
+
+    repo = tmp_path / "repo"
+    (repo / "src" / "pkg").mkdir(parents=True, exist_ok=True)
+    (repo / "src" / "pkg" / "__init__.py").write_text("", encoding="utf-8")
+    (repo / "src" / "pkg" / "core.py").write_text(CORE_PY, encoding="utf-8")
+    (repo / "src" / "pkg" / "util.py").write_text(UTIL_PY, encoding="utf-8")
+    (repo / "tests").mkdir(exist_ok=True)
+    (repo / "tests" / "test_core.py").write_text(TEST_PY, encoding="utf-8")
+    (repo / "config").mkdir(exist_ok=True)
+    (repo / "config" / "app.json").write_text(CONFIG_JSON, encoding="utf-8")
+    import subprocess
+
+    subprocess.check_output(["git", "-C", str(repo), "init", "-q"])
+    _commit_all(repo, "v1")
+    sha = resolve_repo_sha(str(repo), "HEAD")
+    build_graph(repo, tmp_path / "state")
+    with pytest.raises(ValueError):
+        graph_query(str(tmp_path / "state"), sha, limit=0)
+    with pytest.raises(ValueError):
+        graph_query(str(tmp_path / "state"), sha, cursor=-1)
+    with pytest.raises(ValueError):
+        domain_catalog(str(tmp_path / "state"), sha, "provider", limit=0)

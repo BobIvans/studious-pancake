@@ -132,6 +132,7 @@ Revenue/ARR считать только по фактически оплачен
 ## 11. Канонические документы
 
 - `docs/roadmap/FAST_PAPER_PLUS_MASTER_AGGREGATION_EXECUTION_PLAN_RU_2026-12-02.md` — главный полный two-repo roadmap, FAST + aggregate Web3 scope and capital.
+- `docs/roadmap/CAPITAL_EFFICIENCY_AND_LENDER_READINESS_RU_2026-12-02.md` — current non-dilutive capital stack, EuroHPC free compute, LIAA/ALTUM eligibility checks, all-in debt cost, GPU utilization model and lender-ready evidence pack.
 - `docs/roadmap/MASTER_CONTEXT_CAPSULE_RU_2026-12-02.md` — эта короткая стартовая память.
 - `docs/roadmap/TOKEN_DEX_LAWFUL_ISSUANCE_AND_LIQUIDITY_DESIGN_RU_2026-12-02.md` — token classification, MiCA/CASP, lawful liquidity, DEX and flashloan guardrails.
 - `docs/roadmap/AI_INFERENCE_SALES_AGENT_AUDIT_AND_FLASHLOAN_SWARM_RU_2026-12-02.md` — AI inference sales, legal agent telemetry, training/distillation rights, safe swarm and flashloan completion gates.

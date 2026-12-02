@@ -70,7 +70,7 @@ Web3 research flow: allowed public source → identity/evidence → exact market
 Коммерческая проверка:
 1. Demo с воспроизводимым результатом.
 2. 3 оплаченных design-partner pilots.
-3. Повторяемый onboarding и метering.
+3. Повторяемый onboarding и metering.
 4. Renewal/annual contracts и доказанная gross margin.
 5. Только затем расширять команду, инфраструктуру и долг.
 
@@ -114,7 +114,7 @@ Revenue/ARR считать только по фактически оплачен
 - #717 — strategy/tool intelligence catalogue; #718 — readiness audit.
 - #719 — function/problem/tool index.
 - #720–#723 — voice intake, two-repo runbook, handoff and RepoIntel context work.
-- #724 — master aggregation, capital, funding and EU-US roadmap (Draft; this PR now also holds this capsule and the lawful token/DEX appendix).
+- #724 — master aggregation, capital, funding and EU-US roadmap (Draft; contains the roadmap, capsule and detailed addenda).
 
 Все статусы/SHAs должны быть обновлены перед новым dispatch: старые handoffs не являются актуальным baseline.
 
@@ -132,8 +132,9 @@ Revenue/ARR считать только по фактически оплачен
 ## 11. Канонические документы
 
 - `docs/roadmap/FAST_PAPER_PLUS_MASTER_AGGREGATION_EXECUTION_PLAN_RU_2026-12-02.md` — главный полный two-repo roadmap, FAST + aggregate Web3 scope and capital.
+- `docs/roadmap/MASTER_CONTEXT_CAPSULE_RU_2026-12-02.md` — эта короткая стартовая память.
 - `docs/roadmap/TOKEN_DEX_LAWFUL_ISSUANCE_AND_LIQUIDITY_DESIGN_RU_2026-12-02.md` — token classification, MiCA/CASP, lawful liquidity, DEX and flashloan guardrails.
-- Этот файл — короткий стартовый capsule; он ссылается на более полные документы и не заменяет их.
+- `docs/roadmap/AI_INFERENCE_SALES_AGENT_AUDIT_AND_FLASHLOAN_SWARM_RU_2026-12-02.md` — AI inference sales, legal agent telemetry, training/distillation rights, safe swarm and flashloan completion gates.
 
 **Unknowns to resolve:** наличие зарегистрированной SIA и её реальный NACE/деятельность; владелец IP и cap table; current AMD credit eligibility/provider terms; подтверждённая физическая MI300X; фактическая производительность; первый B2B customer; legal classification of any proposed token/DEX. Ни один из этих пунктов не считается установленным без документов.
 

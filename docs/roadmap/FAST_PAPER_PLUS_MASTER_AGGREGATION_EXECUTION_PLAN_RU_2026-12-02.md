@@ -1448,3 +1448,16 @@ The source-backed financial plan is in docs/roadmap/JAPAN_FIRST_CAPITAL_COLLATER
 - MI300X pricing examples, AMD credits and 2027 holiday promotions are tracked as estimates/credits; no GPU rental, API spending or auto-purchase is enabled.
 - Flashloan Arena consumes Studious data/replay fixtures and remains sender-free PAPER/SHADOW; no live signing or transaction.
 
+
+
+## 24. Krypton unified payment and agent spend rail
+
+Miniature Inference PR #21 now adds the complete design in docs/payments/KRYPTON_UNIFIED_FEE_ROUTER_AND_VOICE_SPEND_RU_2026-12-03.md (Miniature issue #31).
+
+- One EUR-denominated usage/budget view aggregates GPU/API/model, storage/network, gas, swaps/bridges, card/FX and tax where known. The owner ledger remains Miniature; Studious verifies exact on-chain payment receipts.
+- Voice commands are parsed to typed, editable SpendIntents with per-task and per-agent max spend, recipient, asset, chain, quote expiry, slippage and idempotency.
+- Use Kora on Solana, ERC-4337 Paymasters on compatible EVM smart accounts and x402 for API pay-per-call rather than inventing a new settlement protocol.
+- A sponsored fee is paid from a capped sponsor pool; it is not free at system level. Show gross cost, sponsor contribution and user payment separately.
+- V0 does not issue a KRYPTON coin or stablecoin. Internal usage units are non-transferable ledger entries, not a financial asset or redemption claim. Token issuance is deferred for legal classification and necessity.
+- Fiat/card rails remain with a licensed PSP/issuer; no stored PAN/CVV, no autonomous card creation.
+- No custody, signing, bridge, swap, FX execution, bank transfer, card provisioning or mainnet action. Docs/mock/read-only first; local/devnet/sandbox later.

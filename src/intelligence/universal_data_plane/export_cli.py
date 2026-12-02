@@ -137,7 +137,10 @@ def main(argv: list[str] | None = None) -> int:
             overwrite=args.overwrite,
         )
     except (ExportError, OSError, ValueError, KeyError) as exc:
-        print(json.dumps({"status": "BLOCKED", "error": str(exc)}, sort_keys=True), file=sys.stderr)
+        print(
+            json.dumps({"status": "BLOCKED", "error": str(exc)}, sort_keys=True),
+            file=sys.stderr,
+        )
         return 2
     print(json.dumps(receipt, sort_keys=True))
     return 0

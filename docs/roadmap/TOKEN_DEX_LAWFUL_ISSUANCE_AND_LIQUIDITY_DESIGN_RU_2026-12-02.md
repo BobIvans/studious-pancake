@@ -345,17 +345,22 @@ FinCEN's 2013 virtual-currency guidance distinguishes a user from an administrat
 
 That analysis is activity-specific. Before operating a token sale, swap interface, custody, payment rail, treasury desk or exchange-like service, obtain a U.S. federal BSA/FinCEN and state-by-state money-transmitter / virtual-currency licensing analysis. State securities, consumer-protection, privacy, sanctions, tax and unclaimed-property rules may apply separately. Do not infer that merely deploying a smart contract, using a DEX aggregator or taking payment in crypto removes the operator from the perimeter.
 
-### 10.3 Minors and the unverified Elon Musk story
+### 10.3 Minors and the Elon Musk / crypto stories
 
-The current source review did not establish a reliable public report that an Elon Musk child personally sold a cryptocurrency token in the United States. Do not repeat that as fact without the original source and transaction details.
+There are two different stories that should not be conflated:
 
-A minor's ability to own or receive digital assets is a different question from the minor's ability to open an exchange account, enter enforceable contracts, operate a business, or conduct a public token offering:
-- Major platform terms may require account holders to be adults. For example, Coinbase's U.S. User Agreement currently requires an individual account holder to be at least 18 and to use their own account, subject to the agreement's terms.
-- State law governs important questions of a minor's contractual capacity and custodial arrangements. UGMA/UTMA can permit a custodian to hold property for a minor; state law sets when control passes to the beneficiary. This is not a way to misstate the real account holder or evade platform age/KYC rules.
-- A parent/guardian acting as custodian or legal representative must have a valid state-law structure, preserve the child's beneficial ownership where applicable, follow the platform's actual rules and keep auditable records.
-- IRS treats digital assets as property for federal tax purposes. Sale or exchange may create reportable gain/loss; taxable transactions must be reported even if no information return is received. Filing responsibility and any special rules for a child's income require individual tax advice.
+- **MAX, November 11–12, 2026:** reporting describes an X account presenting itself as Saxon James Musk and pointing followers to a Solana token named MAX. The token launch and on-chain trading can be checked, but the account's real-world identity and whether Elon Musk's child personally created, controlled or sold the token remain unverified. A follow/unfollow relationship or a self-claimed bio is not identity proof. Treat this as an unverified attribution, not proof that a Musk child legally sold crypto.  
+- **QUANT, November 20, 2024:** The Block, The Verge and Decrypt reported that a teenager launched a Pump.fun token, sold a large holding during a livestream for roughly US$30,000, and then launched other meme coins. This is a separate story with no established connection to Elon Musk's family. Reporting that an on-chain sale occurred does not establish that the transaction complied with every applicable law or platform term.
 
-Do not use a child's account, identity or wallet as a nominee for an adult issuer/trader. Any minor-related creator sale, endorsement, compensation or commercial project needs separate child-protection, guardianship, advertising, tax, platform and securities review.
+A minor's ability to own or receive digital assets is different from the minor's ability to open an exchange account, enter enforceable contracts, operate a business, or conduct a public token offering:
+
+- **Exchange account:** Coinbase's U.S. User Agreement currently requires an individual account holder to be at least 18 and to use their own account, subject to the agreement's terms. A permissionless DEX transaction may be technically possible from a wallet without a centralized exchange account, but that does not make every related offer, sale, promotion or business activity lawful.
+- **Contract and custody:** state law governs a minor's contractual capacity, guardianship and custodial property. UGMA/UTMA may provide a custodial structure for eligible assets, but counsel must confirm the specific state's statute, asset type, control and transfer rules. Do not use a parent/guardian account as a false front or evade KYC/age terms.
+- **Token offering:** the SEC/CFTC March 17, 2026 interpretation classifies crypto assets into five broad categories, but also explains that an otherwise non-security crypto asset may be offered as part of an investment contract where the issuer's/promoter's representations and promises of essential managerial efforts lead purchasers reasonably to expect profits. The facts of the specific offer matter; a meme/utility label or minor issuer does not create an exemption.
+- **Money transmission:** FinCEN's 2013 guidance says that, in the described facts, a person who creates decentralized convertible virtual currency and sells units for real currency or its equivalent can be a money transmitter. That is a federal BSA analysis only; it is not a complete securities, state licensing, consumer-protection or tax opinion.
+- **Tax:** IRS treats digital assets as property for federal tax purposes. Sales/exchanges can create reportable gain/loss; special rules for a child's income and filing responsibility require tax advice.
+
+Do not use a child's account, identity or wallet as a nominee for an adult issuer/trader. Any minor-related creator sale, endorsement, compensation or commercial project needs separate U.S. securities, state contract/custody, child-protection, platform, BSA/AML and tax review. No story about a child making an on-chain sale should be used as a legal precedent.
 
 ### 10.4 Protect investors from dumps without controlling market prices
 
@@ -398,3 +403,10 @@ The first flashloan deliverable remains one evidence-backed, sender-free Solana 
 - U.S. Social Security Administration POMS — UTMA custodial property overview (regional policy reference; check governing state law): https://secure.ssa.gov/apps10/poms.nSf/lnx/0501120205CHI
 
 **U.S. status:** no token has been classified or offered, no U.S. purchaser has been solicited, no MSB/state licensing conclusion has been made, and no market-making or price-support action has been implemented. Obtain U.S. securities, BSA/AML, state licensing and tax counsel before any U.S. offer or regulated service.
+
+
+**Additional reporting references for the two separate stories:**
+- MAX / alleged Saxon Musk account, November 2026: https://www.kucoin.com/blog/in-max-meme-coin-crash-saxon-musk-rumors-on-chain-analysis (secondary reporting; explicitly says identity/involvement remains unverified).
+- Earlier MAX account report: https://coinpost.ai/en/topics/295940 (secondary reporting; no family confirmation).
+- QUANT teenager Pump.fun sale, November 20, 2024: https://www.theblock.co/news/ecosystems/2024-11-20-pump-fun-memecoin-rug-327395
+- Further QUANT report: https://www.theverge.com/2024/11/22/24303149/teen-streamer-dumped-quant-meme-coin-doxxed

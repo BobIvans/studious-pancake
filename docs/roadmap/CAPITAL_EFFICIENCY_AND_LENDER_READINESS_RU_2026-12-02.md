@@ -277,3 +277,122 @@ $1bn valuation нельзя получить из целевого TPS, числ
 - Bank of Japan — Market operations and interest rates: https://www.boj.or.jp/en/
 
 **No investment-management company or fund was formed, no fund was marketed, no investor money was collected, no portfolio/order was managed, and no debt/guarantee/FX hedge was requested by this document.**
+
+
+## 13. Кредитование под доли непубличной компании (private-share-backed lending)
+
+### 13.1 Сначала определить, чьи именно акции и кто заёмщик
+
+Это три разных сделки:
+1. **Founder personal loan:** физическое лицо закладывает принадлежащие ему акции/доли. Заёмщик — физлицо; деньги и долг не являются cash компании.
+2. **Parent/holding loan:** холдинговая компания закладывает принадлежащие ей акции дочерних компаний. Кредитор получает security interest над долями/акциями и, при дефолте, потенциально право enforcement.
+3. **Operating company loan:** компания заимствует под собственные активы, receivables, подписанные контракты, equipment или IP. Доля компании, которой владеет основатель, автоматически не принадлежит самой компании и не становится её залогом.
+
+Нельзя записывать личный share-backed loan как корпоративную выручку или свободный cash runway.
+
+### 13.2 Формула и реальный верхний предел
+
+Универсального максимума нет. Рабочая формула:
+
+Potential loan = max(0, independently accepted collateral value × lender advance rate − prior liens − reserves − fees)
+
+где:
+- independently accepted collateral value — не founder headline valuation, а оценка именно заложенного класса акций с учётом preference stack, dilution, transfer restrictions, customer/revenue health, cash runway, exit path and enforceability;
+- lender advance rate — решение конкретного specialist lender, не тариф, установленный законом;
+- из суммы вычитаются старшие залоги, расходы на legal/security/custody, reserves и FX/hedge costs.
+
+На дату проверки один specialist lending market source публикует лишь indicative private-share LTV около **15–25%** для early-stage/minority holdings и **25–40%** для established private companies with solid financials; более высокий advance рассматривается индивидуально. Это не универсальный рынок, не term sheet и не гарантированный диапазон. Другой share-backed lender прямо объясняет, что его стандартный Lombard продукт принимает только listed/free-trading shares, а unlisted private company shares — нет. Следовательно, у обычного банка реальный advance rate может быть **0%**.
+
+Практический пример только для арифметики: если независимый кредитор принимает заложенный пакет за €5m и письменно предлагает advance rate 20%, исходный gross ceiling будет €1m до старших залогов, комиссий и иных удержаний. Этот пример не является прогнозом для компании или offer.
+
+### 13.3 Что кредитор потребует
+
+- полный cap table fully diluted, share class, preference waterfall and shareholder agreement;
+- articles/bylaws, board/shareholder pledge consent, ROFR/pre-emption, transfer/encumbrance restrictions, change-of-control clauses;
+- audited financial statements, ARR/revenue quality, gross margin, cash runway, churn, customer concentration and signed contracts;
+- independent valuation and last funding round documents; explain why preferred round price is not necessarily fair value of founder ordinary shares;
+- shareholder/title chain, beneficial ownership, sanctions/AML, tax residence and source of wealth;
+- clear exit/secondary market/structured buyback scenario, enforcement mechanics and local perfection/registration of the pledge;
+- downside debt-service, margin call, forced-sale, dilution and insolvency analysis.
+
+A lender may take control-oriented covenants, board vetoes, negative pledge, personal guarantee, equity kicker or a repayment date linked to a liquidity event. These terms must be reflected in the economic cost; do not compare only headline interest.
+
+### 13.4 Maximum financing strategy
+
+Do not optimize for maximum debt against a forecast $1bn valuation. Sequence:
+1. Prove the value and transferability of the exact pledged shares.
+2. Obtain written pre-screen from specialist private-credit lenders in the jurisdiction where the shares are issued and held.
+3. Compare lender advance rate, all-in APR/IRR, fees, security perfection, margin calls and enforcement.
+4. First compare a loan against contracted receivables, cash flows, equipment or customer contracts; these may be more financeable than founder shares.
+5. Keep personal and company liabilities, accounts and ledgers separate.
+
+A $1bn target valuation, model token throughput, pending AMD credits, grant applications, TVL or unsigned LOIs are not collateral values.
+
+## 14. International company group: staged, not six simultaneous shell companies
+
+### 14.1 Group principle
+
+A multinational is normally a parent/holding company with separately incorporated local operating subsidiaries/branches, not one company automatically licensed and banked in all countries. A reasonable planning hypothesis, **only if management, IP ownership and principal operations are genuinely in Latvia**, is:
+
+- Latvia/EU: initial parent/HQ and core engineering/IP governance.
+- United States: customer-contracting/sales or R&D subsidiary only after real US payroll, customer demand, fundraising or a material contracting requirement.
+- United Kingdom: local subsidiary only when customers, staff, regulated activity or local contracting makes it useful.
+- Canada: local entity when hiring, tax presence or material customer/partner contracts require it.
+- Australia: separate APAC subsidiary only when operational substance/customers and local tax/GST/employment needs justify it.
+- Russia: separate BLOCKED_FOR_AUTOMATIC_EXPANSION lane; no entity, payment route, technology transfer, shareholder financing or shared treasury enabled until sanctions, export-control, banking and local-law counsel confirm the exact facts and counterparties.
+
+Do not form five dormant subsidiaries merely to look global. A group can start with one real parent and foreign customers through lawful cross-border contracting, then add a subsidiary when a tax/legal/commercial trigger is documented.
+
+### 14.2 Country-by-country gates
+
+| Jurisdiction | What a local entity may solve | Mandatory before launch |
+|---|---|---|
+| Latvia / EU | Real HQ, engineering employment, IP governance and EU customer contracting | Company substance, VAT/CIT, beneficial ownership, transfer pricing, employment, GDPR, grants eligibility, CASP/financial perimeter if applicable |
+| UK | Local contracting, staff and sales presence | Companies House/PSC, corporation tax, VAT, transfer pricing, employment, data protection, sanctions and financial-services permissions |
+| US | Local customer contracting, hiring, US fundraising and provider/merchant onboarding | Federal/state registrations, tax nexus, CFC/withholding review, sales tax, employment, export controls, OFAC screening, securities/investment/adviser rules |
+| Canada | Local hiring, customer sales, R&D and incentives | Federal/provincial incorporation, CRA/provincial tax, GST/HST/PST, employment, sanctions, privacy and foreign-investment review where applicable |
+| Australia | APAC contracting, staff, local billing/operations | ASIC/company obligations, ATO, GST, payroll/superannuation, transfer pricing, sanctions, privacy and local financial-services rules |
+| Russia | No default operational role in initial group | Direct sanctions/export-control screening for all parties/owners/banks/services, banking/payment feasibility, technology and IP controls, local advice and separate approval |
+
+The table is a decision checklist, not a legal opinion or a blanket permission to conduct business in each country.
+
+### 14.3 Parent, IP and cash-flow controls
+
+- Parent owns or licenses IP only where there is a real chain of title; employee/contractor invention assignments and third-party open-source/model licenses must be documented.
+- Each subsidiary has local books, contracts, bank accounts, payroll, tax registrations and authorised signatories as applicable.
+- Intercompany services, R&D, IP royalties, cost sharing and loans require written agreements and arm's-length transfer pricing documentation.
+- Do not use artificial management/IP relocation to claim grants or tax treatment. Place of effective management, people, decisions and permanent-establishment facts matter.
+- Separate treasury and approval authority. A local director or bank account must not provide autonomous ability to move group funds or circumvent sanctions.
+- Customer, telemetry and media data flows require a lawful basis, data processing agreements, cross-border transfer assessment and retention control.
+- Run country-specific banking, licensing and sanctions checks before onboarding any payment provider or lender.
+
+Latvia's current corporate tax model generally taxes profits on distribution/deemed distribution rather than retained reinvested profit; this is one factor, not a reason by itself to place all IP or management in Latvia. The current Latvian tax and transfer-pricing rules must be modelled against real facts and counterparties.
+
+### 14.4 Russia sanctions: no bypass by using a third-country subsidiary
+
+As of 2 December 2026:
+- European Commission consolidated Russia/Belarus sanctions FAQs were updated on **2 December 2026**. EU operators need to check the latest Regulation 833/2014 / 269/2014 obligations and asset-freeze/ownership-control rules for each person, entity, bank, service and item.
+- UK guidance restricts certain new loans/credit to relevant Russia-connected entities, and also covers ownership/control, payments and financial institutions.
+- US OFAC debt/equity restrictions apply to defined Russia-related entities and specified transactions; scope depends on the applicable directive/sanctions list and US nexus.
+- Canada amended its Russia Regulations on **30 November 2026**; the regime includes asset freezes, dealings prohibitions and financial prohibitions, with specified sectoral restrictions.
+- Australia prohibits certain loans/credit and dealings in instruments issued by specified Russian banks/companies and prohibits making assets available to designated persons/entities.
+
+These rules are not accurately summarized as "all Russian people or all Russian companies are prohibited." Nor can a group assume a third-country sub removes an EU/UK/US/Canadian/Australian prohibition. Need ownership/control analysis, designated-party screening, sector/transaction/service/technology checks, payment path and a documented legal decision. No routing via crypto, related parties or proxies to evade a restriction.
+
+## 15. Sources and date checks
+
+Private-share finance market references (indicative market commentary, not regulatory rules or offers):
+- Enness Global, 4 September 2026 update: https://www.ennessglobal.com/us/insights/blog/can-you-borrow-against-private-company-shares-how-share-backed-lending-works
+- Lombard Financing, 28 October 2026 update: https://lombardfinancing.com/insights/borrow-against-private-company-shares
+
+Government / official legal sources checked 2026-12-02:
+- European Commission consolidated Russia sanctions FAQs (updated 2 Dec 2026): https://finance.ec.europa.eu/publications/consolidated-version_en
+- UK Russia sanctions statutory guidance: https://www.gov.uk/government/publications/russia-sanctions-guidance/russia-sanctions-guidance
+- US OFAC Russia-related new debt/equity FAQ: https://ofac.treasury.gov/faqs/984
+- Canada Russia sanctions and amendments: https://www.international.gc.ca/world-monde/international_relations-relations_internationales/sanctions/russia-russie.aspx?lang=eng
+- Canada financial-sector sanctions guidance: https://www.international.gc.ca/world-monde/international_relations-relations_internationales/sanctions/financial-sector-secteur-financier.aspx?lang=eng
+- Australia Russia sanctions framework: https://www.dfat.gov.au/international-relations/security/sanctions/sanctions-regimes/russia-sanctions-framework
+- Australia designated-person financial asset guidance: https://www.dfat.gov.au/international-relations/security/sanctions/guidance/financial-transactions-involving-designated-persons-and-entities
+- Latvia corporate tax: https://www.fm.gov.lv/en/corporate-income-tax
+
+**No company or subsidiary was incorporated, shares pledged, lender approached, collateral valued, credit line requested, FX trade or cross-border payment initiated by this document.**

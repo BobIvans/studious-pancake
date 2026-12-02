@@ -1,0 +1,202 @@
+# Снижение стоимости капитала и подготовка к финансированию
+## Практическая модель для Latvia/EU AI Factory — 2026-12-02
+
+**Назначение:** сократить потребность в привлечённом капитале и полную стоимость финансирования до того, как брать крупный долг или продавать долю. Документ дополняет раздел 11 master roadmap и не заменяет его список программ.
+
+**Статус:** план и модель для проверки. Юридическое лицо, NACE, оборот, собственность IP, банковский остаток, customer contracts, физический MI300X и право на программы пока не считаются подтверждёнными. Документ не подаёт заявки, не запрашивает кредиты, не создаёт облачные ресурсы и не разрешает расходы.
+
+---
+
+## 1. Что именно оптимизируем
+
+Не смешивать четыре разные величины:
+
+1. **Стоимость привлечения капитала (fundraising/acquisition cost):** юристы, бухгалтерия, заявка, аудит, due diligence, комиссии и время команды на одну фактически полученную единицу финансирования.
+2. **Цена капитала (cost of funds):** проценты, комиссии, обязательные остатки/страхование, гарантийная комиссия, FX hedge и иные денежные платежи. Считать по денежным потокам, а не только по рекламной ставке.
+3. **Стоимость неденежной поддержки:** реальная стоимость допустимого вычисления или услуги, которую award/credit действительно заменил. Это экономия расходов, но не деньги на зарплату или аренду.
+4. **Стоимость размывания (dilution):** отдельная оценка переданной доли и прав инвестора. Не прятать warrants, convertibles или token rights в «низкую процентную ставку».
+
+**Главная цель:** минимизировать сумму внешних денег, необходимых для достижения следующего доказанного коммерческого milestone. Сначала уменьшаем burn и доказываем спрос; затем подбираем минимально достаточную сумму финансирования.
+
+## 2. Рекомендуемая очерёдность капитала
+
+| Очередь | Источник | Почему снижает стоимость | Что не считать гарантированным |
+|---|---|---|---|
+| P0 | Бесплатные EuroHPC AI Factory allocations для подходящего AI workload | Может заменить оплачиваемые GPU-hours без займа и dilution | Не cash, не гарантия MI300X, не свободный доступ без заявки/технической оценки |
+| P0 | LIAA Innovation Voucher для действительно подходящей разработки | Субсидирует определённые eligible R&D/тестовые расходы | Не unrestricted cash; часть расходов/поставщика может не подходить |
+| P0 | 1–3 оплачиваемых B2B design-partner pilots и customer-funded R&D | Деньги приходят вместе с проверкой спроса; нет передачи доли | Есть договорное обязательство выполнить работу; нельзя расходовать аванс как свободную прибыль |
+| P1 | LIAA Start-up Support на eligible HQ employee costs | Снижает конкретную часть затрат на квалифицированную инженерную команду | Не грант на GPU, founder salary или любые расходы |
+| P1 | LIAA Export Aid, только при наличии прошлогоднего оборота и выполнении score | Может возместить часть уже оплаченной допустимой экспортной активности | Не подходит для нового бизнеса без turnover; это reimbursement, а не стартовый cash |
+| P1 | Vendor credits / скидки и in-kind support | Снижает конкретные eligible cloud/API charges | Вендорные ограничения, expiration, регионы и services; не cash и не collateral |
+| P2 | ALTUM / банк + гарантия / equipment lease | Может снизить collateral barrier и стоимость покупки оборудования по сравнению с необеспеченным долгом | Требует underwriting и repayment capacity; гарантия не освобождает заёмщика от погашения |
+| P2 | Receivables/project finance | Опирается на уже принятые счета и контракты | Fees, recourse, assignment clauses и концентрация покупателей |
+| Последняя очередь | Founder-level private-share-backed loan или JPY debt | Может стать вариантом при зрелой компании и enforceable security | Частные акции могут не принять в залог; FX/юридические расходы могут уничтожить видимую экономию |
+
+Не планировать долг ради покупки GPU до появления customer contract, который объясняет загрузку, оплату и источник обслуживания долга.
+
+## 3. Самый дешёвый вычислительный капитал: EuroHPC AI Factories
+
+На дату проверки официальная EuroHPC FAQ говорит, что время доступа, выделенное через AI Factory access calls, предоставляется бесплатно; в списке допустимых стран есть Latvia. Условия и критерии зависят от конкретного call.
+
+- **Playground:** для SMEs, стартапов и начинающих пользователей с небольшими вычислительными потребностями; короткие allocations на 1–3 месяца, rolling application и быстрый onboarding.
+- **Fast Lane:** для SMEs/startups, которым нужен средний объём; до 50,000 GPU-hours максимум на 3 месяца; technical assessment.
+- **Large Scale:** более 50,000 GPU-hours для industrial innovation workloads; заявки проходят экспертную оценку и cut-off schedule.
+
+Практический порядок:
+1. Подать короткое описание реального AI workload и требуемого размера allocation; подтвердить статус компании, VAT/организационные данные и допустимость use case по выбранному call.
+2. Запросить у выбранной AI Factory письменное подтверждение системы, доступной архитектуры, лимитов, хранения, egress, software stack, onboarding и отчётности.
+3. До allocation выполнить portable benchmark plan на локальной/доступной среде и подготовить container/model pins. Не объявлять MI300X совместимым, пока конкретная AI Factory не подтвердит выбранный accelerator.
+4. Сравнить **cost per accepted task** на allocation с тем же workload на платном GPU. Считать экономию только на фактически предоставленном и использованном времени.
+5. Не отправлять закрытые репозитории, персональные данные или запрещённые provider outputs без отдельной правовой и договорной проверки.
+
+**Финансовое правило:** даже бесплатные GPU-hours имеют ограничения, административную стоимость, latency/queue и migration cost. Показывать отдельно cash cost, стоимость переноса и shadow price; не включать grant/compute allocation в cash runway или ARR.
+
+## 4. Latvia funding: что реально проверять первым
+
+### 4.1 LIAA Innovation Voucher
+
+Официальная страница на 2 декабря 2026 показывает открытую подачу, до €25,000, поддержку 45–100%, проектный срок до 29 февраля 2028 при наличии средств. Программа предполагает подходящего внешнего service provider для многих видов работ. Подходит для конкретной технико-экономической проверки, industrial research, experimental development, design, IP protection или certification/testing, если компания, NACE, продукт, поставщик и расходы соответствуют правилам.
+
+Проверки перед заявкой:
+- получить письменный ответ LIAA по реальному NACE и разделению AI software от любых потенциально финансово-посреднических Web3-операций;
+- подтвердить отсутствие двойного финансирования, de minimis headroom и налоговой задолженности;
+- получить независимые supplier offers и зафиксировать conflict-of-interest / related-party checks;
+- учесть co-financing, VAT и сроки reimbursement/settlement. Не считать максимальный размер ваучера фактически доступным cash.
+
+### 4.2 LIAA Start-up Support
+
+Официальная программа описывает до €300,000 и до 45% eligible remuneration highly qualified employees. Для допуска требуется латвийский innovative/high-growth startup и предусмотренное программой условие: квалифицированная VC-инвестиция **или** продукт, готовый к тестированию с первыми клиентами. Это не свободный грант на compute, любые зарплаты или личные расходы. Подтвердить актуальный остаток бюджета и exact eligible hours перед наймом/заявкой.
+
+### 4.3 LIAA Export Aid — срочная, но условная ветка
+
+Официальная страница указывает подачу до **31 декабря 2026** или исчерпания средств; до 60% eligible costs, максимум €40,000 за календарный год, дополнительно не более 30% net turnover последнего завершённого финансового года. Нужны как минимум 9 баллов self-assessment. Новые компании и компании без оборота в последнем завершённом финансовом году не допускаются. Это возмещение после выполнения и оплаты подходящей деятельности.
+
+На 2 декабря это имеет смысл только при уже существующей компании с прошлогодним оборотом и документами. Не тратить деньги ради потенциального reimbursement, если собственный cash заранее не выделен.
+
+### 4.4 ALTUM Start-up Loan и Credit Guarantee
+
+Публичные ALTUM-страницы на момент проверки не дают единого числа, пригодного для финансового прогноза:
+- английская страница Start-up Loan указывает «fixed interest rate from 4.9%» и до €250,000;
+- страница ALTUM «Types and conditions» показывает стартовую ставку от 6.5% и диапазон €2,000–€150,000.
+
+Это существенное расхождение публичных страниц. Не закладывать 4.9% как гарантированную ставку и не строить долговую модель по headline. Запросить индивидуальный written offer и действующий fee schedule.
+
+ALTUM Credit Guarantee может покрывать часть principal и выступать дополнительным обеспечением, если у компании недостаточно collateral. Латвийская страница показывает финансовые ориентиры: adjusted equity ratio не ниже 20%, net liabilities/EBITDA не выше 5, DSCR не ниже 1.2 (для отдельных real-estate developer projects — 1.4). Это требования конкретной программы/оценки, а не обещание, что стартап автоматически получит гарантию. Заявку готовит и подаёт финансирующая организация. Заёмщик по-прежнему должен погасить весь кредит. Не использовать истёкшую 30 июня 2026 акцию 0% guarantee premium в будущей модели; запросить текущий тариф.
+
+**Правило:** сравнивать минимум три письменных предложения на одинаковую валюту, сумму, срок, график и обеспечение: effective APR/IRR, arrangement fee, guarantee fee, legal/appraisal fees, required balances, covenants, personal guarantees, prepayment, default interest и FX hedge.
+
+## 5. Customer-funded growth — дешёвый источник реального cash
+
+Первый продаваемый продукт — B2B inference/coding workflow с независимой оценкой и прозрачной unit economics. Предлагать:
+- платный fixed-scope design-partner pilot с milestones и acceptance criteria;
+- annual subscription prepayment со скидкой, ограниченной реальной экономией на CAC/financing;
+- reserved inference capacity с minimum commitment и usage overage;
+- implementation/on-prem support и customer-funded R&D.
+
+Считать предоплату дешевле кредита только если:
+- gross margin после труда, inference, поддержки и доработок остаётся положительной;
+- стоимость скидки меньше стоимости альтернативного финансирования и риска;
+- delivery dates и liability покрыты cash plan;
+- deferred revenue и refund obligations отражены корректно.
+
+LOI и неоплаченный pipeline — не деньги. Revenue/ARR признавать только по реальным счетам и правилам бухгалтерского учёта; прогнозы не являются collateral.
+
+## 6. Финансовая модель: одинаковые формулы для каждого предложения
+
+### 6.1 Стоимость получения средств
+
+`Capital acquisition cost = (legal + accounting + application + diligence + arrangement + founder/team hours) / net cash actually funded`
+
+Показывать также отдельную сумму fees в EUR и количество дней от первой заявки до cash-in. Не включать pending awards, невыбранные credits или LOIs в funded capital.
+
+### 6.2 Полная цена долга
+
+Считать IRR денежных потоков: чистая сумма, реально доступная компании после удержанных комиссий, против всех principal/interest payments, fees, required balances, insurance, guarantee charges и обязательных платежей. FX conversion/hedge считать отдельно и затем включать в all-in сценарий. Warrants/convertibles/equity kickers не маскировать процентом — показать dilution отдельной строкой и не принимать по умолчанию.
+
+### 6.3 Поддержка и compute credits
+
+`Net grant benefit = actually reimbursed eligible spend × confirmed support rate − co-financing cost − application/audit/financing cost`
+
+`Compute cash avoided = paid GPU spend genuinely displaced − migration/storage/egress/support cost`
+
+Не оценивать поддержку по объявленному максимальному размеру. Для кредита учитывать только использованную eligible часть до expiry. Для гранта — только awarded и реально reimbursed/available amount. Показать cash co-financing и неeligible VAT отдельно.
+
+### 6.4 Долговая нагрузка
+
+`DSCR = cash flow available for debt service / scheduled principal + interest`
+
+`Maximum affordable debt service = downside-case cash flow available for debt service / lender-required DSCR`
+
+Считать base, downside и severe-downside сценарии. Не брать долг, когда источник repayment зависит от ещё не подписанных клиентов, будущей оценки компании или неутверждённых грантов.
+
+### 6.5 GPU utilization — сценарная чувствительность
+
+При условии, что аренда тарифицирует все 720 часов 30-дневного месяца, а продаваемая загрузка составляет долю этих часов:
+
+`GPU-only cost per sold GPU-hour = quoted hourly rate / utilization`
+
+| Utilization | При входной цене $1.99/GPU-hour | При входной цене $2.39/GPU-hour |
+|---:|---:|---:|
+| 40% | $4.98 | $5.98 |
+| 60% | $3.32 | $3.98 |
+| 80% | $2.49 | $2.99 |
+
+$1.99 и $2.39 здесь — два сценарных input, обсуждавшихся в рабочих материалах, а не подтверждённая оферта или текущая универсальная цена. Модель не включает CPU/RAM, storage, egress, API/model charges, taxes, support и idle minimums. Если провайдер не тарифицирует idle time, заменить формулу реальным invoice schedule.
+
+**Главный коммерческий KPI:**
+
+`Cost per accepted task = (inference + GPU/CPU + storage/network + tools + support + independent review + allocated overhead) / independently accepted tasks`
+
+Неподтверждённая цена = UNPRICED, не ноль. Ошибочные/rejected tasks и rework остаются в расходах, но не в знаменателе accepted tasks.
+
+## 7. Что нужно подготовить для lender data room
+
+Один evidence pack, собираемый через canonical Miniature Inference task/evidence control plane и SHA-bound RepoIntel context, без второго scheduler/CRM/ledger:
+
+- регистрация компании, NACE, owners/UBO, corporate authority, tax status и банковские выписки;
+- cap table, IP assignment/chain of title, model/data/software licences и employee/contractor IP agreements;
+- годовые/промежуточные accounts, P&L, balance sheet, cash-flow, debt schedule, 12–24-month forecast;
+- actual invoices, paid pilots, bank receipts, customer concentration, churn, renewal and signed backlog;
+- product demo, accepted-task receipts, benchmark pins, security/privacy evidence, cost per accepted task и gross margin;
+- supplier quotes, GPU SKU, invoiceable usage, storage/egress, utilisation, credits and their expiry;
+- eligible-cost map, grants/credits approved vs pending, co-financing, VAT and de minimis register;
+- debt uses, milestones, downside case, DSCR, collateral list and legal enforceability;
+- three comparable lender offers and signed terms.
+
+Каждое финансовое число должно иметь источник, currency, as-of date, owner и status: `FORECAST`, `QUOTED`, `CONTRACTED`, `INVOICED`, `PAID`, `AWARDED`, `REIMBURSED`. Не смешивать эти состояния.
+
+## 8. Конкретный execution queue
+
+| Приоритет | Задача | Acceptance / stop |
+|---|---|---|
+| P0 | Проверить юридическое лицо, NACE, VAT, UBO, IP chain, actual accounts и tax status | Если отсутствуют — только eligibility discovery, не loan application |
+| P0 | Проверить Playground/Fast Lane call под действующий AI workload и system fit | Нет fee, нет GPU provisioning; получить written call guidance |
+| P0 | Письменный eligibility check LIAA Innovation Voucher по AI software scope | Не подавать Web3/financial-intermediation costs как обычное ПО |
+| P0 | Подготовить два платных pilot SOW и usage-based price sheet | Не учитывать LOI как revenue; нужен подписанный договор/платёж |
+| P1 | Проверить LIAA Export Aid до 31.12.2026 | Только при qualifying prior-year turnover, score ≥9 и собственном cash на upfront costs |
+| P1 | Проверить LIAA Start-up Support для реальных eligible HQP hours | Продукт должен быть готов к первому customer test или выполнен альтернативный VC criterion |
+| P2 | ALTUM + банки: одинаковый пакет и минимум три term sheets | Сравнить all-in APR/IRR, collateral, DSCR, fees and FX |
+| P2 | Leasing/receivables after real contract/invoices | Не финансировать пустую capacity или speculative fleet |
+
+## 9. Два репозитория — один финансовый результат, разные owners
+
+- **Miniature Inference** владеет фактическими usage/cost receipts, GPU benchmark, task acceptance, quality-adjusted goodput и lender-ready inference economics.
+- **Studious Pancake** владеет read-only Web3 market/capital evidence и своим отдельным market product. On-chain flashloan capital в `FlashCapitalGraph` не является корпоративным капиталом и не смешивается с банковским долгом/грантом AI компании.
+- Общий coordinator собирает ссылки и проверенные artifacts, но не создаёт второй ledger, scheduler, CRM или evaluator.
+
+## 10. Источники и дата проверки
+
+Проверено 2026-12-02; статус и eligibility должны быть перепроверены непосредственно перед подачей.
+
+- EuroHPC AI Factories Playground: https://www.eurohpc-ju.europa.eu/ai-factories/ai-factories-access-modes/playground-access-ai-factories_en
+- EuroHPC AI Factories Fast Lane: https://www.eurohpc-ju.europa.eu/ai-factories/ai-factories-access-modes/fast-lane-access-ai-factories_en
+- EuroHPC AI Factories Large Scale: https://www.eurohpc-ju.europa.eu/ai-factories/ai-factories-access-modes/large-scale-access-ai-factories_en
+- EuroHPC AI Factories FAQ (free access time; eligible countries): https://www.eurohpc-ju.europa.eu/ai-factories/faqs-ai-factories_en
+- LIAA Innovation Voucher: https://liaa.business.gov.lv/en/atbalsta-iespejas/inovaciju-vauceru-atbalsts
+- LIAA Start-up Support: https://liaa.business.gov.lv/en/support-opportunities/start-support
+- LIAA Export Aid: https://liaa.business.gov.lv/en/atbalsta-iespejas/eksporta-atbalsta-darbibu-plans
+- ALTUM Start-up Loan: https://www.altum.lv/en/services/enterprises/loan-for-starting-a-business/
+- ALTUM published types and conditions: https://www.altum.lv/pakalpojumi/biznesam/veidi-un-nosacijumi/
+- ALTUM Credit Guarantees (Latvian criteria): https://www.altum.lv/pakalpojumi/biznesam/kredita-garantijas/
+
+**No grant application, credit request, loan, share pledge, paid subscription, GPU VM, provider activation or merger was initiated by this document.**

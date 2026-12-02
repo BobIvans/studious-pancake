@@ -396,3 +396,16 @@ Government / official legal sources checked 2026-12-02:
 - Latvia corporate tax: https://www.fm.gov.lv/en/corporate-income-tax
 
 **No company or subsidiary was incorporated, shares pledged, lender approached, collateral valued, credit line requested, FX trade or cross-border payment initiated by this document.**
+
+
+## 16. Japan-first collateral and regulated-fintech companion
+
+Detailed source-backed analysis is in docs/roadmap/JAPAN_FIRST_CAPITAL_COLLATERAL_AND_FINTECH_PLAN_RU_2026-12-03.md (issue #727).
+
+Important correction for lender-facing claims:
+- Rakuten Bank's advertised securities-backed loan is a personal product for eligible Japan residents, requires Rakuten account/custody, allows up to 60% of eligible domestic listed securities and up to JPY 100m within the no-additional-review band; the product expressly excludes business use.
+- PRESTIA Gold Premium publicly advertises up to JPY 500m with eligible listed securities/funds/deposits, but also expressly excludes business-purpose funds and is subject to daily collateral valuations/margin requirements.
+- These are not available startup corporate loan commitments. They demonstrate personal wealth liquidity only.
+- Japanese corporate financing should prioritize contracted receivables/ABL, audited cash flow, eligible equipment and paid customers. DBJ publishes an ABL framework based on inventory, receivables and cash/deposits.
+- Physical bullion collateral is a separate specialist valuation/custody facility; one Japanese provider advertises precious-metal collateral lending, but its corporate borrower eligibility and rates must be verified directly.
+- Private shares, AI/IP and crypto are not automatically accepted because an asset has a headline valuation. Keep assets and legal owners separate.

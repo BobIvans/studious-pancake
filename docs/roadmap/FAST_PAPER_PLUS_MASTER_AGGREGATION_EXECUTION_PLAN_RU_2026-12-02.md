@@ -1434,3 +1434,17 @@ The source-backed financial plan is in docs/roadmap/JAPAN_FIRST_CAPITAL_COLLATER
 - Japan fund/fintech activities require FSA classification and authorized partners; software-only Capital Desk must not custody investor money, manage portfolios or issue financial products.
 - Japan virtual card design is issuer-led, tokenized and KYB-controlled. Agent budget sublimits do not expose PAN/CVV or create credit.
 - Residential IP is not treated as an anonymity layer; use private overlay networking and owned fixed egress, not proxy pools or IP-rotation evasion.
+
+
+## 23. Non-dilutive capital and Agent Arena
+
+- Miniature Inference PR #21 adds docs/funding/EU_JAPAN_US_NON_DILUTIVE_FUNDING_2027_RU_2026-12-03.md and docs/benchmark/AGENT_ARENA_MODEL_IDENTIFICATION_AND_HOURLY_INFERENCE_RU_2026-12-03.md.
+- Funding priority is Latvia/EU vouchers + EuroHPC free compute → EIC grant-only → Japanese NEDO/Tokyo future calls → US grants only if applicant ownership rules are truly met.
+- EIC grant-only is the no-equity route; exclude blended/STEP/Scaleup Europe capital from the strict no-dilution scenario.
+- Japan NEP 2027 is currently a preliminary announcement; Tokyo cohort application windows identified for 2026 are already closed.
+- US NSF SBIR requires qualifying 51% US citizen/permanent-resident ownership/control; EDA B2S funds regional ecosystem entities and cannot be booked as direct startup proceeds.
+- Agent Arena adds opt-in selected-session observation, a model-blind guessing game validated only against declared model metadata, and independent coding-quality / cost-per-accepted-task benchmarks.
+- Its model/inference reports keep 10M output tokens/day and 30M output tokens/hour as separate targets. 30M/hour implies 8,333 generated tokens/sec across the cluster; no capacity is claimed before benchmark data.
+- MI300X pricing examples, AMD credits and 2027 holiday promotions are tracked as estimates/credits; no GPU rental, API spending or auto-purchase is enabled.
+- Flashloan Arena consumes Studious data/replay fixtures and remains sender-free PAPER/SHADOW; no live signing or transaction.
+

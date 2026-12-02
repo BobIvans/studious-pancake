@@ -318,3 +318,83 @@ OUTPUT:
 **Freshness:** source pages checked 2026-12-02. Programme budgets, call windows, rates and law implementation guidance can change; refresh before an application or launch.
 
 **Final status:** this addendum does not create legal authorisation, issue a token, control a market price, start a DEX or flashloan, allocate a loan, confirm private-share collateral value, provision a GPU or run an inference job. It defines the compliant decision path and evidence gates only.
+
+
+---
+
+## 10. U.S. token issuance, minors and anti-dump market integrity (2026-12-02)
+
+This is a jurisdictional checklist for counsel, not permission to sell a token in the United States. Classification depends on token rights, issuer/promoter promises, transaction structure, purchaser type, distribution and actual services. A ticker, "utility" label or decentralised branding does not settle the legal analysis.
+
+### 10.1 Current federal securities-law framework
+
+On March 17, 2026 the SEC issued a Commission interpretive release joined by the CFTC; the release became effective March 23, 2026. It describes five broad categories: digital commodities, digital collectibles, digital tools, stablecoins and digital securities. A token's category is not the end of the analysis: an otherwise non-security crypto asset may be offered or sold subject to an investment contract where the issuer/promoter makes relevant representations or promises about future essential managerial efforts and purchasers reasonably expect profits from those efforts.
+
+The SEC Division of Corporation Finance FAQ was updated November 2, 2026. The FAQ expressly says it represents staff views, is not a rule or Commission-approved statement, and has no legal force or effect. Use the actual March 2026 Commission interpretation, statutes/rules and transaction facts as the primary legal analysis; treat FAQs as staff explanatory guidance only.
+
+Before a U.S. offer/sale:
+- Prepare a written rights-and-promises matrix: governance, redemption, income, yield, treasury claims, ownership rights, access/utility, future development promises, issuer dependencies and transfer limitations.
+- Analyse both the token itself and the specific offer/transaction as a possible security/investment contract.
+- If a security is involved, securities counsel must determine registration or a specific valid exemption, purchaser eligibility, resale limits, disclosures, filings, antifraud obligations and any broker/dealer, exchange, ATS, transfer-agent or custody implications. Do not rely on a "no-action" assumption or foreign incorporation as an exemption.
+- Keep marketing factual. Do not promise appreciation, a floor, guaranteed liquidity, profit sharing or managerial work that has not been legally reviewed and can actually be delivered.
+- Document the distinct issuer, foundation, developer, promoter, treasury, exchange, frontend and market-maker roles; do not assume decentralisation removes liability for an identifiable promoter or intermediary.
+
+### 10.2 FinCEN, state money-transmission and operating roles
+
+FinCEN's 2013 virtual-currency guidance distinguishes a user from an administrator/exchanger. A user is generally not an MSB solely for using virtual currency; an administrator or exchanger that accepts and transmits convertible virtual currency, or exchanges it for others, may be a money transmitter/MSB unless a limitation or exemption applies. The guidance also describes a creator who sells units of decentralised convertible virtual currency for real currency as engaging in money transmission in the stated fact pattern.
+
+That analysis is activity-specific. Before operating a token sale, swap interface, custody, payment rail, treasury desk or exchange-like service, obtain a U.S. federal BSA/FinCEN and state-by-state money-transmitter / virtual-currency licensing analysis. State securities, consumer-protection, privacy, sanctions, tax and unclaimed-property rules may apply separately. Do not infer that merely deploying a smart contract, using a DEX aggregator or taking payment in crypto removes the operator from the perimeter.
+
+### 10.3 Minors and the unverified Elon Musk story
+
+The current source review did not establish a reliable public report that an Elon Musk child personally sold a cryptocurrency token in the United States. Do not repeat that as fact without the original source and transaction details.
+
+A minor's ability to own or receive digital assets is a different question from the minor's ability to open an exchange account, enter enforceable contracts, operate a business, or conduct a public token offering:
+- Major platform terms may require account holders to be adults. For example, Coinbase's U.S. User Agreement currently requires an individual account holder to be at least 18 and to use their own account, subject to the agreement's terms.
+- State law governs important questions of a minor's contractual capacity and custodial arrangements. UGMA/UTMA can permit a custodian to hold property for a minor; state law sets when control passes to the beneficiary. This is not a way to misstate the real account holder or evade platform age/KYC rules.
+- A parent/guardian acting as custodian or legal representative must have a valid state-law structure, preserve the child's beneficial ownership where applicable, follow the platform's actual rules and keep auditable records.
+- IRS treats digital assets as property for federal tax purposes. Sale or exchange may create reportable gain/loss; taxable transactions must be reported even if no information return is received. Filing responsibility and any special rules for a child's income require individual tax advice.
+
+Do not use a child's account, identity or wallet as a nominee for an adult issuer/trader. Any minor-related creator sale, endorsement, compensation or commercial project needs separate child-protection, guardianship, advertising, tax, platform and securities review.
+
+### 10.4 Protect investors from dumps without controlling market prices
+
+Do not build a system to hold a target market price, block lawful selling, coordinate buying, fake demand, manufacture volume, mislead traders or fight sellers with wash trades/self-cross/spoofing. Such behaviour can turn an investor-protection effort into market manipulation. The CFTC specifically describes pump-and-dump scams in which organisers hype thinly traded tokens and sell into the induced demand.
+
+Build transparent **market-integrity and rug-pull resistance**, not price control:
+
+1. **Token allocation and vesting:** publish insider/team/investor/treasury allocations, cliff and vesting schedules, unlock dates, beneficiary categories and any exceptions. Put enforceable vesting in audited contracts or disclosed custody arrangements; do not claim a lock where tokens can bypass it.
+2. **Admin and supply controls:** disclose mint/freeze/pause/upgrade authorities, multisig signers, quorum, timelock, emergency keys, maximum supply and change procedures. Provide a public event feed for all privileged changes.
+3. **Liquidity transparency:** disclose pool addresses, LP ownership, incentives, market-maker relationships, treasury-controlled liquidity and withdrawal rights. Monitor material LP removals; do not market an LP lock as a guarantee against price declines or fraud.
+4. **No guaranteed floor:** explain that liquidity can disappear and price can fall to zero. Any buyback, treasury sale, market-making, redemption or price-support programme requires separate legal review and honest disclosure. Never advertise it as guaranteed profit or a guaranteed minimum price.
+5. **On-chain AI early-warning:** monitor top-holder and beneficial-control concentration where reasonably attributable; supply changes; insider transfers; vesting unlocks; common funding sources; cluster changes; pool reserve/liquidity withdrawals; large net flows; unusual volume/depth divergence; repeated self-trading patterns; oracle/price divergence; suspiciously coordinated social promotion and contract upgrades. Preserve raw transaction IDs, block/slot, timestamps, code/version and methodology.
+6. **False-positive handling:** label outputs as `RISK_SIGNAL`, `NEEDS_REVIEW` or `INSUFFICIENT_DATA`; do not automatically label a wallet/person a scammer from clustering or heuristics. Require independent evidence and human investigation before public allegations or enforcement actions.
+7. **Incident response:** if a vulnerability or privileged-key compromise is supported by evidence, use only disclosed, legally authorised protocol controls (e.g. pausing the affected protocol function) with independent approval and public incident updates. Do not use emergency controls to suppress ordinary secondary-market selling.
+8. **Reporting and coordination:** preserve evidence, notify affected users/venues and consult counsel/compliance on reports to exchanges, regulators or law enforcement. Do not secretly coordinate a coordinated buy programme to offset sellers.
+
+AI's job is to detect, explain, preserve and escalate evidence. It is not to set a price, punish wallets autonomously or create artificial demand.
+
+### 10.5 Keep U.S. token distribution separate from the Solana flashloan qualification
+
+The first flashloan deliverable remains one evidence-backed, sender-free Solana CPMM paper route. It does not need a new token launch, U.S. token distribution, market-making or price-support system.
+
+- Finish the canonical campaign/data/asset/discovery gates.
+- Qualify one exact pool, exact token/vault identity, coherent current market state and same-time direct quote for every tested raw input amount.
+- Prove one effective lender resource and its matching builder; advertised TVL/flash capacity is not proof.
+- Calculate complete route economics and exact simulation on the same state; replay and independent evaluation must reproduce the result.
+- If any dependency is missing, status is BLOCKED/UNKNOWN/NO_TRADE. No synthetic PASS.
+- Keep `live_enabled=false`, `sign_enabled=false`, `send_enabled=false`, `execution_authority=NONE`.
+
+### 10.6 U.S. official source register
+
+- SEC/CFTC, March 17, 2026 — crypto-asset interpretation: https://www.sec.gov/newsroom/press-releases/2026-30-sec-clarifies-application-federal-securities-laws-crypto-assets
+- Federal Register, 91 FR 13714, effective March 23, 2026: https://www.govinfo.gov/content/pkg/FR-2026-03-23/html/2026-05635.htm
+- SEC Division of Corporation Finance crypto FAQs, updated November 2, 2026 (staff views only): https://www.sec.gov/about/divisions-offices/division-corporation-finance/faqs-crypto-assets
+- FinCEN FIN-2013-G001 virtual currency guidance: https://www.fincen.gov/resources/statutes-regulations/guidance/application-fincens-regulations-persons-administering
+- CFTC — Digital Asset Frauds / pump-and-dump: https://www.cftc.gov/LearnAndProtect/digitalassetfrauds
+- Coinbase U.S. User Agreement (18+ eligibility example; platform-specific): https://www.coinbase.com/legal/user_agreement/united_states
+- IRS — Digital Asset transactions and reporting: https://www.irs.gov/filing/digital-assets
+- IRS — Digital asset transaction FAQs: https://www.irs.gov/individuals/international-taxpayers/frequently-asked-questions-on-digital-asset-transactions
+- U.S. Social Security Administration POMS — UTMA custodial property overview (regional policy reference; check governing state law): https://secure.ssa.gov/apps10/poms.nSf/lnx/0501120205CHI
+
+**U.S. status:** no token has been classified or offered, no U.S. purchaser has been solicited, no MSB/state licensing conclusion has been made, and no market-making or price-support action has been implemented. Obtain U.S. securities, BSA/AML, state licensing and tax counsel before any U.S. offer or regulated service.

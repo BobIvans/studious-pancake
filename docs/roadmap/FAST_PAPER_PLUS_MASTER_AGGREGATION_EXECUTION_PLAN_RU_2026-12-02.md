@@ -1420,3 +1420,17 @@ Key rules:
 - The global group plan starts with real Latvian/EU substance if factually appropriate; US/UK/Canada/Australia subsidiaries are added only when local payroll, tax, contracts or regulatory presence justify them.
 - Russia is a separately screened and disabled expansion lane; no routing, ownership or payment structuring to bypass sanctions.
 - A projected $1bn valuation, unverified token throughput, TVL or pending grants are not collateral or debt-service cash.
+
+
+## 22. Japan-first capital, payments and asset-backed finance
+
+The source-backed financial plan is in docs/roadmap/JAPAN_FIRST_CAPITAL_COLLATERAL_AND_FINTECH_PLAN_RU_2026-12-03.md (issue #727). The cross-conversation capability map lives in Miniature Inference PR #21 at docs/strategy/KRYPTON_MASTER_IDEA_AND_CAPABILITY_REGISTRY_RU_2026-12-03.md (issue #27).
+
+- Japan is the first proposed commercial market, not an automatic parent/HQ relocation.
+- Separate a company valuation target ($1bn), cash raised, debt, AUM and collateral value.
+- Publicly listed equities may support personal securities-backed loans on published bank terms; the example Rakuten Bank product is Japan-resident personal borrowing, capped in its default band, and prohibits business use.
+- PRESTIA's up-to-JPY 500m product also restricts business-purpose use. Do not market these personal facilities as company startup credit.
+- Corporate financing prioritizes paid contracts, eligible receivables/ABL and audited cash flow. Private equity, physical gold, AI/IP and crypto are separate lender-specific collateral classes.
+- Japan fund/fintech activities require FSA classification and authorized partners; software-only Capital Desk must not custody investor money, manage portfolios or issue financial products.
+- Japan virtual card design is issuer-led, tokenized and KYB-controlled. Agent budget sublimits do not expose PAN/CVV or create credit.
+- Residential IP is not treated as an anonymity layer; use private overlay networking and owned fixed egress, not proxy pools or IP-rotation evasion.

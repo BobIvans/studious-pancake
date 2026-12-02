@@ -409,3 +409,15 @@ Important correction for lender-facing claims:
 - Japanese corporate financing should prioritize contracted receivables/ABL, audited cash flow, eligible equipment and paid customers. DBJ publishes an ABL framework based on inventory, receivables and cash/deposits.
 - Physical bullion collateral is a separate specialist valuation/custody facility; one Japanese provider advertises precious-metal collateral lending, but its corporate borrower eligibility and rates must be verified directly.
 - Private shares, AI/IP and crypto are not automatically accepted because an asset has a headline valuation. Keep assets and legal owners separate.
+
+
+## 17. Private-share loan capacity and JPY funding / FX risk addendum
+
+Detailed Capital Desk model is maintained in Miniature Inference PR #21 at docs/finance/PRIVATE_SHARE_COLLATERAL_AND_FX_TREASURY_RISK_RU_2026-12-03.md (issue #30).
+
+- An issuer's own issued shares belong to shareholders and are not an asset it can pledge to itself. Distinguish shareholder-backed loan, holding-company facility, operating-company ABL, guarantees and separately documented on-lending.
+- For a €2.5m target, indicative 15–25% private-share LTV needs €10m–€16.67m of accepted pledged-share value; 25–40% requires €6.25m–€10m. These are non-binding specialist-market scenarios only. The lender may accept no unlisted collateral.
+- ALTUM's innovation-product loan had a €300k–€5m headline and up to €1.5m capital rebate, but its official page currently reports applications suspended. Do not book as open funding.
+- BOJ policy reference around 1.25%, ECB deposit facility 2.50%, Fed 3.75–4.00% do not represent startup borrowing quotes. Include spreads, fees, FX forwards, cross-currency basis, collateral and repayment-currency mismatch.
+- Short-JPY / yen-carry scenario is a paper-only stress test; 5–10% adverse JPY appreciation on €2.5m equivalent creates approx. €125k–€250k FX loss before interest and fees.
+- No live broker API, FX order, margin, short, auto-hedge, treasury transfer, collateral pledge or loan application.

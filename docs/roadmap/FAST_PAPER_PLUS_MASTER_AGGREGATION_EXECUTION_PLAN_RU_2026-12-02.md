@@ -899,3 +899,151 @@ Japan Finance Corporation publishes fixed-rate loans for business operators and 
 No yen borrowing, FX derivative, guarantee, loan application or personal pledge is authorised here.
 
 **Decision:** do not label yen "the cheapest capital on earth". It is currently a low policy-rate currency compared with the cited euro-area facilities, but the company's real cost depends on lender access, credit margin and FX risk. Я не финансовый советник; obtain comparable written term sheets and have the currency hedge reviewed before taking foreign-currency debt.
+
+
+---
+
+## 17. Consent-based network measurement, safe public-web research and credit/card architecture (RU)
+
+### 17.1 Product decision: no open residential proxy network
+
+The platform may offer opt-in network diagnostics from a participant's own residential connection, but it must not turn participant devices into unrestricted proxy exits for AI agents or third parties.
+
+Allowed model:
+- A user installs or opens a clearly identified client, sees the exact one-shot test target (a company-controlled endpoint), purpose, expected bytes, duration and data fields before opting in.
+- The device runs only a fixed, signed diagnostic job: DNS resolution, TLS reachability, latency, throughput to our own test endpoint and coarse route/ASN/region measurement where lawful.
+- The client has a persistent visible active state for any longer test, an immediate stop button, per-job byte/time caps and a revocation/deletion route.
+- The backend stores aggregate network-quality results and coarse geography/ASN only when justified; it does not retain the participant's raw residential IP as a product dataset. Raw connection IP is transient at the ingress edge, access-restricted, excluded from analytics and redacted from application logs.
+- Do not pay participants per GB or sell their IP/reputation. Any incentive should be a non-transferable, non-cash service discount/usage benefit, subject to legal review and a clear no-e-money classification.
+- Consent is separate, granular, informed, purpose-specific and revocable. Refusal must not degrade unrelated product functions. No hidden SDK enrolment, VPN bundling, background proxying or vague terms-of-service consent.
+
+Prohibited:
+- generic HTTP/SOCKS proxying, residential exit-node rental or arbitrary third-party traffic through users' devices;
+- rotating residential IPs to evade site rate limits, bans, CAPTCHAs, paywalls, account restrictions or geographic access controls;
+- using participant connections for credential stuffing, scraping behind login, bot traffic, fake accounts, ad fraud, market manipulation or network scanning;
+- allowing agents/customers to choose arbitrary URL, port, protocol or destination through a participant node;
+- storing, brokering or reselling a raw residential-IP pool.
+
+The FBI warns that residential proxy networks can turn enrolled devices into infrastructure used by criminals, including where SDK-based enrolment is hidden or consent is unclear. An explicit opt-in screen does not by itself make unrestricted proxying safe or lawful. Reference: https://www.fbi.gov/investigate/cyber/alerts/2026/evading-residential-proxy-networks-protecting-your-devices-from-becoming-a-tool-for-criminals
+
+### 17.2 GDPR treatment of IP and network metadata
+
+IP address may be personal data under GDPR where it relates to an identifiable person; pseudonymised or hashed IP data can remain personal data if re-identification is reasonably possible. Treat IP, precise network location, ISP, device ID and timestamp as personal data unless a documented assessment establishes otherwise.
+
+Required controls:
+- data protection impact assessment before any distributed edge/measurement pilot;
+- documented purpose, lawful basis, transparent notice, data minimisation and retention schedule;
+- raw IP not stored in business analytics; redact proxy/CDN/application logs, or keep tightly restricted security logs only for a documented short retention period;
+- separate security telemetry from product analytics; encrypt in transit/at rest and restrict operator access;
+- aggregate output by sufficiently large cohorts; suppress small cells that could identify a household;
+- process access/deletion/objection requests and revoke participant job credentials immediately;
+- assess processors, international transfers, subprocessors and whether an Article 28 DPA is required.
+
+European Commission GDPR guidance explicitly includes IP addresses among examples of personal data:
+https://commission.europa.eu/law/law-topic/data-protection/data-protection-explained_en
+
+### 17.3 "Open space" for AI agents: public-web research sandbox, not the entire internet
+
+Do not promise agents can explore the entire internet or discover all data leaks for free. The product is a governed public-web research environment, scoped to lawfully accessible content and explicitly authorised assets.
+
+Allowed:
+- public webpages, public documentation, public sitemaps/RSS, open datasets and APIs whose terms permit automated use;
+- transparent crawling with a stable crawler identity, cache, source URL, fetch time, provenance and retention metadata;
+- honoring RFC 9309 robots rules, published crawl policies, site terms, rate limits and takedown requests; robots.txt is a crawler convention, not a substitute for access permission or a licence;
+- user-approved research queries, domain scopes and budgets;
+- vulnerability/exposure checks only for domains and assets the customer owns or is explicitly authorised to test;
+- passive exposure monitoring for the customer's own domains using DNS, TLS/certificate, public repository and approved threat-intelligence signals. For accidental credential exposure, retain only a redacted indicator/fingerprint and notify the responsible owner; never test, use or republish the credential.
+
+Prohibited:
+- bypassing authentication, paywalls, CAPTCHAs, technical access controls or account restrictions;
+- crawling private chats, protected Telegram content, private repositories, personal cloud drives or non-public databases;
+- collecting, indexing, selling or redistributing leaked passwords, session cookies, API keys, private keys, payment data, personal intimate files or doxxing records;
+- scanning arbitrary public IP ranges, port ranges or services without explicit scope/authorization;
+- exploiting vulnerabilities, attempting login with discovered credentials, exfiltrating files or downloading malware/executables;
+- treating public accessibility as proof of lawful reuse, redistribution or copyright permission.
+
+**Network egress guard** for every agent/browser/connector:
+1. Only HTTP/HTTPS to approved public-domain scopes, or separately registered customer-authorised domains.
+2. Resolve and validate every destination before connection and after every redirect; bind the connection to the validated IP to mitigate DNS rebinding.
+3. Block loopback, RFC1918/private, link-local, multicast, unspecified, reserved and IPv4-mapped IPv6 destinations, plus cloud metadata endpoints and internal control planes.
+4. Deny arbitrary ports/protocols, raw sockets, SMTP, SSH, RDP, SMB, database protocols, browser extension installs and local-file access.
+5. Strip ambient cookies, Authorization headers, browser session state and client certificates; use isolated ephemeral browser profiles.
+6. No form submission, state-changing HTTP method, purchase, account creation, message send, upload or other external write without a separately defined and approved workflow.
+7. Apply domain concurrency caps, requests/second, pages/job, bytes/job, timeouts, redirect caps, crawl depth and a global spend/token budget.
+8. Check robots policy and site terms before crawl. RFC 9309 explains that the Robots Exclusion Protocol is not an access-authorisation mechanism; permission and legal basis must be established separately.
+
+References:
+- IETF RFC 9309 Robots Exclusion Protocol: https://www.rfc-editor.org/rfc/rfc9309
+- European Commission GDPR personal-data guidance: https://commission.europa.eu/law/law-topic/data-protection/data-protection-explained_en
+
+### 17.4 Safe IP-leak / exposure product
+
+Sell exposure detection for customers' own digital assets, not a general database of compromised people.
+
+- Customer proves domain/organisation control before a scan is scheduled.
+- Use passive sources and approved scanners in a declared scope; no arbitrary internet-wide port scan.
+- Identify exposed secrets by type and cryptographic fingerprint; do not retain full credential values, private keys, cookies or passwords.
+- Do not validate a discovered credential by attempting login or API calls. Notify the customer with redacted evidence and recommended rotation/revocation.
+- For third-party exposure discovered incidentally, do not download further data; capture minimum redacted metadata, stop collection and follow responsible disclosure/legal guidance.
+- Keep an evidence receipt, scope authorisation, data-source licence, timestamps, severity, owner notification and remediation status.
+- Prevent agent-generated summaries from reproducing the leaked secret. Apply DLP scanning to outputs, logs and PR content.
+
+### 17.5 Digital credits vs virtual payment cards
+
+Keep three products distinct:
+
+**A. Internal AI usage credits (first MVP):**
+- non-transferable, non-cash, non-withdrawable units representing only a disclosed quantity of our own inference/transcription/research service;
+- cannot be sold, redeemed for fiat/crypto or used to pay unrelated merchants;
+- ledger has issue, consume, expire, refund/adjust and audit events;
+- clear expiry/refund rules and a zero-negative-balance policy;
+- legal review must confirm the design does not constitute e-money, a payment account, stored value or a regulated payment instrument. Avoid calling them "cash", a bank balance or a credit card.
+
+**B. Company virtual expense cards (later, via issuer):**
+- use an authorised card-issuing/BaaS partner; the partner handles programme eligibility, account-holder/cardholder onboarding, card network, safeguarding/settlement and regulatory duties according to contract;
+- Stripe Issuing offers live-mode access only after a separate application and eligibility review; Stripe's support page says commercial Issuing is supported in the US, UK and certain EU countries, and test mode does not imply live approval. Historical Stripe launch material explicitly included Latvia among European launch countries; confirm current Latvian entity/cardholder eligibility directly with Stripe before relying on it;
+- Adyen Issuing documents virtual and physical Visa/Mastercard issuance in the EEA and requires onboarding through its sales process;
+- cards should be business expense/debit/prepaid instruments funded from an approved company balance, with per-card merchant category, amount, time and country controls. Do not promise consumer revolving credit or lending.
+- do not create or display card PAN/CVV in our own application; use issuer-hosted tokenisation/embedded components. No raw card data in AI prompts, logs or repository.
+
+**C. General-purpose stored value / redeemable credit:**
+- if users pay us funds and we issue monetary value that is stored, represents a claim against us and is accepted by third parties, it may be e-money under Latvian law.
+- Latvijas Banka says an authorisation is required for e-money issuance as a general rule. A registered small EMI has narrow closed-loop/Latvia-only conditions and is not a shortcut for a widely accepted card balance. A card usable at merchants outside the closed loop changes the analysis.
+- Do not launch reloadable transferable balances, card-linked stored value or cash-out until Latvijas Banka/legal counsel classifies the exact structure and the issuer/EMI arrangement is signed.
+
+Official references:
+- Latvijas Banka e-money services (updated 2026-06-03): https://www.bank.lv/en/component/content/article/681-services/760-services-for-fintechs/17697-e-money-services
+- Latvijas Banka licensed EMI (updated 2026-07-15): https://www.bank.lv/en/operational-areas/licensing/electronic-money-institutions/licensed-electronic-money-institution
+- Latvijas Banka registered EMI limitations (updated 2026-07-15): https://www.bank.lv/en/operational-areas/licensing/electronic-money-institutions/registered-electronic-money-institution
+- Stripe Issuing application and country conditions: https://support.stripe.com/questions/how-to-apply-for-issuing
+- Stripe Issuing European launch information: https://stripe.com/gb/newsroom/news/stripe-issuing-launches-in-europe
+- Adyen Issuing EEA documentation: https://docs.adyen.com/issuing/
+
+### 17.6 Commercial models
+
+- Public-Web Research API: subscription based on accepted public-domain/source scope, requests/pages, retention and export rights.
+- Customer Exposure Monitor: monthly domain/asset coverage, alerts and evidence receipts for owned/authorised domains.
+- Residential Network Quality Insights: aggregate latency/availability by coarse region/ASN from opt-in one-shot probes to our own endpoints; never sell raw IP or route customer traffic through participants.
+- AI Usage Wallet: purchase service units for our own inference/transcription tasks; no cash-out/transfer by default.
+- Corporate Expense Card Console: later issuer-integrated admin controls and reconciliation; do not issue cards ourselves before regulatory and sponsor approval.
+
+### 17.7 Implementation order / acceptance
+
+1. Build public-web agent sandbox without residential proxying: outbound firewall, safe URL fetch, SSRF/DNS-rebinding defenses, robots/terms and rate-budget controls.
+2. Add own-domain proof-of-control and passive exposure monitoring; output redacted signals only.
+3. Add optional residential network measurement client restricted to fixed first-party endpoints, explicit consent and short-lived raw-IP processing; default OFF.
+4. Add non-cash internal service-credit ledger (not an externally redeemable wallet); legal review before public sale.
+5. Only then assess Stripe Issuing/Adyen for company expense cards; test-mode success is not live issuance approval.
+6. Before any stored-value/card wallet or customer money flows, obtain Latvijas Banka perimeter advice and agree an authorised issuer/EMI/payment partner.
+
+Acceptance tests:
+- Participant device cannot be used as an arbitrary proxy; requests to non-allowlisted domains fail closed.
+- Raw IP is absent from application analytics, agent prompts and task output; retention is documented and testable.
+- All network tests display purpose/destination/bytes and have a working stop/revoke path.
+- Agent cannot access localhost, private networks, cloud metadata, local files, cookies, secrets or arbitrary ports.
+- Crawler uses a named identity, caches robots policy, observes rate budgets and logs source provenance.
+- Leak-monitor only scans proven owned/authorised assets; secrets are redacted; no credential testing occurs.
+- Internal credits cannot be transferred, redeemed or spent at third parties.
+- Virtual cards can only be provisioned in issuer sandbox until written live approval; cardholder/KYC/merchant-category and per-card risk controls are tested.
+
+**No residential proxy pool, internet-wide IP scanner, leaked-credential database, payment card, credit balance, card account, issuance programme, cloud resource or agent internet access has been activated by this documentation change. No external scan, proxy traffic, funding action or merge is authorised.**

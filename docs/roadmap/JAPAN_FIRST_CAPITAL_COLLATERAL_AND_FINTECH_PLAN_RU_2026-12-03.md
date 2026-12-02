@@ -291,3 +291,29 @@ This document is documentation-only. It does not activate a payment rail, issue 
 - Stripe Issuing Japan: https://stripe.com/en-jp/issuing
 
 **No loan, collateral pledge, financial transaction, fund, card issue, wallet, entity, proxy, GPU service, paid provider or merge was activated by this plan.**
+
+
+## 14. EU → Japan → USA non-dilutive funding and minimum dilution
+
+The operational funding register is owned by Miniature Inference PR #21:
+docs/funding/EU_JAPAN_US_NON_DILUTIVE_FUNDING_2027_RU_2026-12-03.md.
+
+Current order:
+1. Latvia/EU vouchers and free EuroHPC compute, followed by EIC Accelerator grant-only if TRL/evidence supports it.
+2. Japan NEDO NEP 2027 planned ¥5m/¥30m corporate tracks, then local Tokyo deep-tech programmes only after real Japan market/R&D presence and a new open call.
+3. USA NSF SBIR/STTR only if the applicant genuinely meets US 51% citizen/permanent-resident ownership/control and PI employment rules. Current Latvia-controlled applicant is not automatically eligible. EDA Build to Scale is an ecosystem grant, not cash for the startup.
+
+Key ceilings are not additive or guaranteed:
+- LIAA intro voucher up to €10k at 100%; classic up to €25k at 85%; design up to €5k at 85%; HQE up to €25k at 45%. Latest programme news says applications while available, with implementation by 29 February 2028.
+- EIC Accelerator grant-only up to €2.5m for qualifying TRL6–8. Select grant-only to avoid equity; it is competitive and one-time within Horizon Europe 2021–27, with ability to commercialise without EIC Fund equity.
+- Japan NEDO NEP preliminary announcement: planned ceiling up to ¥30m in a 100% track, expected late-Dec 2026–late-Jan 2027 application window, final guidelines pending.
+- Tokyo Deep Tech Launchpad up to ¥100m over three years and Tokyo Strategic Innovation up to ¥80m were published for cohorts whose application windows have already closed. Track next cohorts; do not model immediate cash.
+- NSF Phase I up to $305k / Phase II up to $1.25m / Fast-Track up to $1.555555m but qualifying ownership/control required.
+- EuroHPC AI Factories and AMD compute credits are in-kind capacity, not cash.
+
+Public-market capital:
+- Primary IPO sale issues new company shares and brings proceeds to the company but dilutes existing owners.
+- Secondary sale transfers existing shares and pays the seller, not the company. It does not create corporate treasury cash.
+- Smallest dilution means maximise grants/customer revenue/vendor credits first, then receivables/equipment finance, then raise only the minimum primary equity. Public-market access requires audited statements, registration, disclosure, governance, float and market standards; no reliable future stock-return forecast exists.
+
+No public-market transaction, security sale, application or company restructuring is authorised by this plan.

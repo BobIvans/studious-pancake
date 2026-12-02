@@ -1408,3 +1408,15 @@ For payments-only experiments, replace the lender/builder gate with merchant/pro
 - Circle Arc public mainnet launch (2026-09-16): https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet
 - Circle MiCA redemption policy: https://www.circle.com/legal/mica-redemption-policy
 - Solana payments / x402 / Solana Pay: https://solana.com/developers/docs/payments
+
+
+## 21. Private share-backed lending and international group structure
+
+The detailed evidence and decision gates are recorded in docs/roadmap/CAPITAL_EFFICIENCY_AND_LENDER_READINESS_RU_2026-12-02.md §§13–15 and tracked by issue #726.
+
+Key rules:
+- Founder personal borrowing against founder-held shares, a parent pledge over subsidiary shares and a loan to the operating company are distinct legal/accounting transactions.
+- There is no universal private-share loan maximum. Standard Lombard lenders may decline unlisted shares; specialist advances are bespoke and based on independent share-class valuation, enforceable pledge rights and an exit/repayment path.
+- The global group plan starts with real Latvian/EU substance if factually appropriate; US/UK/Canada/Australia subsidiaries are added only when local payroll, tax, contracts or regulatory presence justify them.
+- Russia is a separately screened and disabled expansion lane; no routing, ownership or payment structuring to bypass sanctions.
+- A projected $1bn valuation, unverified token throughput, TVL or pending grants are not collateral or debt-service cash.

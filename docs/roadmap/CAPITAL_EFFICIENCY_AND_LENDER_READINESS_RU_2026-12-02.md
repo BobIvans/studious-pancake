@@ -202,3 +202,78 @@ $1.99 и $2.39 здесь — два сценарных input, обсуждав�
 - ALTUM Credit Guarantees (Latvian criteria): https://www.altum.lv/pakalpojumi/biznesam/kredita-garantijas/
 
 **No grant application, credit request, loan, share pledge, paid subscription, GPU VM, provider activation or merger was initiated by this document.**
+
+
+## 11. Krypton Capital Desk, private-equity boundary and valuation evidence
+
+### 11.1 Что допускается в первой версии приложения
+
+Capital Desk может быть единым интерфейсом для корпоративного treasury/evidence management:
+- cash runway, AP/AR, invoices, debt schedule and covenant calendar;
+- гранты и compute credits с состояниями PENDING / APPLIED / AWARDED / AVAILABLE / USED / REIMBURSED / EXPIRED;
+- cap table, dilution scenarios, board/investor reporting и data-room checklist;
+- сравнение банковских/лизинговых/ALTUM offers по полной стоимости;
+- portfolio monitoring только как пользовательский read-only dashboard или учёт собственного имущества, если это разрешено договором и законом.
+
+Первая версия не должна принимать деньги от сторонних инвесторов, хранить их активы, самостоятельно выбирать/покупать ценные бумаги или доли, размещать ордера, обещать доходность либо выступать нелицензированным фондом. Software dashboard, аналитика и fund administration не эквивалентны лицензии на управление инвестициями.
+
+### 11.2 AIFM / MiFID perimeter в Латвии
+
+Официальные страницы Latvijas Banka, проверенные 02.12.2026, указывают:
+- зарегистрированный AIFM: активы под управлением ниже €500m при соблюдении режима без leverage и без redemption rights в течение 5 лет от первого инвестирования; минимальный начальный капитал €15,000; регистрация сама по себе не даёт трансграничного права;
+- лицензированный внешний AIFM: минимальный начальный капитал €125,000;
+- лицензированный внутренний AIFM: минимальный начальный капитал €300,000;
+- инвестиционные услуги, включая управление портфелем финансовых инструментов, относятся к отдельному authorization perimeter.
+
+Это только ориентиры по начальным капиталовым требованиям; конкретная структура фонда/менеджера, asset classes, investors, leverage, redemption terms, depositary, valuation, risk management, governance, AML/KYC, marketing and cross-border permissions требуют письменной квалификации юристом и pre-application discussion с Latvijas Banka. Не выбирать режим по одному только размеру фонда.
+
+В продукте следует реализовать feature flag INVESTMENT_MANAGEMENT=false. После юридического допуска интегрировать отдельного authorised AIFM/firm по договору; не превращать приложение в кастодиана или discretionary manager по умолчанию.
+
+### 11.3 $1B — целевой сценарий, не доказанная оценка
+
+$1bn valuation нельзя получить из целевого TPS, числа coding tokens, размера GPU, pending grant, LOI без оплаты или суммы заявленного займа. Инвестиционная/кредитная презентация должна показывать диапазоны и фактическую доказательную базу:
+1. Paid customer pilots, actual cash collected, renewals, churn and signed contracted backlog.
+2. ARR/MRR quality, gross margin after GPU, tools, support, review and rework, customer concentration.
+3. independently accepted coding tasks/hour, quality benchmark, cost per accepted task, service reliability and security.
+4. IP chain of title, licences, team, distribution, customer references, governance and audited financials.
+5. Cap table, historic rounds, dilution, liquidation preferences, debt and outstanding warrants.
+
+Построить downside/base/upside valuation sensitivities по сопоставимым публичным и частным компаниям с указанием даты и выборки. Не подбирать единственный multiple для достижения желаемой цифры и не использовать forecast valuation как collateral.
+
+### 11.4 Крупный долг и валюта займа
+
+Цель — не максимальная номинальная сумма займа, а максимальная сумма, которую downside cash flow устойчиво обслуживает без валютного/ликвидного кризиса.
+
+- Для компании с EUR revenue and EUR payroll/equipment bills базовый comparison начинается с EUR debt: currency match уменьшает валютный риск.
+- JPY/CHF/USD debt сравнивается только после all-in FX hedge quote, stress test и учёта natural hedges. Более низкая policy rate в другой стране не означает более низкую all-in стоимость займа в EUR.
+- Считать fixed/floating rate, reference-rate reset, origination/commitment/arrangement fees, guarantee fee, mandatory balances, insurance, legal/appraisal cost, collateral haircuts, covenants, personal guarantees, prepayment penalties и hedging/basis costs.
+- Сравнить debt-service в исходной валюте и EUR при сценариях +/−10%, +/−20% FX shock, higher benchmark rate, lower utilisation and delayed customer payment.
+- Письменные term sheets минимум от трёх сопоставимых lenders важнее headline rate из рекламной страницы.
+
+На срезе ECB от 02.12.2026 ключевые ориентиры ECB: deposit facility 2.50%, main refinancing 2.65%, marginal lending 2.90%; Bank of Japan показывает ставку complementary deposit facility 1.25% с 24.09.2026 и guideline около 1.25%. Это денежно-кредитные ориентиры центральных банков, а не цены, доступные конкретной компании. ECB reference rate 02.12.2026 показывает примерно 1 EUR = 175.17 JPY; движение курса может многократно превысить процентную экономию. Не делать валютный арбитраж на кредитном балансе.
+
+### 11.5 Lender capacity / collateral evidence
+
+- ALTUM credit guarantee screening assesses borrower creditworthiness, project viability, source of funds, collateral and project risk.
+- Опубликованные финансовые ориентиры ALTUM include adjusted equity ratio >=20%, net liabilities/EBITDA <=5 and DSCR >=1.2 (with separate threshold for certain property projects). Это требования конкретной программы/оценки, не автоматическое право на деньги.
+- Loan size должна следовать из DSCR/downside cash flow, actual invoices, paid customers, equipment resale value and enforceable collateral; projected €1bn valuation или token throughput не заменяют эти элементы.
+- Grants, AMD credits, free compute, stablecoin TVL, expected flashloan liquidity and uncollected receivables are never debt-service cash.
+- Не использовать personal guarantee/house pledge or cross-currency loan without written downside analysis and independent legal advice.
+
+### 11.6 Управление инвестициями и заработок приложения
+
+Позиционирование продукта: "AI Capital Operations & Evidence Desk" — автоматизация учёта, отчётности, risk monitoring, research and workflow. Не обещать "AI earns for you"; алгоритм может показывать сценарии и риски, но размещение капитала и управление сторонними активами требуют лицензированного лица, клиентских соглашений, suitability/appropriateness and conduct controls.
+
+## 12. Дополнительные официальные источники, проверено 2026-12-02
+
+- Latvijas Banka — Alternative investment fund managers: https://www.bank.lv/en/operational-areas/licensing/alternative-investment-fund-managers
+- Latvijas Banka — Investment service providers: https://www.bank.lv/en/operational-areas/licensing/financial-instrument-market/investment-service-providers
+- Latvijas Banka — Registered AIFM (Latvian): https://www.bank.lv/darbibas-jomas/licencesana/alternativo-ieguldijumu-fondu-parvaldnieki/registrets-alternativo-ieguldijumu-fondu-parvaldnieks
+- Latvijas Banka — Licensed AIFM: https://www.bank.lv/darbibas-jomas/licencesana/alternativo-ieguldijumu-fondu-parvaldnieki/licencets-alternativo-ieguldijumu-fondu-parvaldnieks
+- Latvijas Banka — Investment management companies: https://www.bank.lv/en/operational-areas/licensing/investment-management-companies
+- ALTUM — Credit guarantees: https://www.altum.lv/pakalpojumi/biznesam/kredita-garantijas/
+- ECB — Key interest rates: https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html
+- ECB — Euro foreign exchange reference rates: https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html
+- Bank of Japan — Market operations and interest rates: https://www.boj.or.jp/en/
+
+**No investment-management company or fund was formed, no fund was marketed, no investor money was collected, no portfolio/order was managed, and no debt/guarantee/FX hedge was requested by this document.**

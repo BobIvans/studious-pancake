@@ -369,3 +369,173 @@ Paper route qualification is a separate advanced gate after the research product
 **Next execution action:** refresh current SHA and PR ancestry, then close the first dependency-closed set: CAM/WIN prerequisites + DATA-01 + ASSET-01 + DISC-01. In parallel, prepare the first paid pilot specification and client demo using only proven read-only capabilities.
 
 No merges are authorized by this plan.
+
+
+---
+
+## 11. Non-dilutive capital, free technology credits and debt roadmap (RU)
+
+**Snapshot date:** 2026-12-02. This is a curated, source-checked shortlist for a Latvia/EU-based AI software and Web3 research startup, not a guarantee of eligibility, award or a complete global database. Recheck each call, budget, state-aid ceiling, terms and application window immediately before submitting.
+
+### 11.1 Capital policy
+
+The financing order is:
+
+1. Free/non-cash support and narrowly scoped grants.
+2. Paid pilots, annual prepayments, implementation contracts and customer-funded R&D.
+3. Cloud/GPU credits and vendor discounts, with hard spend controls.
+4. Business loans, equipment leasing, receivables finance and project finance supported by company cash flows/assets.
+5. Founder personal borrowing secured by private shares only after independent valuation, stable liquidity and a lender-approved legal structure.
+
+**Do not sell or issue equity as the default financing path.** Exclude ordinary equity rounds, SAFE/convertible notes, warrants, token sales that transfer economic rights, and venture funds unless the founder separately approves dilution. A grant, credit or loan is not equivalent to cash in the bank.
+
+Do not mix:
+- Grant = non-repayable support for eligible project costs, subject to award, co-financing, audit and state-aid rules.
+- Cloud/API credit = vendor-specific usage balance; not payroll, rent, cash or a transferable asset.
+- Loan/lease/factoring = repayable financing with interest, fees, covenants and default risk.
+- Founder share-backed facility = personal debt secured by the founder's own shares; not an early-stage grant and not a substitute for operating revenue.
+
+### 11.2 Latvia: first applications to qualify
+
+| Instrument | Published support | What it can fund / hard conditions | Priority |
+|---|---:|---|---|
+| LIAA Innovation Voucher | Exploration up to €10,000 at 100%; classic up to €25,000 at 85%; design up to €5,000 at up to 85%; HQ employee support up to €25,000 at 45% | Product/technology feasibility, industrial research, experimental development, design, IP protection, certification/testing and qualified staff. External service-provider/research-organisation involvement is part of the scheme. Open while funding remains; project completion no later than 2028-02-29 on the current programme page. No tax debt above €150. The page lists financial intermediation as excluded: get written confirmation of the correct NACE/activity and eligible scope before presenting any Web3/flashloan activity as eligible. | P0 |
+| LIAA Start-up Support | Up to €300,000 programme cap; up to 45% of eligible highly qualified employee remuneration, calculated from actual eligible hours; tax incentives also available | Latvian high-growth innovative startup; either qualified VC investment in the startup/parent/subsidiary or an innovative product already ready for first-customer testing. Standard period 12 months; up to 24 months where qualified VC investment is at least €150,000. Open until funds exhausted, no later than 2027-04-30. This is wage co-financing, not unrestricted cash for the founder. | P0 after first-customer test readiness |
+| LIAA Science-intensive Start-up support | 50% of eligible costs, up to €150,000 per application | Only where the commercial entity (not older than five years) commercialises technology developed by a registered scientific institution and has the required IP transfer/licence or qualifying scientist-shareholder connection. Eligible cost types include staff, outsourcing, prototype materials, foreign events and indirect costs. Open while funds remain, no later than 2027-04-30. Do not manufacture an artificial university/IP relationship; pursue only if genuine. | Conditional P1 |
+| LIAA Export Aid Action Plan | 60% of eligible costs, up to €40,000 per calendar year, additionally capped at 30% of last completed financial year's net turnover | Latvian-registered SME, at least one completed financial year, at least 9 quality points, no tax debt above €1,000. Can support eligible export events, conferences, matchmaking, certification and marketing materials/layout work. Current English programme page says apply by 2026-12-31 or while funds remain. It is reimbursement after eligible activity and payment request, not advance cash. The page notes a fintech exception to the general financial-intermediation exclusion; obtain written confirmation that the actual proposed activity and NACE qualify. | P0 only if turnover + docs already exist |
+| LIAA pre-incubation | Free, non-financial support | Business consultations, mentoring and training for Latvian innovative/export-oriented businesses up to three years old preparing for incubation. Open until 2027-06-30 per the current idea/start-up page. No grant cash. | P2 |
+| ALTUM Start-up Loan | €2,000–€250,000; published fixed rate from 4.9% | Repayable business loan. Working capital up to 3 years; equipment/investment up to 10 years; real estate up to 15 years. Can apply before company formation with a clear business plan; company/business eligibility and credit assessment apply. This is not a personal loan against the founder's private shares. | P1 after credible business plan |
+| ALTUM Credit Guarantee | Up to 80% of financing principal, up to €25m and up to 10 years (programme headline limits) | A state guarantee can help a creditworthy company with insufficient collateral access a bank loan. It does not erase the company's repayment obligation and is not cash paid to the founder. A published 0% guarantee-premium promotion applied only to applications through 2026-06-30 and is expired as of this snapshot; obtain today's fee/price list and confirmation of remaining programme availability before modelling it. | P1 after positive financial history |
+
+Official pages:
+- LIAA Innovation Vouchers: https://liaa.business.gov.lv/en/atbalsta-iespejas/inovaciju-vauceru-atbalsts
+- LIAA Start-up Support: https://liaa.business.gov.lv/en/atbalsta-iespejas/jaunuznemumu-atbalsts
+- LIAA ideas/start-ups (pre-incubation and science-intensive support): https://liaa.business.gov.lv/en/support-opportunities/ideas-and-start-ups
+- LIAA Export Aid: https://liaa.business.gov.lv/en/atbalsta-iespejas/eksporta-atbalsta-darbibu-plans
+- ALTUM Start-up Loan: https://www.altum.lv/en/services/enterprises/loan-for-starting-a-business/
+- ALTUM Credit Guarantees: https://www.altum.lv/en/services/enterprises/credit-guarantees/
+
+**Eligibility guardrail:** the two repositories contain Web3/flashloan research as well as AI/software work. Do not misclassify regulated financial intermediation as generic software to pass a grant eligibility test. Apply for a genuinely distinct AI infrastructure/software product only where the entity's real activity, NACE code, cost allocation, IP rights and programme rules support it. Ask LIAA for a written eligibility view before incurring costs.
+
+### 11.3 Open-source and EU non-dilutive calls
+
+| Programme | Published support / timing | Fit and restriction |
+|---|---|---|
+| NLnet CodeSupply | €5,000–€50,000; call deadline 2027-01-03 at 12:00 CET | Strong candidate for a separate, reusable open-source software supply-chain module: dependency/provenance metadata, SBOM, licence intelligence, package integrity and open standards. Funded results must be released under a recognised free/open-source licence. The NLnet application form asks applicants to disclose generative-AI assistance and provide prompts/unedited output; the proposal must be the team's own human-authored application. Do not put proprietary flashloan strategy IP or paid inference runtime into the open-source work package. |
+| EIC Accelerator 2027 — grant-only option | Grant component below €2.5m for eligible innovation activities, generally TRL 6–8; 2027 cut-offs listed as 2027-01-20, 2027-03-17, 2027-09-01 and 2027-11-04 | EU startup/SME can apply. Grant-only is available only under cumulative conditions, once per beneficiary over Horizon Europe 2021–2027; applicant must show capacity and resources to commercialise/scale without EIC Fund equity. Select grant-only explicitly. Blended finance includes direct equity or quasi-equity/convertible instruments and is outside the no-dilution default. Requires substantially more mature technology, traction and commercial plan than a documentation-only MVP. |
+| Horizon Europe 2027 AI/data calls | Examples open 2026-11-17 and close 2027-03-18: HORIZON-CL4-2027-04-DATA-03 (decentralised/federated/sustainable AI data processing) and DATA-09 (energy efficiency of AI data processing in data centres) | Consortium research/innovation calls, not a solo-founder quick loan. Build a consortium with a university, research organisation, AI infrastructure operator or data-centre/energy partner. Published expected EU contribution is per funded project, not money for one startup. Only join if the call text and work package match the real product. |
+| LIAA Science-intensive Startup | See Latvia table above: 50%, up to €150,000 | Relevant only for genuine commercialisation of research-institution IP; a normal independent codebase does not qualify automatically. |
+
+Official pages:
+- NLnet CodeSupply: https://nlnet.nl/CodeSupply/
+- NLnet application / AI-use requirements: https://nlnet.nl/propose/
+- EIC 2027 programme: https://eic.ec.europa.eu/eic-funding-opportunities/eic-funding-opportunities-2027_en
+- EIC Accelerator grant-only rules: https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en
+- EU Funding & Tenders call search: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/calls-for-proposals
+
+### 11.4 Free or low-cost technology programmes (not cash)
+
+| Provider / programme | Published offer | Eligibility, limitation and operating rule |
+|---|---:|---|
+| AMD Developer Cloud | Initial $100 AMD Developer Cloud credit for eligible AMD AI Developer Program members | MI300X usage only, hosted through a third-party cloud. Credits expire 30 days after deposit unless the confirmation states otherwise. A payment method can be charged automatically after credits run out; powered-off GPU instances continue to incur charges until destroyed. Use a short approved benchmark window, budget cap, alerts and a destroy-instance check. Do not treat earlier Token Lab points as the same $100 grant. |
+| AWS Activate — Founders | Starts at $1,000, selected self-funded startups may receive up to $5,000 | Pre-Series B, founded within 10 years, paid-tier AWS account and prior-credit eligibility conditions. Apply as self-funded if genuinely bootstrapped. Portfolio tier up to $200,000 requires an Activate Provider Org ID; extra AI-startup credits are invite-only after Portfolio. Credits only offset eligible AWS charges. Published response estimate: 5–10 business days after application. |
+| Google for Startups Cloud | Start tier up to $2,000; funded scale tiers up to $200,000, with up to $350,000 for qualified AI startups | Start tier is for very early companies with a working MVP and clear business model. Higher tiers require verifiable pre-seed–Series A funding and age/credit-use criteria. Not cash and not portable; restrictions include crypto mining, certain regulated sectors, consultancies/dev shops and token distribution contrary to local rules. Get written eligibility confirmation for the Web3 research product. |
+| Microsoft for Startups | Advertised up to $150,000 in Azure startup credits | Application/tier based; credits fund Azure usage, not salaries or cash expenses. Confirm current eligibility and expiry/usage terms in the application before budgeting. |
+| NVIDIA Inception | Free programme; no application or membership fee and no equity requirement | Offers training, technical ecosystem, preferred pricing and partner offers, not a guaranteed cash grant or GPU allocation. Public eligibility includes an incorporated company, website, at least one developer and under 10 years old. NVIDIA lists cryptocurrency-associated companies among exclusions, so do not assume Studious Pancake qualifies; get written confirmation for any truly separate AI entity without misrepresenting the group. |
+
+Official pages:
+- AMD Developer Cloud: https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html
+- AMD AI Developer Program: https://developer.amd.com/
+- AWS Activate: https://aws.amazon.com/startups/credits/
+- Google for Startups Cloud: https://cloud.google.com/startup
+- Google programme FAQ: https://cloud.google.com/startup/faq
+- Microsoft for Startups: https://www.microsoft.com/en-us/startups
+- NVIDIA Inception: https://www.nvidia.com/en-eu/startups/
+
+**Credit hygiene:** use separate provider budgets, maximum spend caps, billing alerts, resource auto-shutdown where supported, storage/egress checks and explicit destruction of metered GPU instances. Credits cannot be added together as if they were cash: they are provider-specific, expire, may exclude some services/regions, and often cannot be transferred or resold. Do not commit the product architecture to one vendor merely to use a large credit headline.
+
+### 11.5 Commercial capital that does not dilute founder ownership
+
+These are usually the fastest sources of real operating cash once there is a product to sell:
+
+1. Paid design-partner pilots with a fixed statement of work, acceptance criteria, data/security terms and payment milestones.
+2. Annual SaaS prepayment in exchange for a transparent discount; book revenue and deferred service obligations correctly.
+3. Paid enterprise integration, on-premise deployment and support agreements.
+4. Research/engineering contracts and consortium subcontracting where the customer funds a defined deliverable.
+5. Invoice/receivables finance against accepted invoices from creditworthy customers, once recurring invoices exist; check recourse, fees and assignment clauses.
+6. Hardware leasing or equipment finance secured by the actual servers, with a matching customer contract or utilisation plan.
+7. Project finance/SPV for a later data-centre or GPU cluster, secured by project equipment, contracted utilisation and project cash flows; keep recourse/parent guarantees explicit.
+
+These are not free: customer prepayment creates a delivery obligation; a loan/lease creates repayment and default risk; factoring may be with recourse. They generally preserve equity but require real contracts, margins and a credible repayment source.
+
+### 11.6 Founder personal loan secured by private shares — late-stage only
+
+This is deliberately separated from the company-level funding stack.
+
+- It is a bespoke private-bank/private-credit transaction, not a generally advertised Latvian startup subsidy.
+- A private company's headline valuation is not a liquid collateral value. A lender may heavily discount the shares or decline them entirely.
+- Before a lender can price it, the founder must have clear title, a clean cap table, assignable/pledgeable shares, no conflicting liens, enforceable security under the issuer's law, independent valuation, financial statements, audited or otherwise lender-accepted accounts, material customer contracts and a sustainable debt-service source.
+- Lender diligence will test transfer restrictions, pre-emption rights, shareholder agreements, change-of-control clauses, minority/majority rights, exit routes, distributions, governance and the process for selling shares after default.
+- No universal LTV is assumed. Do not apply a public-listed-stock SBLOC haircut to private shares. No credit amount is assumed until a real lender issues a term sheet.
+- Keep this as a future founder-level facility; do not make a HoldCo guarantee, cross-collateralise all subsidiaries or pledge 100% of voting shares by default.
+- Proceeds for buying more securities/shares may be prohibited or heavily constrained by the loan agreement. Never build a circular levered-buyback model or assume the lender approves it.
+- A founder personal loan remains the founder's personal liability even if proceeds are on-lent to the company. Use documented shareholder-loan/equity paperwork, arm's-length terms, tax advice and board approvals.
+
+### 11.7 Application and readiness pack — canonical evidence, no duplicate trackers
+
+Create one dated funding evidence pack in the existing Miniature Inference task/evidence control plane and link it from the two repository roadmaps. Do not create a second scheduler, CRM, ledger or RepoIntel graph.
+
+Required pack:
+- legal entity and ownership documents; beneficial-owner/KYC pack; company age, country and correct NACE activity;
+- founder CVs, team roles, employment contracts and timesheets for wage support;
+- product one-pager, architecture, demo, roadmap, TRL rationale and first-customer testing plan;
+- IP chain of title for all code, models, data, trademarks and third-party licences;
+- security/privacy, sanctions, data protection, AI governance and regulated-activity analysis;
+- customer LOIs/contracts, paid-pilot receipts, invoices, churn/retention and pipeline evidence;
+- 12–24-month budget, unit economics, forecast, cash runway, debt service coverage and downside case;
+- itemised eligible cost plan, supplier quotations, procurement/related-party checks, VAT treatment and cost-allocation map;
+- EDS de minimis statement/register and other state-aid disclosures;
+- source page URL, checked date, call deadline, remaining budget if published, application owner, submitted evidence hash, decision, grant agreement, milestones and reimbursement status.
+
+Prevent double funding: the same invoice, employee hours, equipment or deliverable must not be charged to two programmes. Record co-financing and de minimis/state-aid accumulation before every application.
+
+### 11.8 Two-repo funding allocation and execution order
+
+| Funding target | Canonical product/work owner | Proposed use |
+|---|---|---|
+| First customer cash and annual prepayments | Miniature Inference commercial gateway | Voice/coding agent pilot, API usage metering and support |
+| Cloud credits | Miniature Inference inference-provider adapter | Portable benchmark and inference testing; keep vendor routing abstract |
+| LIAA Innovation Voucher | The genuinely eligible AI/software product work package | Independent feasibility, prototype test, certification or research provider work; exclude any ineligible financial-intermediation activity |
+| LIAA Start-up Support | Miniature Inference engineering/R&D roles | Eligible HQ employee hours on distinct technical problems and product R&D |
+| NLnet CodeSupply | A deliberately separate open-source Studious RepoIntel supply-chain module | SBOM, provenance, dependency and licence tooling released openly; no proprietary trading strategy code |
+| EIC/Horizon Europe | Cross-repository research proposal, with research/industry consortium as needed | Trustworthy AI agents, decentralised/federated AI processing or sustainable AI compute only when the exact topic and TRL match |
+| ALTUM / bank / leasing | Company or project borrower, not founder's personal share collateral | Working capital or hardware backed by business plan, equipment and contracted cash flows |
+| Founder share-backed finance | Founder personally | Only after credible private-share valuation/liquidity, lender term sheet and independent legal/tax review |
+
+### 11.9 Dated priority queue
+
+| When | Action | Stop/acceptance criterion |
+|---|---|---|
+| 2026-12-02 to 2026-12-09 | Check company/NACE/ownership eligibility with LIAA; assemble export-aid and Innovation Voucher eligibility pack; make a no-cost NVIDIA/AWS/Google/Microsoft/AMD application inventory | No paid subscription or cloud provisioning without owner approval; written eligibility for finance/Web3 boundaries |
+| Before 2026-12-31 | Submit LIAA Export Aid only if the company has the prior completed financial year, turnover, quality score and eligible export costs | Do not rush an ineligible or incomplete request |
+| Before 2027-01-03 12:00 CET | Human-led NLnet CodeSupply proposal for a separable open-source supply-chain component | Team confirms public licence, scope, budget and own proposal text |
+| 2027-01-20 / 2027-03-17 | EIC Accelerator short/full proposal pathway, grant-only only, if TRL 6–8 and scale-up resources exist | Do not request blended finance/equity under the no-dilution policy |
+| By 2027-03-18 | Horizon Europe consortium decision for the matching AI/data processing calls | Join only with named consortium roles, real R&D content and a costed work package |
+| Before 2027-04-30 | LIAA Start-up Support and science-intensive support (only if actual IP conditions are met) | Eligible product, first-customer testing evidence, time sheets and no double funding |
+| Ongoing after first invoices | ALTUM/bank debt, invoice finance and equipment lease | Repayment supported by downside-tested cash flow; compare APR, fees, security and guarantees |
+| Later stage only | Founder private-share facility | Independent valuation + lender's written indicative terms + legal enforceability + conservative debt-service case |
+
+### 11.10 Financing DoD and hard exclusions
+
+The capital plan is ready for an application only when:
+- the actual legal applicant, activity, owners and IP chain are identified;
+- current official rules and deadline have been rechecked;
+- the specific work package is eligible and separable from other funded tasks;
+- cash grant, reimbursement, vendor credit, loan and personal credit are distinguished;
+- full co-financing, VAT, tax/de minimis, deadlines, audit and repayment obligations are recorded;
+- no revenue, valuation, award, credit balance or loan commitment is described as received before actual evidence;
+- any credit card, subscription, GPU VM or paid provider activation requires a separate explicit operator approval.
+
+**Prohibited default assumptions:** no guaranteed approval; no adding published cloud-credit headline values into cash runway; no using grant money for founder personal debt service or unapproved share purchases; no double-funded invoices/hours; no use of ALTUM business loans as personal share-backed liquidity; no automatic warrants or convertible equity; no loan secured by private shares until a real lender validates the collateral.
+
+**No funding applications, credit requests, subscriptions, loans, collateral pledges, cloud VMs or paid provider accounts are submitted or activated by this documentation change. No PR merge is authorised.**

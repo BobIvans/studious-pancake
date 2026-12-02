@@ -180,6 +180,8 @@ $1.99 и $2.39 здесь — два сценарных input, обсуждав�
 
 ## 9. Два репозитория — один финансовый результат, разные owners
 
+Техническая спецификация измерений и receipt contract находится в Miniature Inference PR #21: `docs/finance/CAPITAL_EFFICIENCY_AND_INFERENCE_UNIT_ECONOMICS_RU_2026-12-02.md`. Она переиспользует существующий benchmark/budget/evaluator ownership и не создаёт второй ledger.
+
 - **Miniature Inference** владеет фактическими usage/cost receipts, GPU benchmark, task acceptance, quality-adjusted goodput и lender-ready inference economics.
 - **Studious Pancake** владеет read-only Web3 market/capital evidence и своим отдельным market product. On-chain flashloan capital в `FlashCapitalGraph` не является корпоративным капиталом и не смешивается с банковским долгом/грантом AI компании.
 - Общий coordinator собирает ссылки и проверенные artifacts, но не создаёт второй ledger, scheduler, CRM или evaluator.

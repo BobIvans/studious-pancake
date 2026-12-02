@@ -483,6 +483,8 @@ This is deliberately separated from the company-level funding stack.
 
 ### 11.7 Application and readiness pack — canonical evidence, no duplicate trackers
 
+**Detailed capital-efficiency model:** `docs/roadmap/CAPITAL_EFFICIENCY_AND_LENDER_READINESS_RU_2026-12-02.md`. It separates acquisition cost, all-in cost of debt, restricted compute/grants and dilution; adds current EuroHPC/LIAA/ALTUM checks, GPU-utilization sensitivity, DSCR and lender data-room acceptance criteria. Use this addendum as the detailed source; do not create a second capital tracker.
+
 Create one dated funding evidence pack in the existing Miniature Inference task/evidence control plane and link it from the two repository roadmaps. Do not create a second scheduler, CRM, ledger or RepoIntel graph.
 
 Required pack:

@@ -13,12 +13,18 @@ from tests.intelligence.test_repo_graph import fixture_repo  # noqa: F401
 
 def _args(fixture_repo: Path, state: Path, out: Path, sha: str) -> list[str]:
     return [
-        "--repo", str(fixture_repo),
-        "--state-root", str(state),
-        "--ref", sha,
-        "--task", "Trace the function and its related tests",
-        "--budget-tokens", "2000",
-        "--out", str(out),
+        "--repo",
+        str(fixture_repo),
+        "--state-root",
+        str(state),
+        "--ref",
+        sha,
+        "--task",
+        "Trace the function and its related tests",
+        "--budget-tokens",
+        "2000",
+        "--out",
+        str(out),
     ]
 
 

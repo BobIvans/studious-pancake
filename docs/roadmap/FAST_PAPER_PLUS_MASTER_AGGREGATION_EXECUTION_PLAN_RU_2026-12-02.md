@@ -539,3 +539,209 @@ The capital plan is ready for an application only when:
 **Prohibited default assumptions:** no guaranteed approval; no adding published cloud-credit headline values into cash runway; no using grant money for founder personal debt service or unapproved share purchases; no double-funded invoices/hours; no use of ALTUM business loans as personal share-backed liquidity; no automatic warrants or convertible equity; no loan secured by private shares until a real lender validates the collateral.
 
 **No funding applications, credit requests, subscriptions, loans, collateral pledges, cloud VMs or paid provider accounts are submitted or activated by this documentation change. No PR merge is authorised.**
+
+
+---
+
+## 12. Market-integrity-first Web3 price intelligence and liquidity product (RU)
+
+**Product decision:** build cross-chain market data, price-discovery, payment-quote and market-integrity software. It measures markets and calculates disclosed quotes; it does not try to control, fix or artificially move prices on third-party venues.
+
+### 12.1 Hard legal and product boundary
+
+MiCA Article 91 prohibits attempted market manipulation, including trades, orders or other behaviour that give false/misleading supply, demand or price signals, secure an abnormal/artificial price level, use fictitious devices or disseminate knowingly/ought-to-be-known false information. The Article also discusses dominant-position price fixing, misleading order placement/cancellation and undisclosed conflicts when promoting an asset after taking a position.
+
+Do not implement, facilitate or advertise:
+- wash trading, self-trading or fabricated volume;
+- spoofing, layering, quote stuffing or bait orders;
+- coordinated pump/dump, undisclosed paid promotion or false rumours;
+- flashloan-funded oracle manipulation or temporary reserve distortion;
+- artificial cross-exchange price alignment or price fixing;
+- fake liquidity, synthetic holders, fake TVL/supply or deceptive ticker listings;
+- trades designed to create false market signals rather than execute genuine risk-bearing transactions.
+
+A quote displayed inside our own payment service can be calculated using a transparent, time-limited reference price, fee/spread and slippage policy. It must not be presented as the external market price or as a guaranteed execution price.
+
+### 12.2 Allowed product: Cross-Chain Price Intelligence
+
+**Sell data quality, not control of markets.** Build a read-only intelligence API/dashboard:
+
+1. **Canonical Asset Identity:** chain ID + contract/mint/program address + decimals + issuer/bridge metadata. A ticker/name is display-only, never a unique identifier. Wrapped/bridged assets are linked but remain distinguishable from the canonical asset.
+2. **Source Adapter Registry:** approved DEX pool/CLMM/DLMM/CLOB sources; licensed CEX APIs where contracts permit; public/oracle reference sources such as Pyth and Chainlink where relevant feeds exist; persist source terms, attribution, rate limits and redistribution rights.
+3. **Normalized Observation:** price, quote/base asset, source, chain, market/pool/book ID, timestamp, block/slot, liquidity/depth, volume window, confidence interval, decimals, finality and raw evidence hash/reference.
+4. **Robust Price Index:** independent-source median or trimmed aggregation with liquidity/depth weighting, freshness limits, outlier checks, duplicate-source/correlation grouping and a minimum number of independent sources. Do not treat a thin pool as equal to a deep market.
+5. **Manipulation/Anomaly Sentinel:** detect short-lived reserve changes, thin-pool spikes, abnormal spread/depth, suspicious volume patterns where observable, stale feeds, bridge depegs, source disagreement and oracle deviation. Alert/quarantine; do not trade to force the market back to a target price.
+6. **Transparent Quote Service:** payment conversion quote = selected reference index + disclosed service fee/spread + explicit slippage/expiry. Return source, timestamp, confidence, quote expiry and maximum execution slippage.
+7. **Ticker Publisher:** publish verifiable data through REST/WebSocket/Telegram alerts; optional on-chain attestations only after security, licence, governance and oracle-design review. A ticker is a measurement, not a lever over market price.
+
+Reuse the existing Studious Pancake owners for asset identity, intake, evidence provenance and market graph. Do not create another price graph, scheduler, task ledger, evidence journal, asset resolver or solver.
+
+Technical references:
+- Chainlink Data Feeds aggregate observations from data sources and independent node operators; consumers must read feed decimals and freshness rather than hardcode precision or assume streaming: https://docs.chain.link/data-feeds/price-feeds and https://docs.chain.link/data-feeds/overview
+- MiCA Article 91 market-manipulation prohibition: https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-91-prohibition-market-manipulation
+
+### 12.3 Lawful liquidity and treasury experimentation
+
+Research experiments remain sandboxed and reproducible:
+- **Offline replay:** replay historical pool/order-book observations and calculate spreads, inventory and execution slippage without submitting orders.
+- **Devnet/testnet synthetic market:** deploy test tokens/pools on a non-production network with clearly labelled synthetic liquidity; test price-index robustness, quote expiries, risk limits and circuit breakers.
+- **Transparent liquidity simulation:** model genuine two-sided quotes with max inventory, spread, exposure and loss limits. Any later real market-making requires venue permission, legal review, a written mandate, conflict disclosure where required, independent reference-price guard, logs, human approval and emergency kill switch. Never self-cross or trade with related wallets to fabricate volume.
+- **Flashloan gate:** retain live_enabled=false, sign_enabled=false, send_enabled=false, execution_authority=NONE. Flashloans may only be researched as transaction-atomic financing for genuine, independently evidenced economic routes after exact state/quote/repayment/fee simulation. No flashloan may manipulate an oracle, create an artificial last price, wash trade or push a public ticker.
+
+No public-market experiment is authorised by this documentation.
+
+### 12.4 Monetisation
+
+Candidate paid offers (prices are hypotheses to validate, not market facts):
+- **Market Data API:** free local/devnet sandbox; paid developer/pro tiers for history, provenance, independent-source price indices and alerts.
+- **Institutional Price/Depth Feed:** paid API/WebSocket, SLA, custom asset coverage, audit export and source-rights documentation.
+- **Web3 Payment Quote API:** per-request or monthly subscription for independent conversion quotes, expiry, slippage protection and reconciliation.
+- **Treasury/Market Integrity Dashboard:** subscription for exposure, source divergence, suspicious-liquidity alerts and incident replay.
+- **Research/Paper API:** replayable route economics and capital availability evidence, clearly separated from execution and investment advice.
+
+No guaranteed profit, price target, arb or manipulation service may be advertised. Verify commercial redistribution rights before reselling market data; a free endpoint does not automatically grant resale rights.
+
+---
+
+## 13. Consent-first Telegram + desktop voice-to-code automation (RU)
+
+**Product decision:** one user-controlled assistant converts explicitly selected Telegram content, microphone speech and permitted desktop-app recordings into transcripts, task specifications and reviewable code changes. Reuse Miniature Inference as the sole task orchestrator and Studious RepoIntel as the read-only, SHA-bound context provider.
+
+### 13.1 Capture scope and privacy
+
+- Telegram: accept direct messages sent to the bot and voice/file messages deliberately sent to it. In groups, process messages only when explicitly addressed/replied to or when the group has intentionally configured the bot and informed participants. Keep group privacy mode enabled by default.
+- Do not scrape accounts or unrelated chat history, bypass protected content, or collect messages from groups/channels without authorization. Secret chats are not a bot-ingestion source. Protected, unavailable and deleted messages stay unavailable.
+- Telegram Bot API getFile is the documented download path; the hosted Bot API documents a 20 MB bot-download limit. Use user-initiated uploads/approved self-hosted handling for larger files, not scraping.
+- Desktop audio: optional OBS Studio app-audio capture (for example a selected Chrome/Telegram window) and a separate microphone track. Show a persistent recording indicator, source, start time, visible stop/pause control and post-recording review.
+- Do not record other people or meetings without the required notice, permission and lawful basis. No hidden always-on recording, credential capture, keylogging, background screenshots or unrelated windows.
+- Store audio/transcripts in an encrypted user-controlled folder with configurable retention, deletion/export, access audit and redaction. Default to delete raw audio after transcript approval/retention window unless the user chooses otherwise.
+- Redact passwords, API keys, wallet seeds/private keys, payment card data and authentication codes before LLM context.
+
+### 13.2 Zero-per-minute-cost speech pipeline
+
+Free/local route:
+1. Telegram voice/file → Bot API getFile after explicit user send/forward.
+2. Desktop audio/microphone → OBS app capture with separate tracks; save a local audio file.
+3. Audio normalisation/VAD → local Whisper or faster-whisper → timestamped transcript and language detection.
+4. User review/edit → secret/PII redaction → create task.
+5. Only when local capacity is insufficient and separately approved, route a selected task to an approved cloud/GPU endpoint with usage cap.
+
+OpenAI Whisper code and model weights are MIT-licensed; faster-whisper is MIT-licensed. Local inference avoids per-minute transcription API charges but still consumes CPU/GPU, storage, electricity and operator time. On the Windows i7/16 GB RAM development PC, benchmark tiny/base/small model profiles first; larger models may be slow or memory-constrained. Do not assume the PC contains an MI300X.
+
+Primary references:
+- Telegram Bot API getFile: https://core.telegram.org/bots/api#getfile
+- Telegram bot privacy mode and group-message visibility: https://core.telegram.org/bots/features
+- Telegram content protection: https://core.telegram.org/api/content-protection
+- OBS application-audio capture on Windows 10/11: https://obsproject.com/kb/application-audio-capture-guide
+- Whisper source/model licence: https://github.com/openai/whisper
+- faster-whisper licence: https://github.com/SYSTRAN/faster-whisper/blob/master/LICENSE
+
+### 13.3 Voice-to-code agent pipeline
+
+Explicit user capture → consent check → transcript → secret/PII redaction → intent classifier → task proposal → user approval → RepoIntel exact-SHA context capsule → Miniature Inference task DAG/worker lease → isolated worktree → allowlisted tools → tests/lint/replay → independent evaluator → diff + evidence → human approval → Draft PR.
+
+The assistant can:
+- translate Russian/English voice commands into structured tasks;
+- retrieve selected Telegram messages and user-approved local recordings;
+- summarise and extract decisions, dates, budgets and action items;
+- create coding task packs for both repositories;
+- open allowlisted projects/files/apps, edit in an isolated worktree, run approved tests and prepare a Draft PR;
+- generate payment/invoice drafts and reconciliation summaries, but never move money without a separately authorised payment workflow;
+- expose visible recording stop, pause workers, revoke app permissions and terminate tasks through a kill switch.
+
+It cannot execute arbitrary shell commands from raw speech; use transcripts as authority to trade/sign/borrow/pay/deploy/merge; treat audio as legal/financial approval; sign wallet messages or transactions; reveal credentials; or auto-merge/promote LIVE.
+
+### 13.4 Telegram payments policy
+
+For digital goods/services sold inside Telegram bots or Mini Apps, Telegram's bot documentation instructs using Telegram Stars (XTR). Do not build direct crypto checkout for in-Telegram digital services as the default. Use Telegram Stars for the in-Telegram digital-service flow; assess a regulated PSP or properly authorised/partnered payment flow separately for off-platform services. Wallet connection should be optional, non-custodial and identity/entitlement-only until a separate legal/security review permits more.
+
+Reference: https://core.telegram.org/bots/features
+
+### 13.5 Reuse and ownership
+
+| Capability | Canonical owner |
+|---|---|
+| Telegram connector, transcript review UI, desktop visible capture | Miniature Inference integration layer |
+| Voice/task lifecycle, task DAG, workers, budget governor, event ledger | Existing Miniature Inference owners |
+| Repo snapshots, AST/import/dependency graph, exact-SHA context packs | Existing Studious Pancake RepoIntel |
+| Asset identity, source evidence, price observations, market graph | Existing Studious Pancake canonical owners |
+| Customer billing/entitlements | Commercial gateway in Miniature Inference; licensed PSP/Telegram Stars where required |
+| Independent transcript/code/evidence validation | Existing evaluator/task verification owners |
+
+No second scheduler, task/event ledger, RepoIntel graph, price graph or benchmark harness may be introduced.
+
+---
+
+## 14. Revised funding and free-compute snapshot for these product lanes (RU)
+
+**Snapshot date:** 2026-12-02. Programme caps are published maximums, not cash received, confirmed eligibility, guaranteed awards or values that can all be added together. Recheck availability before applying.
+
+### 14.1 Highest-value non-dilutive cash/grant routes
+
+| Programme | Maximum headline | What the number actually means | Fit / next gate |
+|---|---:|---|---|
+| EIC Accelerator grant component | Below €2.5m | Grant-only route is distinct from blended finance; EIC also has an equity component which is excluded by this no-dilution policy. 2027 dates include 20 Jan, 17 Mar, 1 Sep and 4 Nov. | Only a high-TRL, commercially mature breakthrough (typically TRL 6–8) with capacity/resources to scale without EIC Fund equity. Not a docs-only MVP grant. |
+| Horizon Europe HORIZON-CL4-2027-04-DATA-03 | Around €17.5m EU contribution per selected project; 2 expected, €35m total topic budget | Whole consortium project's contribution, not a single startup's grant. Call opened 17 Nov 2026 and closes 18 Mar 2027. Topic: decentralised, federated and sustainable AI data processing. | Potential fit for portable inference / privacy-preserving voice processing / distributed compute only with credible research-industry consortium and work package. |
+| Horizon Europe HORIZON-CL4-2027-04-DATA-09 | €9–10m per selected project; 4 expected, €39m topic budget | Whole consortium project contribution, not applicant's individual award. Deadline 18 Mar 2027. | Only if the work genuinely advances AI data-centre energy efficiency/sustainability, with data-centre/energy/research partners. |
+| LIAA Start-up Support | Programme cap up to €300,000; 45% of eligible highly qualified employee remuneration | Wage reimbursement/tax relief under programme conditions, not unrestricted founder cash. Requires innovative Latvian startup and qualifying innovation/first-customer testing or other permitted route. Current balance is time-sensitive and is not assumed available here. | P0 eligibility inquiry when product is testable by first customers; prepare role-by-role scope and timesheets. |
+| LIAA Support for Knowledge-Intensive Start-ups | Up to €150,000, up to 80%; possible advance up to 50% after contract | For genuine commercialisation of technology developed by a qualifying research institution with qualifying IP relationship; not ordinary independently written code without that relationship. | Conditional only if the research-institution IP chain genuinely exists. |
+| NLnet CodeSupply | €5,000–€50,000 | Non-dilutive for qualifying open-source software supply-chain/open-internet-stack work. Deliverables must be released under recognised FOSS licence. Deadline: 3 Jan 2027, 12:00 CET. | Separate Studious RepoIntel package: SBOM, provenance, dependency and licence metadata; keep proprietary trading/agent runtime out. |
+| LIAA Innovation Voucher | Up to €25,000, support intensity 45–100% depending on voucher type | Voucher supports eligible external provider costs; introductory voucher up to €10k at 100%, classic up to €25k at 85%, design up to €5k at 85%, HQP support up to €25k at 45%. Open while funds remain; project deadline 29 Feb 2028. | Strong first Latvia application for a genuinely eligible AI/software feasibility, R&D, design or certification package. Written confirmation needed for activity/NACE boundary: financial intermediation is excluded. |
+| LIAA Export Aid Action Plan | Up to €40,000 per year at 60% | Reimbursement for eligible export costs. Also capped at 30% of net turnover in last closed financial year; new/no-turnover businesses do not qualify; requires at least 9 self-assessment points and no tax debt over €1,000. Apply by 31 Dec 2026 or while funding lasts. | Only with eligible Latvian entity, completed financial year and sufficient net turnover. At least about €133,334 prior-year turnover is needed to reach €40k cap; actual eligible costs must be at least about €66,667 at 60%. |
+| LIAA Idea Cup | Cash prizes up to €10,000 | Competition, not always-open grant. Current page lists next competition as planned for August 2027. | Optional founder-level idea competition; exclude from operating cash forecast. |
+
+Primary sources:
+- EIC 2027 Work Programme: https://eic.ec.europa.eu/document/download/ed9ab103-1ffb-4d5f-a6ad-168ac3b36900_en?filename=EIC-2027-Work-Programme.pdf
+- Horizon Europe DATA-03 call: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-04-DATA-03
+- Horizon Europe DATA-09 call: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-04-DATA-09
+- LIAA Start-up Support: https://liaa.business.gov.lv/en/support-opportunities/start-support
+- LIAA Knowledge-Intensive Start-ups: https://liaa.business.gov.lv/en/support-opportunities/support-knowledge-intensive-start-ups
+- LIAA Innovation Vouchers: https://liaa.business.gov.lv/en/support-opportunities/aid-innovation-vouchers
+- LIAA Export Aid: https://liaa.business.gov.lv/en/support-opportunities/export-aid-action-plan
+- LIAA Idea Cup: https://liaa.business.gov.lv/en/support-opportunities/ideas-and-start-ups
+- NLnet CodeSupply: https://nlnet.nl/CodeSupply/
+
+### 14.2 Maximum published cloud / compute offers (non-cash)
+
+| Programme | Maximum headline | Important restriction |
+|---|---:|---|
+| Google for Startups Cloud funded tiers | Up to $350,000 over 2 years | Funded tiers target qualifying pre-seed–Series A startups; Start tier is up to $2,000 for very early startups with MVP/business model. Regulated-sector, crypto-mining, token-distribution and other restrictions apply. Web3 analytics must obtain written eligibility confirmation. |
+| AWS Activate | Up to $5,000 for eligible self-funded founders; up to $200,000 for qualifying Portfolio startups; AI additional credits invite-only | $200k needs an Activate Provider Org ID. Paid-tier AWS account and prior-credit rules apply. Credits cover eligible AWS services only. |
+| Microsoft for Startups | Up to $150,000 Azure credits over time | Unlocks based on verified startup progress, service adoption and sustained Azure usage; not cash. |
+| EuroHPC AI Factories | Free-of-charge access time through selected EuroHPC calls | Latvia is listed as eligible. Access requires applying for a specific system allocation and passing call-specific review; users have reporting/dissemination obligations. Compute allocation has no cash value and cannot pay salaries. |
+| AMD Developer Cloud | Initial $100 credit for eligible developers | Third-party hosted MI300X access; credit expires 30 days after deposit unless email states otherwise. Powered-off instances may still bill; destroy resources and monitor spend. |
+| NVIDIA Inception | Free programme membership; no equity and no cash-grant guarantee | Training, ecosystem/partner benefits and potential discounts; eligibility exclusions include crypto-related business categories, so obtain written confirmation for the applicant entity/activity. |
+
+Primary sources:
+- Google for Startups: https://cloud.google.com/startup
+- AWS Activate: https://aws.amazon.com/startups/credits/
+- Microsoft for Startups: https://www.microsoft.com/en-us/startups
+- EuroHPC AI Factories FAQ (Latvia eligibility and free access calls): https://www.eurohpc-ju.europa.eu/ai-factories/faqs-ai-factories_en
+- AMD Developer Cloud: https://www.amd.com/en/developer/resources/cloud-access/amd-developer-cloud.html
+- NVIDIA Inception: https://www.nvidia.com/en-eu/startups/
+
+### 14.3 Do not invent a combined total
+
+There is no valid "maximum cash pile" obtained by adding programme headlines:
+- Horizon amounts are consortium-wide; only the assigned beneficiary work package belongs to the startup.
+- Google/AWS/Microsoft/AMD/EuroHPC are restricted service credits or allocations, not cash.
+- LIAA schemes have distinct applicant, cost, turnover, IP, co-financing, state-aid and no-double-funding rules.
+- EIC grant-only demands high maturity and capacity to scale; do not combine it with an equity component while following no-dilution policy.
+- NLnet requires open-source deliverables and cannot quietly fund proprietary product features.
+- Export Aid is reimbursement and requires historical turnover.
+
+Use a per-cost funding map: every employee hour, invoice, device, model-training task and deliverable has exactly one declared funding source unless the programme explicitly allows complementary state aid. Maintain the de minimis ledger and co-funding evidence in the existing application evidence pack.
+
+### 14.4 Revised no-equity priority order
+
+1. Apply for relevant free allocations/vendor credits: EuroHPC AI Factory access, Microsoft startup credits, AWS Activate Founders, Google Start tier, AMD $100 (only if workload/eligibility fits).
+2. Ask LIAA for written eligibility on the exact AI automation/market-intelligence product scope and NACE code; submit the appropriate Innovation Voucher package.
+3. Submit NLnet CodeSupply before 2027-01-03 for a separate, genuinely open-source RepoIntel supply-chain module.
+4. Pursue LIAA Start-up Support once the product is demonstrably ready for first-customer testing; Knowledge-Intensive support only if actual research-institution IP conditions are met.
+5. Apply for Export Aid only before 2026-12-31 if last-year turnover and self-assessment conditions are already satisfied.
+6. Form a Horizon Europe consortium only for DATA-03 or DATA-09 if the genuine R&D scope, partner roles and cost model match.
+7. Treat EIC grant-only as a later high-TRL route; exclude EIC equity/blended finance from the no-dilution plan.
+8. Convert the product into paid pilots and recurring subscriptions; only later use receivables/equipment/project finance supported by customer cash flows.
+9. Founder private-share-backed borrowing remains last-stage; no present collateral value or credit capacity is assumed.
+
+**No funding applications, exchange orders, liquidity actions, token issuance, oracle deployment, recordings, Telegram bot, PC automation, payment flow, cloud credits or GPU instances were activated by this plan update. No live trading, signing, borrowing, spending or merge is authorised.**

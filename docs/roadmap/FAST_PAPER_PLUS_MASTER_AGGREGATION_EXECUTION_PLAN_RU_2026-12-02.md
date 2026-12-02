@@ -745,3 +745,157 @@ Use a per-cost funding map: every employee hour, invoice, device, model-training
 9. Founder private-share-backed borrowing remains last-stage; no present collateral value or credit capacity is assumed.
 
 **No funding applications, exchange orders, liquidity actions, token issuance, oracle deployment, recordings, Telegram bot, PC automation, payment flow, cloud credits or GPU instances were activated by this plan update. No live trading, signing, borrowing, spending or merge is authorised.**
+
+
+---
+
+## 15. Unified creator media, adult web, music, wallet security and AI inference product (RU)
+
+**Product concept:** one platform identity, account system, entitlement service and backend for creator media, music, voice tools, Web3 market intelligence and non-custodial payments. "One platform" does not mean one binary/store listing/payment processor: distribution and payments must be separated by content category and platform rules.
+
+### 15.1 Distribution architecture — one platform, policy-compliant surfaces
+
+| Surface | Permitted product role | Explicit boundary |
+|---|---|---|
+| 18+ web/PWA surface | Lawful, consensual adult creator content, age verification, licensed music/media and account subscriptions | Adult-content processor and age-assurance provider must approve the actual business. No app-store policy evasion or hidden purchase steering. |
+| App Store / Google Play companion | Non-explicit music tools, voice inbox, coding assistant, market-data dashboard and account/security controls | No porn, sexually gratifying content, adult-content storefront, promotion, or in-app route to prohibited material. Store approval remains platform-controlled. |
+| Telegram bot / Mini App | User-selected voice notes/files, transcription, task intake, alerts and support | Do not use it as the default adult-content storefront. Digital goods/services sold inside Telegram must use Stars (XTR); Telegram says crypto cannot replace Stars for these in-bot digital transactions. |
+| Web3 wallet / payment adapter | Optional wallet connection, user-initiated non-custodial payments and payment status | Never assume custody, exchange, remittance or transfer services are unregulated. No platform-held seed phrase or unilateral transfer authority. |
+| Shared backend | Accounts, consent, age/entitlement status, media metadata, AI routing, audit and customer support | Use separate access scopes, data retention and payment ledgers per surface; do not merge adult and non-adult processor accounts or disguise merchant category. |
+
+**Store policy gate:** Apple App Review Guideline 1.1.4 bars overtly sexual/pornographic material, and guideline 1.2 says UGC services used primarily for pornography do not belong on the App Store. Google Play's Sexual Content and Profanity policy prohibits apps containing/promoting pornography or sexually gratifying content. Therefore a porn-first native iOS/Android app is not a realistic distribution target. The store companion must remain genuinely non-adult and must not act as a hidden adult-content unlocker. Use a separately operated web product for lawful adult content, with its own age and payment compliance.
+
+Primary rules:
+- Apple App Review Guidelines: https://developer.apple.com/app-store/review/guidelines/
+- Google Play Inappropriate Content / Sexual Content policy: https://support.google.com/googleplay/android-developer/answer/9878810
+
+### 15.2 Adult creator-content safety, consent and rights
+
+The adult surface is strictly 18+ and must implement:
+- privacy-preserving over-18 age assurance appropriate to user jurisdiction; age verification is separate from wallet login or device biometrics;
+- creator identity and age checks, evidence of consent and documented rights/releases for every depicted real participant;
+- prohibition on minors, child sexual abuse material, coercion, trafficking, non-consensual intimate imagery, revenge porn, hidden-camera content and sexual deepfakes of real people;
+- AI-generated adult media only where the depicted subjects are verified fictional adults or real adults with explicit, documented, use-specific consent; visible AI-content labelling and provenance;
+- content moderation before publishing, user reporting, rapid takedown, repeat-offender controls, appeals, evidence retention with access restrictions and lawful authority escalation;
+- copyright clearance for music compositions, recordings, samples, lyrics, artwork and voice likeness; separate master/publishing/performance rights where applicable;
+- deletion, export, retention, privacy and lawful-basis workflows; minimise identity-document retention and do not store raw biometric templates.
+
+The European Commission's age-verification approach is intended to let users prove they are over 18 for legally age-restricted content such as pornography using privacy-preserving methods. Do not equate Face ID/Touch ID/Optic ID with legal proof of age:
+https://digital-strategy.ec.europa.eu/en/policies/eu-age-verification
+
+### 15.3 Wallet unlock and transaction authorization
+
+**Security principle:** biometrics unlock a cryptographic operation on the user's device; our servers never receive a fingerprint, face/iris image, biometric template or device passcode.
+
+- iOS: use system LocalAuthentication and Keychain/Secure Enclave access controls. Face ID, Touch ID, and supported system biometrics (such as Optic ID on compatible devices) produce an OS authentication result; application code does not receive raw biometric data.
+- Android: use BiometricPrompt + Android Keystore hardware-backed key where available, requiring BIOMETRIC_STRONG and/or the device credential according to the policy. Do not create a camera-based face/iris matcher.
+- Device credential fallback: prefer the device's OS passcode/password. A custom four-digit app PIN may unlock a low-risk app session only; it must not by itself authorize a high-value wallet transaction or expose a seed/private key. Apply retry throttling and lockout.
+- Transaction approval: show chain/network, token, amount, recipient, fees, expiry and contract/method in human-readable form; verify destination and chain; require fresh OS authentication for each high-risk signing operation.
+- Wallet design: non-custodial by default; keys generated/stored on the device or in a hardware wallet. Seed phrase/private key never sent to AI, Telegram, Notion, backend, crash logs or support staff. Account recovery must be explicit, user-controlled and tested.
+- Optional wallet connection can be identity/entitlement only (e.g. SIWS); wallet login is not permission to move assets. A valid signature for an authentication message must not be re-used as a transaction signature.
+- Separate payment authentication (Apple Pay/Google Pay/3DS) from wallet transaction signing. They are distinct payment rails and authorisation events.
+
+Official security references:
+- Apple LocalAuthentication / Secure Enclave: https://developer.apple.com/documentation/localauthentication
+- Apple Keychain biometric access control: https://developer.apple.com/documentation/localauthentication/accessing-keychain-items-with-face-id-or-touch-id
+- Android Keystore: https://developer.android.com/privacy-and-security/keystore
+- Android BiometricPrompt: https://developer.android.com/reference/androidx/biometric/BiometricPrompt
+
+### 15.4 Payments: do not assume one processor can underwrite every category
+
+| Channel / product | Payment design | Restriction |
+|---|---|---|
+| Native iOS/Android companion | Use relevant App Store / Play billing requirements for digital features that are permitted in those apps | The adult product itself cannot be made store-compliant merely by changing payment processor. Regional store rules vary; check at submission. |
+| Telegram bot / Mini App digital goods and services | Telegram Stars (XTR) only | Telegram's current Bot Payments API says digital goods/services inside bots and Mini Apps must be paid exclusively in Stars; crypto and third-party providers are not substitutes for those in-Telegram transactions. |
+| Web adult-content subscriptions/creator payouts | An adult-content-capable high-risk acquiring/merchant provider with explicit written underwriting for the exact content and payout model | Stripe says it cannot currently support businesses selling/offering adult content or services. Do not route porn/adult content through Stripe or mislabel the merchant category. Processor must expressly confirm supported countries, cards, chargebacks, reserves, creator payouts and Apple Pay/Google Pay eligibility if wanted. |
+| Non-adult AI SaaS / market data | Stripe or another PSP only after its compliance team has approved the actual product, legal entity and business model | Stripe lists cryptocurrency wallets/exchanges and financial services as limited-availability/restricted, requiring contact/approval. Do not assume approval from an ordinary SaaS account. |
+| Web3 non-custodial payment | User signs a payment to the verified recipient/contract; platform provides invoice, quote, receipt and reconciliation | Avoid holding customer assets, swapping, custody, operating an exchange or transmitting crypto for others unless appropriately authorised/partnered. |
+
+Sources:
+- Stripe Restricted Businesses, updated 2026-09-22: https://stripe.com/legal/restricted-businesses
+- Stripe adult-content FAQ: https://support.stripe.com/questions/prohibited-and-restricted-business-list-faqs
+- Telegram Bot Payments for Digital Goods/Services: https://core.telegram.org/bots/payments-stars
+- Google Pay developer documentation (processor fees/rules still apply): https://developers.google.com/pay/api
+
+Any business providing regulated crypto-asset services in Latvia on a professional basis requires the relevant authorisation under MiCA from Latvijas Banka or another competent authority with valid EU passporting. Get written legal classification before enabling custody, exchange, execution, order transmission, transfer or client crypto payments:
+https://www.bank.lv/en/operational-areas/licensing/crypto-asset/crypto-asset-service-providers
+
+### 15.5 AI inference versions and content isolation
+
+Provide one stable inference API with explicit selectable profiles:
+- local_free: local Whisper/faster-whisper speech-to-text and a quantised open-weight model for low-risk summaries/classification; no per-token vendor bill, but CPU/GPU, disk and electricity still cost money.
+- budget_cloud: low-cost hosted model for approved ordinary coding, translation and summaries, with per-user quotas, per-task caps, provider policy checks and opt-in data routing.
+- quality_cloud: higher-quality model for complex coding/review/multimodal tasks only with visible estimated cost and approval thresholds.
+- private_gpu: self-hosted AMD MI300X or another qualified GPU, only after hardware/runtime benchmark, security review, budget and destruction/TTL controls.
+- batch_offline: asynchronous queued summarisation, transcription and indexing to use spare/free allocations efficiently.
+- sensitive_local: adult-media metadata and other high-sensitivity content remain on-device or in an approved isolated/self-hosted environment; do not upload intimate images/audio to a general-purpose inference API unless its terms, lawful basis, consent, security controls and data-processing agreement explicitly permit the exact use.
+
+A router chooses model tier based on task, sensitivity, latency, quality threshold, available credits and total cost. The UI discloses model/provider, data route, cost estimate, retention and whether content leaves the device. Never claim "free" for local compute; measure cost per accepted task. No AI model may generate sexual likenesses of real people without explicit documented consent or any sexual content involving minors.
+
+### 15.6 One account and shared entitlement model
+
+- One identity/account layer with separate roles: customer, creator, moderator, developer, admin and support.
+- Separate scopes: public_music, adult_18plus, voice_inbox, market_data, wallet_identity, payment_method, creator_payout.
+- Age-verification token grants only the adult scope and has expiry/revocation; it is not a payment or wallet credential.
+- Payment provider tokens are stored in the provider's hosted vault/tokenisation system; never store raw PAN/CVV.
+- Wallet public address can be linked voluntarily. User signatures are transaction-specific and scoped.
+- Audit every entitlement grant, content upload, moderation action, payout instruction, wallet connect and privileged AI task.
+- Separate ledgers and reconciliation for card, Apple Pay, Google Pay, Telegram Stars and on-chain payments; do not net or commingle creator funds with company funds.
+
+### 15.7 Implementation order
+
+1. Product/legal map: split 18+ web surface, non-adult app-store companion and Telegram voice assistant; obtain written policy/payment/acquirer reviews.
+2. Content & age safety: moderation/report/takedown, creator and rights verification, age assurance token and retention.
+3. Account + wallet security: platform biometric APIs, secure key store, device credential fallback, transaction preview and recovery.
+4. AI routing: local/budget/quality/private/batch profiles with cost and privacy controls.
+5. Payments: Stars for Telegram digital goods; high-risk acquirer for adult web if approved; separate PSP for non-adult SaaS; wallet payments only under a separately reviewed legal model.
+6. Creator/media layer: lawful licensed music, original audio, adult media with consent provenance, payout reconciliation.
+7. Independent security review: threat model, transaction signing audit, wallet recovery test, privacy review, age gate bypass test, payment dispute test and incident response.
+8. Pilot: closed non-adult AI/voice pilot first; adult web pilot only after age, moderation, content-rights and acquirer approvals.
+
+No production payment, content upload, adult-service launch, wallet custody, key signing, creator payout or store submission is authorised by this plan.
+
+---
+
+## 16. JPY borrowing vs EUR capital — cheapest all-in cost, not lowest headline rate (RU)
+
+**Snapshot date:** 2026-12-02. Reference policy rates are not corporate loan offers.
+
+- Bank of Japan's operating guidance is to keep the uncollateralised overnight call rate around **1.25%**; the BOJ page says the next monetary policy meeting is 17–18 December 2026.
+- ECB key rates effective 16 September 2026 are: deposit facility **2.50%**, main refinancing operations **2.65%**, marginal lending facility **2.90%**.
+- These are central-bank policy rates/standing-facility rates, not prices at which a Latvian startup can borrow. A corporate JPY loan would add bank credit spread, arrangement fees, collateral/covenants, legal costs and FX conversion/hedging.
+
+Official rate pages:
+- BOJ: https://www.boj.or.jp/en/
+- ECB key rates: https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html
+
+### 16.1 Why a low yen rate can become expensive
+
+If the company earns EUR/USD but the debt principal and interest are JPY, a yen appreciation increases the EUR amount required for every repayment. A 10% JPY appreciation can add roughly 10% to the EUR value of an unhedged JPY liability before considering interest/fees. FX forwards/swaps can reduce that mismatch, but their forward points, collateral and bank spread may consume the apparent interest-rate advantage.
+
+Compare only the all-in EUR-equivalent financing cost:
+
+EUR effective cost = JPY coupon + fees + FX conversion/hedge cost + collateral/liquidity cost + tax/accounting cost + expected FX stress.
+
+Stress at minimum: JPY flat, +10% and +20% against EUR; interest reset +100/+200 bps; revenue -30%; early repayment/hedge break cost. Do not borrow unhedged JPY to pay EUR/USD GPU, payroll or cloud bills without a natural JPY revenue stream.
+
+### 16.2 Japan funding access and eligibility
+
+Japan Finance Corporation publishes fixed-rate loans for business operators and start-ups, including some loans without collateral or guarantors; however its English page says applications/services are provided in Japanese only and describes businesses operating a business. It is not evidence that a Latvia-only SIA or a non-resident founder can access the same terms.
+
+- JFC loan information: https://www.jfc.go.jp/n/english/operations/mbis/loans.html
+- Obtain written eligibility confirmation from JFC or a Japanese bank before incorporating a Japan entity or paying advisers.
+- A Japanese subsidiary must have a genuine business rationale, governance, accounting, tax filings, local substance and repayment source; do not create an empty shell to obtain subsidised credit.
+- A Japanese bank may consider an overseas borrower or JPY facility only under its actual cross-border policy and credit underwriting. No rate or approval is assumed.
+
+### 16.3 Capital ranking for this Latvia/EU startup
+
+1. Grant / free compute / customer prepayment: cheapest when genuinely eligible because there is no loan FX exposure; note delivery obligations and restrictions.
+2. EUR working-capital or equipment finance matched to EUR revenue/assets, including ALTUM-backed options where eligible.
+3. EIB/EIF/European guarantee-backed debt where the company meets maturity and risk criteria; compare actual bank offers and fees.
+4. JPY debt only if there is stable JPY revenue, Japanese operating substance or a fully priced hedge with a lower stressed EUR cost.
+5. Founder personal borrowing against private shares remains a later-stage and separate personal liability; never treat low BOJ policy rates as access to a cheap founder loan.
+
+No yen borrowing, FX derivative, guarantee, loan application or personal pledge is authorised here.
+
+**Decision:** do not label yen "the cheapest capital on earth". It is currently a low policy-rate currency compared with the cited euro-area facilities, but the company's real cost depends on lender access, credit margin and FX risk. Я не финансовый советник; obtain comparable written term sheets and have the currency hedge reviewed before taking foreign-currency debt.

@@ -1047,3 +1047,121 @@ Acceptance tests:
 - Virtual cards can only be provisioned in issuer sandbox until written live approval; cardholder/KYC/merchant-category and per-card risk controls are tested.
 
 **No residential proxy pool, internet-wide IP scanner, leaked-credential database, payment card, credit balance, card account, issuance programme, cloud resource or agent internet access has been activated by this documentation change. No external scan, proxy traffic, funding action or merge is authorised.**
+
+
+---
+
+## 18. EU-built, US-scaled strategy and technology experiment portfolio (RU)
+
+### 18.1 Investor pitch — Latvia/EU as the build base, USA as the scale market
+
+**One-line pitch**
+
+We are building a Europe-founded, globally deployable AI and Web3 infrastructure company: privacy-first agent automation, portable inference, trusted cross-chain market intelligence and programmable payment workflows. We develop and validate in Latvia/EU, then commercialise in the United States through customers, channel partners and a local go-to-market presence when traction justifies it.
+
+**60-second investor narrative**
+
+Europe is our engineering, research and trust base; the United States is our scale and customer-acquisition market. Latvia gives the company an EU home, euro-area operating environment and access to European customers, talent, research partners and cross-border innovation programmes. The European Commission's Startup and Scaleup Strategy explicitly targets better finance, market uptake, talent and infrastructure, while EuroHPC's AI Factory network includes the Latvian AIFA-LAT antenna. Eligible organisations can apply for AI Factory resources; EuroHPC access time under its calls is free of charge but allocation is reviewed and not guaranteed.
+
+Our first wedge is not an all-in-one consumer super-app. It is a sellable B2B platform: voice-to-work automation + evidence-backed public-web research + cross-chain market-data integrity + portable inference. Miniature Inference orchestrates agents and model routing; Studious Pancake provides source provenance and Web3/market intelligence. We measure cost per accepted task, evidence quality, privacy leakage, latency and customer value rather than headline token throughput.
+
+We then use SelectUSA Tech and the Enterprise Europe Network to identify US sectors, customers, partners and locations. SelectUSA Tech is designed for eligible international technology startups planning US expansion within 2–3 years and offers counselling/networking, but does not guarantee introductions, funding or market access. We expand after paid pilots and repeatable unit economics, not before.
+
+**Positioning rule:** describe us as "EU-founded / Latvia-based" only once the legal entity and actual operations support that statement. Do not say "EU-funded", "EU-backed", "venture-backed", "EuroHPC-backed" or "US-backed" until a specific award, allocation, investment or signed partnership exists. A €5bn Scaleup Europe Fund headline is an equity growth-financing initiative, not a non-dilutive grant or funding already committed to this company.
+
+### 18.2 Why Latvia/EU first
+
+- **Regulatory home and market:** an EU-established company can build an EU compliance programme once and sell across the Single Market in accordance with the applicable rules. For crypto-asset services, a Latvian CASP authorisation may enable EEA cross-border service by notification; it is not US authorisation and does not automatically cover every token/payment activity.
+- **Compute access:** AIFA-LAT is listed as Latvia's AI Factory Antenna. Eligible applicants can apply for free-of-charge EuroHPC access time through specific calls, subject to technical and programme review, reporting and dissemination conditions. It is an allocation opportunity, not a guaranteed GPU grant.
+- **Research/industry network:** collaborate with Latvian universities, research institutions, EDIHs, AI factories and SMEs; test privacy-preserving AI, inference efficiency, cyber resilience and market data quality with real partners.
+- **Funding ecosystem:** LIAA, ALTUM, Horizon Europe, EIC grant-only routes and NLnet offer different instruments. Distinguish cash grants/reimbursement, wage support, vendor credits, compute allocation, loans and equity. EIC Fund/Scaleup Europe equity is not part of the zero-dilution base plan.
+- **Cost and focus:** start with a small engineering team and shared infrastructure, benchmark local/open compute and free allocations first, and purchase external capacity only when a workload justifies it.
+- **Trust as a differentiator:** GDPR, consent-first recording, scoped agent permissions, auditable provenance, rights-cleared content and non-custodial wallet design are product features—not claims that EU residence alone guarantees compliance.
+
+Official sources:
+- EU Startup and Scaleup Strategy and implementation: https://research-and-innovation.ec.europa.eu/strategy/strategy-research-and-innovation/jobs-and-economy/eu-startup-and-scaleup-strategy_en
+- EuroHPC AI Factories; AIFA-LAT is listed: https://digital-strategy.ec.europa.eu/en/policies/ai-factories
+- Free-of-charge EuroHPC access calls and Latvia eligibility: https://www.eurohpc-ju.europa.eu/ai-factories/faqs-ai-factories_en
+- Latvijas Banka MiCA/CASP authorisation and passporting: https://www.bank.lv/en/operational-areas/licensing/crypto-asset/crypto-asset-service-providers
+
+### 18.3 USA expansion: beachhead, not immediate relocation
+
+**Recommended sequence**
+
+1. **Remote validation from Latvia:** interview US developer tools, fintech infrastructure, Web3 analytics, cybersecurity and media workflow buyers. Choose one high-value buyer/use-case; do not pitch all product verticals at once.
+2. **SelectUSA Tech:** apply if the startup meets the programme's eligibility criteria and plans expansion within 2–3 years. Use counselling, location research, federal-agency/Economic Development Organisation connections and programming. No grant or investor introduction is guaranteed.
+3. **Enterprise Europe Network:** use local Latvian EEN contact for international market advice, partner search and US distribution/channel relationships; companies receive services but do not become network members.
+4. **Paid US design partners:** run time-boxed B2B pilots with data-processing/security terms, clear deliverables, US-dollar pricing and support boundaries. Use a US distributor/reseller or cloud marketplace where it reduces sales friction.
+5. **US entity only when justified:** establish a US subsidiary/Delaware entity only when customer contracts, hiring, investor requirements, tax nexus, liability separation or payments justify the cost. Keep the Latvian/EU parent and IP ownership structure coherent; do not create an empty shell for grants/loans.
+6. **Regulatory perimeter before money movement:** obtain US legal analysis before custody, exchange, receiving/transmitting customer crypto, fiat payout, money transmission or card/stored-value activity. FinCEN treats certain virtual-currency exchanger/administrator models as money transmission; separate state money-transmitter and other federal/state requirements may apply. Use a licensed/registered partner until the business has a documented legal path. EU CASP passporting is not a US passport.
+
+Official market-entry sources:
+- SelectUSA Tech: https://www.trade.gov/selectusa-tech
+- SelectUSA Tech eligibility and benefits: https://www.trade.gov/selectusa-tech (eligible international startups planning US expansion in 2–3 years; no guaranteed funding or connections)
+- Enterprise Europe Network: https://een.ec.europa.eu/about-enterprise-europe-network
+- FinCEN convertible virtual currency guidance: https://www.fincen.gov/resources/statutes-regulations/guidance/application-fincens-regulations-persons-administering
+
+### 18.4 Product sequencing for investors
+
+Do not lead an institutional investor pitch with adult content, token-price control, residential proxies or a speculative flashloan bot. Lead with the auditable technology and an urgent B2B buyer problem. Keep higher-risk/consumer surfaces separate and later.
+
+| Phase | Commercial product | Primary customer |
+|---|---|---|
+| 1 | Voice-to-work / coding agent with approved connectors and reproducible task receipts | Software teams, agencies, developer-tool teams |
+| 2 | Public-web research and customer-owned exposure monitoring | Cybersecurity teams, SaaS operators, compliance teams |
+| 3 | Cross-chain price data, source provenance and payment quote API | Web3 infrastructure, wallets, payment providers, market-data teams |
+| 4 | Portable inference router and compute scheduler | AI application developers and teams with inference workloads |
+| 5 | Creator/music workflow and compliant 18+ web product | Rights-cleared creators/platform partners; separate risk, age and payment stack |
+
+The same account/backend may support several surfaces, but each customer segment, risk class, content category and regulated activity has a separate entitlement, payment route, data policy and operating company analysis.
+
+### 18.5 Additional technology experiments — reproducible, low-cost and defensible
+
+Each experiment must have a hypothesis, baseline, dataset/source licence, benchmark, threat model, spend ceiling, stop condition and a reproducible result. Use synthetic data/devnets first; do not expose customer secrets or perform public-market actions in a research experiment.
+
+| Experiment | What to test | Success evidence / safe boundary |
+|---|---|---|
+| Portable inference router | Same coding/transcription tasks across local CPU, open models, approved cloud and EuroHPC/AMD GPU | Cost per accepted task, latency, quality, failover correctness; never compare raw token speed alone |
+| Quantisation + speculative decoding | INT8/4-bit, KV cache, speculative decoding, continuous batching | Correctness retention, memory, throughput and joules/accepted task; pin model/runtime/ROCm digests |
+| Federated / edge inference | Keep voice/audio data local and send only minimal embeddings/gradients or approved summaries | Privacy leakage tests, task quality, network bytes and client battery/CPU; opt-in nodes only |
+| Confidential inference | Trusted execution environments or confidential VMs for selected sensitive workloads | Attestation chain, side-channel threat model, key isolation, cost/latency; never claim encryption eliminates all leakage |
+| Privacy-preserving telemetry | Differentially private aggregate network quality and consented endpoint measurements | Re-identification risk, utility vs privacy budget, deletion/revocation; no household-level IP dataset or proxy exit nodes |
+| Public-web agent containment | Browser isolation, egress allowlists, SSRF/DNS-rebinding defenses, prompt-injection-resistant tool permissions | Blocked private/metadata routes, no ambient cookies, reproducible scope audit and budget enforcement |
+| Secret-exposure monitor | Passive scanning of verified customer-owned domains/repos and approved sources | Redacted indicators, owner notification, secret rotation; never attempt login or store/use exposed credentials |
+| Verifiable data provenance | Signed source receipts, immutable hashes, timestamps and licence metadata for each data observation | Replay reproduces source lineage; user can distinguish source data from model inference |
+| Cross-chain price integrity | Independent-source index, pool depth, confidence/freshness, outlier quarantine and manipulation detection | Backtest false-positive/false-negative, quote deviation and oracle stress on simulated/devnet events; no price fixing |
+| Flashloan economic stress lab | Offline/devnet simulations of fees, liquidity, liquidation, repayment and atomicity | Exact state and full repayment proof; no live borrow/sign/send or oracle manipulation |
+| Passkey + wallet session keys | OS biometrics, hardware-backed key release, short-lived spend-limited session keys and transaction previews | Phishing/replay/recovery tests; no biometric template/seed at server; human approval for each high-risk transfer |
+| Privacy-preserving age/credential proof | EU age-verification blueprint / verifiable credential proof that reveals only threshold or entitlement | Verify issuer, expiry, revocation and replay resistance; do not equate device biometrics to legal age proof |
+| Creator media provenance | C2PA/content credentials, licence metadata, consent receipts and audio watermark/fingerprint | Detect missing rights/AI provenance, takedown and attribution; only lawful rights-cleared source media |
+| Speech pipeline | Local VAD, Whisper/faster-whisper, diarisation (only with consent), streaming partial transcripts and transcript correction | Word error rate by language/noise, latency, speaker consent and data-retention tests |
+| Agent memory isolation | Per-user/per-project memory namespaces, source citations, retention and deletion | Cross-tenant leakage tests, stale-memory tests, provenance; no raw credential indexing |
+| Payment sandbox / card controls | Provider-hosted tokenisation, 3DS/Apple Pay/Google Pay sandbox, ledger reconciliation and issuer card controls | Idempotency, chargeback/refund tests, no PAN/CVV in app; production only after provider/legal approval |
+| Energy-aware compute scheduler | Queue batch work to local/off-peak/allocated compute; defer low-priority inference | Cost and energy per accepted task, queue SLO and no unapproved spend |
+| Agent-to-agent capability economy | Signed task manifests, scoped capabilities, metered service credits and audit trails | No transfer/cash-out of internal credits; no agent may grant itself new permission or spend authority |
+
+### 18.6 Experimental method and acceptance gate
+
+For every experiment:
+- publish a one-page experiment card: hypothesis, owner, baseline, environment, pinned versions, input rights, expected benefit, max spend, privacy/safety classification and abort condition;
+- test offline or on devnet first; synthetic fixtures never count as production evidence;
+- keep one owner per canonical component and use isolated worktrees;
+- independent evaluator verifies correctness and safety from a separate harness;
+- record raw inputs/outputs only where lawful and necessary; hash/source receipts and redact secrets;
+- publish a concise benchmark including failure cases and negative results;
+- graduate from experiment to product only when repeatable, commercially useful and legally reviewable.
+
+**Investor proof points:** paid pilots, renewal intent, useful task completion rate, cost per accepted task, inference availability, source provenance coverage, security test results, data-rights documentation, gross margin and customer acquisition cost. Do not claim EU backing, grant approval, venture investment, EuroHPC allocation, US customer traction or regulatory authorisation until independently evidenced.
+
+### 18.7 US expansion readiness gate
+
+Before spending on a US office/entity, require:
+- a narrow buyer profile and at least three serious design-partner discussions; paid pilot or written procurement path is stronger than general interest;
+- US pricing, support timezone, sales tax/VAT analysis, contract terms, DPA/security questionnaire and product liability review;
+- IP chain-of-title and export-control/sanctions screening where relevant;
+- state-by-state legal analysis for payments, crypto and adult-content activities;
+- an approved merchant/acquirer/issuer and chargeback/fraud plan for each payment rail;
+- budget for incorporation, annual filings, tax/accounting, insurance, legal, employment and customer support;
+- board/shareholder approval of subsidiary, intercompany IP/licence, transfer pricing and data transfer arrangements.
+
+**Decision:** remain Latvia/EU-founded and EU-operated for R&D and first commercial validation. Use EEN and SelectUSA Tech to build a measured US go-to-market path. Create US operating substance only when signed customers or a material strategic requirement justify it. No assumption of free US capital or automatic US regulatory permission.

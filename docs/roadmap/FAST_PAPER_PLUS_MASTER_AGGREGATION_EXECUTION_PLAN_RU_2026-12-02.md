@@ -1165,3 +1165,154 @@ Before spending on a US office/entity, require:
 - board/shareholder approval of subsidiary, intercompany IP/licence, transfer pricing and data transfer arrangements.
 
 **Decision:** remain Latvia/EU-founded and EU-operated for R&D and first commercial validation. Use EEN and SelectUSA Tech to build a measured US go-to-market path. Create US operating substance only when signed customers or a material strategic requirement justify it. No assumption of free US capital or automatic US regulatory permission.
+
+
+---
+
+## 19. Verified token economics, fastest LIAA voucher route and bankable credit ladder (RU)
+
+**Verified snapshot:** 2026-12-02. Re-check programme balances and provider pricing at application/order time. The figures below are not an award or a loan offer.
+
+### 19.1 Sonnet 5.5: distinguish tokens, API pricing and hourly compute
+
+Anthropic's official Claude Platform model page lists Claude Sonnet 5.5, model ID \`claude-sonnet-5-5\`, at:
+- Input: USD 2 / million tokens.
+- Output: USD 10 / million tokens.
+- 1M context window; max output 128K.
+
+A quoted USD 1.99/hour is not the published Anthropic Sonnet 5.5 token price. Treat it as a third-party runtime/compute/session quote until its invoice/terms prove exactly what is included. API token charges may be additional. If the USD 1.99/hour represents a VM/worker, 100 hours = USD 199, 500 hours = USD 995, 720 hours = USD 1,432.80, before storage/network/tax and any model API charges.
+
+At official base rates, token cost is:
+
+\`cost_USD = (input_tokens × 2 + output_tokens × 10) / 1,000,000\`
+
+Illustrations for 30M total tokens:
+- 30M input + 0 output: USD 60.
+- 24M input + 6M output (80/20): USD 108.
+- 15M input + 15M output (50/50): USD 180.
+- 30M output + 0 input: USD 300.
+
+These calculations exclude cache, batch discounts, retries, tools, images, other model/provider charges and hourly runtime. A 30M token allocation is not cash, collateral, revenue or a company valuation. Before using USD 1.99/hour in an investor or grant budget, record provider, endpoint, model ID, token-in/token-out counters, included/excluded services, rate limits, taxes, overage and cancellation terms.
+
+Primary pricing sources:
+- Sonnet 5.5 model overview: https://platform.claude.com/docs/en/models/sonnet-5-5/overview
+- Claude Platform full pricing: https://platform.claude.com/docs/en/about-claude/pricing
+
+### 19.2 The fastest LIAA tech-voucher route (current application window)
+
+**Aid for Innovation Vouchers is currently shown as open for applications.** The current English LIAA page describes it as support for Latvian companies developing new products/technologies in cooperation with research institutions. Published support:
+- Exploration voucher: up to €10,000 at 100%.
+- Classic voucher: up to €25,000 at 85%.
+- Design voucher: up to €5,000 at up to 85%.
+- Highly qualified employee support: up to €25,000 at 45%.
+- Eligible work includes techno-economic feasibility, industrial research, experimental development, industrial product design, IP protection, certification/testing and designer services.
+- Applicants must be Latvian-registered micro/small/medium companies, have no tax debt above €150, not be insolvent, meet de minimis requirements if applicable, and develop a new product/technology with justified demand, competitive benefit and a product-development/business plan in RIS3 areas.
+- The voucher works as a guarantee/partial-payment letter to the service provider; it is not unrestricted working-capital cash.
+- The implementation period is up to 12 months and must end by 29 February 2028 according to the current expanded programme page.
+- November 2026 LIAA update expanded programme funding to €7,215,930 and confirms applications while funds remain; the Latvian programme page showed remaining funds of €1,385,122.16 as at 16 November 2026. Treat that balance as a dated snapshot, not an assurance of current availability.
+- For classic support at 85%, confirm the exact eligible-cost base and maximum subsidy calculation in the live application/contract. Do not assume the gross project budget equals the aid amount.
+
+Official sources:
+- LIAA Innovation Voucher current English page: https://liaa.business.gov.lv/en/support-opportunities/innovation-vouchers
+- LIAA November 2026 update: https://liaa.business.gov.lv/en/news/funding-innovation-vouchers-has-been-increased-and-support-options-have-been-expanded
+- LIAA current programme in Latvian: https://liaa.business.gov.lv/atbalsta-iespejas/inovaciju-vauceru-atbalsts
+
+**Important exclusion:** LIAA's published voucher conditions list trade and financial intermediation among non-eligible sectors. Do not re-label an actual regulated payment/financial-intermediation activity as generic AI software. Ask LIAA in writing whether the real applicant's NACE and a separately ring-fenced AI developer-tool work package qualify. Keep costs and IP scope genuinely separate, not cosmetically renamed.
+
+### 19.3 The best voucher work package for these repositories
+
+Proposed eligible-scope candidate, subject to LIAA's written confirmation and external-provider eligibility:
+
+**"Evidence-backed AI Coding Agent: Reliability, Privacy and Cost-per-Accepted-Task Validation"**
+
+A standalone 8–12 week R&D/experimental-development package:
+1. External technical/economic feasibility and baseline assessment for multi-model code-agent routing.
+2. Independent benchmark of local, low-cost and quality-tier models against a fixed, rights-cleared coding task set.
+3. RepoIntel exact-SHA context retrieval and source provenance evaluation.
+4. Isolated agent execution and browser/SSRF/secret-leakage security testing.
+5. Russian/English voice-to-task transcription evaluation with local-first processing.
+6. Prototype test report: task correctness, accepted patch rate, regression rate, cost per accepted task, latency, useful token throughput, privacy/security findings and reproducibility.
+
+The applicant must choose an appropriate research institution or qualified external provider under the current programme rules. Define deliverables, measurable baselines, project period, cost plan, work ownership, IP/data rights and conflicts-of-interest declaration before submitting. The November 2026 programme update introduced revised application requirements; use the live checklist rather than an old template.
+
+Do not put the following into the voucher cost plan unless the scheme explicitly confirms them eligible: ordinary API balance, generic cloud credits, unrestricted GPU rental, routine hosting, marketing, founder personal expenses, financial trading capital, flashloan principal or a speculative token budget. The voucher should pay for a defined eligible R&D service/output, not simply buy more tokens.
+
+### 19.4 Additional Latvia/EU non-dilutive resources
+
+- **Digital Accelerator of Latvia / EDIH:** request "Test Before Invest" for AI/HPC/cybersecurity prototyping, technology consultation, digital roadmap, experimentation and access to equipment/software. This is a technical support route, not automatically a cash grant or free unlimited compute. Apply: https://www.digitallatvia.lv/registracija
+- **LIAA Start-up Support:** published route for Latvian high-growth innovative startups; up to 45% co-financing of eligible highly qualified employee remuneration based on actual hours, plus tax incentives. The product must be ready for initial-customer testing or the applicant must meet another qualifying route. It is wage support, not unrestricted cash to pay model APIs. Confirm current funds, sector rules and application deadline with LIAA: https://liaa.business.gov.lv/en/support-opportunities/start-support
+- **EuroHPC AI Factory:** apply for allocated compute under the relevant open call; allocation is competitive, workload/use restrictions and reporting apply, and compute time cannot be treated as cash: https://www.eurohpc-ju.europa.eu/ai-factories/faqs-ai-factories_en
+- **LIAA Commercialisation Support:** the currently published page says applications are closed. Do not put its prior up-to-€300k/50% headline into the immediate funding plan as if a new application were open: https://liaa.business.gov.lv/en/support-opportunities/commercialisation-support
+
+### 19.5 How to obtain the largest sensible loan
+
+Separate the amount of an available instrument from the amount a bank will lend.
+
+**Stage A — pre-revenue / first MVP**
+- Primary: grants, LIAA voucher, EDIH/EuroHPC access and paid design-partner pilots.
+- Possible debt: ALTUM Start-up Loan up to €250,000 at a fixed rate from 4.9%, subject to underwriting. Working-capital term up to 3 years; investment/equipment up to 10 years; company can apply before it is established with a clear business plan. This is a loan, not a grant. https://www.altum.lv/en/services/enterprises/loan-for-starting-a-business/
+- Do not use a personal consumer loan or pledge founder private shares to fund unproven AI-token consumption.
+
+**Stage B — product has customers, invoices and repeatable revenue**
+- Approach a commercial bank or leasing provider for a working-capital line, equipment lease, receivables finance or investment loan.
+- Ask that lender to structure the application with an ALTUM credit guarantee if collateral is insufficient.
+- ALTUM's business credit-guarantee page publishes support up to 80% of financing principal, up to €25m and up to 10 years. It is collateral support for a bank/leasing product, not a €25m cash grant or an automatic €25m loan approval.
+- The bank/financier submits the guarantee application. Company remains liable for the full debt and incidental payments.
+- ALTUM's current criteria include transparent financial history, positive creditworthiness and assessment of project viability, source of funds and collateral. Published target ratios include adjusted equity ratio >=20%, net debt/EBITDA <=5 and DSCR >=1.2 (with 1.4 for specified real-estate development cases). Check applicable calculation and all current documents with ALTUM and the proposed bank.
+- ALTUM says the guarantee can support investment loans, working-capital loans, financial leasing and factoring.
+
+Official details:
+- ALTUM credit guarantees: https://www.altum.lv/en/services/enterprises/credit-guarantees/
+- ALTUM Latvian eligibility/financial indicators and lender process: https://www.altum.lv/pakalpojumi/biznesam/kredita-garantijas/
+
+**Stage C — larger multi-million corporate finance**
+Build a bankable financing package and let the bank size the facility. Do not assume the €25m guarantee headline is the company's borrowing limit or available amount. The credit committee will test:
+- audited historical accounts, bank statements, tax status and ownership;
+- signed customer contracts, recurring collected revenue, renewal/churn, customer concentration and receivables quality;
+- gross margin and actual free cash flow, not only projected net profit;
+- equipment invoices/independent valuations and lender's security ranking;
+- monthly cash-flow downside case, working-capital cycle and repayment source;
+- debt service coverage, existing debt, guarantees and contingent liabilities;
+- company/UBO KYC, sanctions, data/security/IP rights and regulatory permissions.
+
+A forecasted million of profit is not a million of repayment capacity. Build a monthly cash-flow model and distinguish ARR, signed backlog, invoices, collected cash, EBITDA and cash available for debt service.
+
+**Illustrative debt service stress (not a lender quote):** €1,000,000 amortising over 5 years at a hypothetical 8% annual rate produces approximately €243,317 annual debt service. At a 1.2 DSCR, the borrower would need roughly €291,980 of annual cash flow available for debt service before additional stresses. If revenue is only forecast, this does not meet the evidential standard of collected recurring cash.
+
+### 19.6 Turn 30M tokens into evidence a lender and grant reviewer can accept
+
+Do not submit "30M coding tokens generated" as a financial asset. Produce this evidence ledger from the two repositories:
+- exact model/version/provider and whether tokens were input, output, cached, batch or tool tokens;
+- model/API invoice and the separate hourly compute invoice/contract;
+- actual usage counters and timestamps; no extrapolation from one benchmark;
+- repository base/head SHA for each coding task;
+- issue/task ID, accepted diff, tests, independent evaluator receipt and rejected-output count;
+- accepted coding hours saved compared with a human baseline;
+- cost per accepted task/merged-or-approved PR, bug regression rate and repeatability;
+- paid-pilot customer, contract, invoice and cash collection linked to the feature delivered.
+
+The KPI for grants and lenders is **cost per accepted customer outcome**, not raw token volume or generated LOC. Keep user/customer code, licence rights, model terms and personal data properly documented.
+
+### 19.7 30-day execution plan
+
+| Days | Action | Evidence / output |
+|---|---|---|
+| 1–3 | Confirm Latvian legal entity, SME status, actual NACE activity, tax debt, de minimis headroom and IP ownership | Eligibility pack; written LIAA classification of AI vs Web3/payments scope |
+| 1–5 | Apply to Digital Accelerator of Latvia / EDIH for a Test-Before-Invest consultation | Digital maturity/technology roadmap, possible test/prototyping provider |
+| 3–7 | Pick one voucher project, identify eligible external research/service provider, define milestones, budget, deliverables and provider independence | R&D statement of work, cost quotes, conflict-of-interest declaration |
+| 5–10 | Build the 30M-token usage/cost and accepted-task ledger for exact commits | Reproducible model/cost/quality report |
+| 7–14 | Submit LIAA Innovation Voucher through business.gov.lv when the package is complete and eligibility confirmed | Submitted application ID; do not spend assuming approval |
+| 7–20 | Prepare ALTUM Start-up Loan or bank/ALTUM guarantee pack in parallel; first seek an indicative lender conversation, not several simultaneous hard-credit applications | Monthly cash-flow, debt sizing, invoice/contracts, downside case |
+| 15–30 | Secure 1–3 paid design partners or signed pilot scopes; run bounded MVP and independent acceptance tests | Contract/LOI, invoice/collection, measured gross margin and pilot results |
+
+### 19.8 Funding and execution guardrails
+
+- Grant/innovation voucher supports eligible specified R&D costs, not general runway or loan servicing.
+- Do not use the same person-hours, supplier invoice, GPU charge or deliverable twice across LIAA/EU programmes.
+- Do not promise millions in profits as fact; label forecasts and assumptions, include downside scenarios.
+- Do not inflate ARR, sign fake customer LOIs, create artificial token throughput or double count free/API credits as revenue.
+- Do not take a company or personal loan for speculative token generation; debt must be tied to a defined investment/working-capital need and a credible repayment source.
+- No equity, warrants, SAFE or convertible instruments are assumed under the founder's no-dilution preference.
+- No loan request, guarantee request, LIAA application, voucher contract, compute allocation or paid provider activation is submitted by this document update.
+
+**Decision:** first pursue the open LIAA Innovation Voucher and Digital Accelerator of Latvia technical support; prepare the €250k ALTUM startup-loan route only if the company can service it; after paid recurring contracts and bankable cash flow, use a bank facility with an ALTUM guarantee to seek a larger multi-million amount. The 30M-token budget is an execution accelerator and an evidence source, not collateral.

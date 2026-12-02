@@ -1318,3 +1318,93 @@ The KPI for grants and lenders is **cost per accepted customer outcome**, not ra
 - No loan request, guarantee request, LIAA application, voucher contract, compute allocation or paid provider activation is submitted by this document update.
 
 **Decision:** first pursue the open LIAA Innovation Voucher and Digital Accelerator of Latvia technical support; prepare the €250k ALTUM startup-loan route only if the company can service it; after paid recurring contracts and bankable cash flow, use a bank facility with an ALTUM guarantee to seek a larger multi-million amount. The 30M-token budget is an execution accelerator and an evidence source, not collateral.
+
+
+## 20. Web3 settlement rails, agent payments and new blockchain qualification (RU, snapshot 2026-12-02)
+
+### 20.1 Payment architecture decision
+
+Use **fiat card/bank rails to buy cloud compute** whenever the GPU/API vendor bills through those rails. Use **native USDC rails for customers and agent-to-agent/API payments** where the provider explicitly supports them. A virtual card funded from a bank balance is not a credit line; a USDC wallet is not a card account; vendor cloud credits are neither cash nor collateral.
+
+Keep three distinct owners:
+- Miniature Inference: provider registry, card/API/GPU spend limits, usage + price receipts, cost per accepted inference task, invoice reconciliation.
+- Studious Pancake: stablecoin identity, chain/asset routing, DEX quotes/market state, flashloan capital/builder and chain-specific paper evidence.
+- Human treasury operator: issuing/accepting financial terms, bank/SEPA/FX, funding, redemption, wallet approvals, card creation, borrowing and outbound transfers.
+
+### 20.2 Chains: choose by the actual job, not by novelty
+
+DefiLlama snapshots on 2026-12-02 show Ethereum about $36.4B DeFi TVL, Solana $4.66B and Base $4.65B; these are the most useful general-purpose liquidity baselines among this shortlist. TVL does not prove a specific pool, flashloan facility or executable quote.
+
+| Chain | Snapshot / property | Candidate role | Decision |
+|---|---|---|---|
+| Solana | ~$4.66B DeFi TVL; ~$12.5B stablecoin supply; large daily DEX activity | Current Studious flashloan qualification, Solana Pay and USDC micro/API payments | **P0. Keep first**; exact CPMM / lender / builder evidence still required |
+| Base | ~$4.65B DeFi TVL; ~$4.74B stablecoin supply; native USDC supported | EVM payments, B2B stablecoin acceptance, later EVM DEX research | **P1.** Build payment acceptance only after Solana paper path; EVM flashloan research later |
+| Arc | ~$648M DeFi TVL; ~$1.73B stablecoins; ~99% USDC dominance on 2026-12-02. Circle public mainnet launched 2026-09-16, gas paid in USDC, sub-second finality and agentic-payment tooling | Programmable USDC treasury and agent-to-agent settlement experiment | **P1 payment experiment.** Do not mistake new payment traction for mature permissionless DEX/lender liquidity; scrutinise validator governance and issuer/redemption dependencies |
+| Sui | ~$407M DeFi TVL on 2026-12-02; native USDC listed by Circle | Existing Studious secondary chain, object-centric execution and DeFi research | **P2.** Preserve existing readers/strategy work; do not displace Solana |
+| Stellar | ~$177M DeFi TVL, ~$464M stablecoins and ~$4.46B RWA AUM on 2026-12-02; native USDC listed by Circle | Cross-border payment / tokenised asset settlement research | **P2 payment rail**, not a first flashloan route |
+| Monad | ~$750M DeFi TVL, ~$523M stablecoin supply and ~$40M daily DEX volume on 2026-12-02; native USDC listed by Circle | New EVM DEX/liquidity and lending qualification | **Watchlist.** Promote only when a specific pool, lender, builder, reliable RPC and simulation evidence qualify |
+| Tempo | ~$90M DeFi TVL and ~$1.04B stablecoins on 2026-12-02, but very low recorded daily DEX volume in the snapshot | Stablecoin-native payment protocol / merchant and agent payment experiment | **Observe, do not add to flashloan route yet**; stablecoin supply is not trading depth |
+| Plasma | ~$1.06B stablecoin supply in a 2026-12-01 third-party snapshot, mostly USDT, with 30-day supply decline reported | USDT settlement research | **Monitor only**; not needed for current USDC-first stack |
+
+Circle lists native USDC on 38 networks as of 2026-09-16, including Solana, Base, Arc, Sui, Stellar and Monad. Native issuer support reduces the need to accept arbitrary wrapped copies, but does not remove chain, token, blacklist, redemption, bridge, wallet or counterparty risk.
+
+### 20.3 Payment adapters and receipts
+
+- **Solana Pay:** supports transfer requests and interactive transaction requests. For each invoice, verify mainnet/cluster, native USDC mint, decimals, exact recipient, exact raw amount, unique order reference, transaction signature and sufficient finality before crediting the customer.
+- **x402 / pay-per-API:** the official Solana payments guide describes HTTP 402 as an option for pricing API calls. Consider for customer-paid inference or a research API, with idempotent invoice IDs, per-key budgets and human-funded wallet policy. An AI worker may create an unsigned payment request; it cannot sign or send autonomously.
+- **Arc / Circle Agent Stack:** evaluate as a separate USDC-denominated payment rail for agents. The Circle Arc mainnet release describes USDC gas, sub-second deterministic finality and payment/agent tooling. Circle's MiCA documentation describes the current validator/governance setup; assess centralisation and redemption terms rather than calling it permissionless by assumption.
+- **USDC chain identity:** every accepted asset is pinned by chain + canonical issuer contract/mint + decimals + issuer status. The ticker "USDC" is never sufficient. Bridged/third-party assets require a separate supported-bridge allowlist and reconciliation flow.
+- **Fiat off-ramp:** an on-chain receipt is not a bank payout. Conversion, Circle redemption, exchange execution and transfer to an EU bank account require an eligible regulated provider and treasury approval. No automatic transfer to a virtual-card balance.
+
+### 20.4 Native payment rails vs card rails
+
+| Need | Preferred rail | What is not implied |
+|---|---|---|
+| AMD Developer Cloud / conventional GPU invoice | vendor-supported EUR/USD bank or card funding; use AMD grant credits first if accepted | AMD accepting USDC or a wallet balance |
+| Google / model API | provider's official billing route; free tier only for permissible non-confidential data | free tier is suitable for customer secrets or production SLA |
+| Other AI APIs | per-provider virtual card/budget + API key quota, or approved invoiced account | one card automatically grants credit or every provider accepts the same payment method |
+| B2B customer buys inference/API | EUR bank/card invoice first; optionally native USDC on Solana/Base/Arc with exact invoice verification | unrestricted custody or exchange service |
+| Agent-to-agent microcharge | x402 / direct USDC only with capped, delegated, reviewable spend policy | AI agents having open-ended wallet keys or borrowing authority |
+| Flashloan DEX path | separate protocol-specific on-chain transaction simulation, paper and governance gates | payment network and DEX payment receipt provide flashloan capital |
+
+### 20.5 New-chain promotion gate
+
+A chain enters the execution universe only when the project can evidence:
+- native stablecoin contract/mint, issuer and redemption route;
+- active market depth at raw input amounts, not just TVL;
+- one exact target pool with complete token/program/vault identity;
+- a permissioned data source with rooted/coherent state and slot accounting;
+- one resource-specific capital provider and a matching builder;
+- supported RPC/indexer limits, retry/backfill and failure receipts;
+- exact same-state simulation and deterministic replay;
+- complete all-in economics, legal perimeter and operational owner.
+
+For payments-only experiments, replace the lender/builder gate with merchant/provider acceptance, settlement/finality, fraud/refund/error handling, accounting export, on/off-ramp eligibility and independent reconciliation.
+
+### 20.6 Implementation order
+
+1. Finish existing Solana P0 data/asset/discovery and campaign gates; no chain expansion in that critical path.
+2. Add native USDC payment verification on Solana as a separate disabled/testnet-only module.
+3. Add Base invoice/payment verification with the canonical native USDC contract and exact chain ID.
+4. Run Arc payment feasibility evaluation: Circle Wallets/Agent Stack, USDC gas, validator/governance, MiCA redemption and real counterparties.
+5. Preserve Sui as the existing secondary Web3 lane; evaluate Stellar for payouts and Monad for EVM markets separately.
+6. Keep Tempo/Plasma on a watchlist until real payment counterparties, DEX depth or resource-specific lending are demonstrated.
+
+### 20.7 Safety / economic boundary
+
+- No price floor, wash trading, artificial volume, pump, anti-sell restriction or token-holder manipulation.
+- No third-party custody, public token issuance or payment service launch without separate legal/issuer/partner review (MiCA/CASP, payment services, AML/KYC and tax perimeter as applicable).
+- No live card issue, credit/loan request, stablecoin conversion, bridge, redemption, treasury sweep, wallet signature, transaction send, paid API/compute spend, deployment or merge from this document.
+- Stablecoin supplies, TVL, incentives, grants and provider credits are not company revenue, loan collateral or proof of flashloan availability.
+
+### 20.8 Official / primary references checked 2026-12-02
+
+- DefiLlama chain dashboard: https://defillama.com/chains
+- Arc metrics: https://defillama.com/chain/arc
+- Monad metrics: https://defillama.com/chain/monad
+- Tempo metrics: https://defillama.com/chain/tempo
+- Stellar metrics: https://defillama.com/chain/stellar
+- Circle native USDC networks: https://www.circle.com/usdc
+- Circle Arc public mainnet launch (2026-09-16): https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet
+- Circle MiCA redemption policy: https://www.circle.com/legal/mica-redemption-policy
+- Solana payments / x402 / Solana Pay: https://solana.com/developers/docs/payments

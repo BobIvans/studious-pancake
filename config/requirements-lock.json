@@ -10,9 +10,10 @@
       "extras": [
         "analytics",
         "service",
+        "repo-graph-parsers",
         "dev"
       ],
-      "sha256": "079bd45a99de8c146f64e78ff309c0e7d1b9fc96e85b0e28d3388f211b4c1672"
+      "sha256": "6c6c5decf055cafd7600686162f42b6887ae5aa11f4cf3c6ae298826d3533a7b"
     },
     "requirements.txt": {
       "extras": [],

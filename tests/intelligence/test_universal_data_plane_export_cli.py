@@ -29,7 +29,9 @@ def _args(fixture_repo: Path, state: Path, out: Path, sha: str) -> list[str]:
 
 
 def test_export_cli_creates_fresh_hash_bound_capsule(
-    fixture_repo: Path, tmp_path: Path, capsys
+    fixture_repo: Path,
+    tmp_path: Path,
+    capsys,
 ) -> None:
     state = tmp_path / "state"
     graph = build_graph(fixture_repo, state)
@@ -48,7 +50,9 @@ def test_export_cli_creates_fresh_hash_bound_capsule(
 
 
 def test_export_refuses_to_build_or_refresh_missing_graph(
-    fixture_repo: Path, tmp_path: Path, capsys
+    fixture_repo: Path,
+    tmp_path: Path,
+    capsys,
 ) -> None:
     out = tmp_path / "missing.json"
     assert main(_args(fixture_repo, tmp_path / "empty-state", out, "HEAD")) == 2
@@ -57,7 +61,9 @@ def test_export_refuses_to_build_or_refresh_missing_graph(
 
 
 def test_export_refuses_output_inside_source_repository(
-    fixture_repo: Path, tmp_path: Path, capsys
+    fixture_repo: Path,
+    tmp_path: Path,
+    capsys,
 ) -> None:
     state = tmp_path / "state"
     graph = build_graph(fixture_repo, state)
@@ -69,7 +75,9 @@ def test_export_refuses_output_inside_source_repository(
 
 
 def test_export_refuses_overwrite_without_explicit_flag(
-    fixture_repo: Path, tmp_path: Path, capsys
+    fixture_repo: Path,
+    tmp_path: Path,
+    capsys,
 ) -> None:
     state = tmp_path / "state"
     graph = build_graph(fixture_repo, state)

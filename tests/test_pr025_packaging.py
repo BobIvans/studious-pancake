@@ -65,7 +65,9 @@ def test_pyproject_is_the_single_typed_package_contract():
         "flashloan-external-resources": "src.external_resources.cli:main",
         "flashloan-release-evidence": "src.release_gate.materialized_evidence:main",
     }
-    assert set(project["optional-dependencies"]) == {"analytics", "service", "dev"}
+    assert set(project["optional-dependencies"]) == {
+        "analytics", "service", "repo-graph-parsers", "dev"
+    }
     assert not (ROOT / "requirements.in").exists()
     assert not (ROOT / "requirements-dev.in").exists()
 
@@ -96,6 +98,7 @@ def test_optional_lock_profiles_are_explicit_and_hashed():
     analytics = _pins(ROOT / "requirements-analytics.txt")
     development = _pins(ROOT / "requirements-dev.txt")
     assert {"duckdb", "numpy", "pandas", "pyarrow", "scikit-learn"} <= analytics
+    assert {"tree-sitter", "tree-sitter-bash", "tree-sitter-markdown", "tree-sitter-yaml"} <= development
     assert {
         "bandit",
         "black",

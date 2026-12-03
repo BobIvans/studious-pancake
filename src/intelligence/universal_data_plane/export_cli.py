@@ -80,7 +80,8 @@ def export_task_context(
         raise ExportError("task context freshness is not FRESH")
     if envelope.get("status") not in {"FRESH", "BUDGET_LIMITED"}:
         raise ExportError(
-            f"task context is not exportable (status={envelope.get('status', 'UNKNOWN')})"
+            "task context is not exportable "
+            f"(status={envelope.get('status', 'UNKNOWN')})"
         )
 
     receipt = plane.export_context_pack(envelope, target)

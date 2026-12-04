@@ -161,6 +161,20 @@ def _plan_for(tmp_path: Path, source_config: Path, rpc) -> Path:
         },
         sources=generations,
     )
+    offline_evidence = {
+        "journal_durability": {
+            "test_id": "tests/test_recoverable_stream_journal.py",
+            "receipt_sha256": hashlib.sha256(
+                (cli.ROOT / "tests/test_recoverable_stream_journal.py").read_bytes()
+            ).hexdigest(),
+        },
+        "replay_zero_network": {
+            "test_id": "tests/test_mpr042_market_truth.py",
+            "receipt_sha256": hashlib.sha256(
+                (cli.ROOT / "tests/test_mpr042_market_truth.py").read_bytes()
+            ).hexdigest(),
+        },
+    }
     payload = {
         "schema_version": "prequal.campaign-start-approval-payload.v1",
         "gate_set": "CAMPAIGN_START_V1",
@@ -171,7 +185,7 @@ def _plan_for(tmp_path: Path, source_config: Path, rpc) -> Path:
         "repository_sha": manifest.repository_sha,
         "main_sha": manifest.main_sha,
         "runtime_authority_sha256": manifest.runtime_authority_sha256,
-        "policy_bundle_sha256": "c" * 64,
+        "policy_bundle_sha256": manifest.runtime_authority_sha256,
         "trust_registry_generation": "e2e-gen-1",
         "configuration_digests": dict(manifest.configuration_digests),
         "source_generations": dict(manifest.source_generations),
@@ -189,10 +203,10 @@ def _plan_for(tmp_path: Path, source_config: Path, rpc) -> Path:
         "discovery_only": True,
         "source_semantics": {"dexscreener": "PUBLIC_DISCOVERY"},
         "source_method_allowlists": {"rpc-e2e": sorted(READ_RPC_METHODS)},
+        "offline_evidence": offline_evidence,
     }
-    # NOTE: offline_evidence stays a top-level plan field; on this stack
-    # (694 base) it is not yet part of the signed payload binding (that is
-    # PR 691 finding 4, stacked).
+    # SECURITY CLOSURE (Codex finding 4, merged via #691): offline_evidence is
+    # part of the signed approval payload and is verified against real bytes.
     envelope = SignedEnvelope(
         domain=APPROVAL_DOMAIN,
         schema_version="prequal.campaign-start-envelope.v1",
@@ -234,16 +248,7 @@ def _plan_for(tmp_path: Path, source_config: Path, rpc) -> Path:
         "capture_window_seconds": 86400,
         "source_semantics": payload["source_semantics"],
         "source_method_allowlists": payload["source_method_allowlists"],
-        "offline_evidence": {
-            "journal_durability": {
-                "test_id": "tests/test_recoverable_stream_journal.py",
-                "receipt_sha256": "b" * 64,
-            },
-            "replay_zero_network": {
-                "test_id": "tests/test_mpr042_market_truth.py",
-                "receipt_sha256": "d" * 64,
-            },
-        },
+        "offline_evidence": payload["offline_evidence"],
         "approval_payload": payload,
         "envelope": {
             "domain": envelope.domain,

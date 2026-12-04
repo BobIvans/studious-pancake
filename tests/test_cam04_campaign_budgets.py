@@ -889,6 +889,9 @@ def test_preflight_exact_limit_proceeds_and_one_byte_under_writes_nothing(
             AssertionError("transport must never be constructed in this test")
         ),
     )
+    # SECURITY CLOSURE (Codex finding 3, merged via #691): the approval ledger
+    # lives under a campaign-identity state root, never the output directory.
+    monkeypatch.setenv("CAMPAIGN_STATE_ROOT", str(tmp_path / "state"))
     source_config = tmp_path / "source-config.json"
     checked = datetime.now(timezone.utc).isoformat()
     source_config.write_text(
@@ -1011,7 +1014,10 @@ def test_preflight_exact_limit_proceeds_and_one_byte_under_writes_nothing(
         )
     )
     assert (out2 / "campaign-manifest.json").exists()
-    assert (out2 / "campaign-approval-ledger.sqlite").exists()
+    from src.qualification_campaign.cli import campaign_ledger_path
+
+    manifest2 = json.loads((out2 / "campaign-manifest.json").read_text())
+    assert campaign_ledger_path(manifest2["campaign_id"]).exists()
 
     # One byte under: nothing persistent is created.
     out3 = tmp_path / "out-under"

@@ -426,6 +426,15 @@ def evaluate_campaign_start_gate(
         cs01_blockers.append("APPROVED_MAIN_SHA_STALE")
     if manifest.runtime_authority_sha256 != plan.runtime_authority_sha256:
         cs01_blockers.append("RUNTIME_AUTHORITY_DIGEST_MISMATCH")
+    # SECURITY CLOSURE (Codex finding 6): bind the signed policy bundle
+    # digest to the authoritative runtime policy actually loaded for this
+    # campaign.  ``manifest.runtime_authority_sha256`` is the digest of the
+    # canonical runtime authority document (the authoritative runtime policy
+    # bundle), computed at manifest creation from the validated authority.
+    # A stale, missing or substituted policy digest must fail closed here
+    # instead of silently authorizing capture under a different policy.
+    if plan.policy_bundle_sha256 != manifest.runtime_authority_sha256:
+        cs01_blockers.append("POLICY_BUNDLE_DIGEST_MISMATCH")
     if dict(manifest.configuration_digests) != plan.configuration_digests:
         cs01_blockers.append("CONFIGURATION_GENERATION_MISMATCH")
     if dict(manifest.source_generations) != plan.source_generations:

@@ -154,7 +154,7 @@ def _plan_for(manifest: CampaignManifest, dossier: SourceDossier, rpc, keypair):
         "repository_sha": manifest.repository_sha,
         "main_sha": manifest.main_sha,
         "runtime_authority_sha256": manifest.runtime_authority_sha256,
-        "policy_bundle_sha256": "c" * 64,
+        "policy_bundle_sha256": manifest.runtime_authority_sha256,
         "trust_registry_generation": "test-gen-1",
         "configuration_digests": dict(manifest.configuration_digests),
         "source_generations": dict(manifest.source_generations),

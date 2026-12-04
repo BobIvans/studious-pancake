@@ -206,6 +206,19 @@ def campaign_ledger_path(campaign_id: str) -> Path:
     return campaign_state_root() / f"approval-ledger-{campaign_id}.sqlite"
 
 
+def _signed_storage_bytes_max(plan) -> int:
+    """SECURITY CLOSURE (Codex finding 7): read the validated signed
+    ``budgets.storage_bytes_max`` bound.  A missing, non-integer or
+    non-positive cap fails closed; the caller must never fall back to the
+    journal's 64 MiB default when the signed cap is lower."""
+
+    budgets = plan.budgets
+    value = budgets.get("storage_bytes_max") if isinstance(budgets, dict) else None
+    if type(value) is not int or value <= 0:
+        raise ValueError("CAMPAIGN_STORAGE_BUDGET_INVALID")
+    return value
+
+
 async def capture(
     source_config,
     output,
@@ -294,6 +307,10 @@ async def capture(
             ledger=ledger,
             now_ns=time.time_ns(),
         )
+        # SECURITY CLOSURE (Codex finding 7): the signed per-plan storage
+        # bound is resolved before any journal/blob write; an invalid cap
+        # fails closed into the blocked receipt below.
+        storage_bytes_max = _signed_storage_bytes_max(plan)
     except ValueError as exc:
         decision = GateDecision(
             phase=GatePhase.BLOCKED,
@@ -314,10 +331,14 @@ async def capture(
     install_signed_method_allowlists(plan.source_method_allowlists)
     async with AsyncExitStack() as stack:
         journal = RecoverableStreamJournal(
-            output / "campaign-evidence.sqlite", max_events=10_000
+            output / "campaign-evidence.sqlite",
+            max_events=10_000,
+            max_payload_bytes=storage_bytes_max,
         )
         stack.callback(journal.close)
-        evidence = CampaignEvidenceStore(journal, manifest)
+        evidence = CampaignEvidenceStore(
+            journal, manifest, max_payload_bytes=storage_bytes_max
+        )
         evidence.append(
             "campaign-start-gate",
             {"kind": "campaign_start_decision", "decision": decision.to_dict()},
@@ -327,7 +348,9 @@ async def capture(
             UnifiedLifecycleAuthority(
                 output / "authority.sqlite",
                 release_digest=manifest.runtime_authority_sha256,
-                policy_bundle_hash=manifest.campaign_id,
+                # SECURITY CLOSURE (Codex finding 6): the authority records
+                # the verified runtime policy digest, never the campaign id.
+                policy_bundle_hash=manifest.runtime_authority_sha256,
             )
         )
         expires = (int(time.time()) // 86400 + 1) * 86400

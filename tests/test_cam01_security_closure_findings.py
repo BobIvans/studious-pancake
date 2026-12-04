@@ -507,3 +507,118 @@ def test_each_physical_rpc_consumes_one_attempt_reservation():
 
     asyncio.run(run())
     assert collector.evidence_store.calls == 4
+
+
+# ------------------------------------------- F6: runtime policy binding
+
+
+def test_policy_bundle_digest_mismatch_blocks_cs01():
+    """F6: a signed plan whose policy bundle digest differs from the
+    authoritative runtime policy digest cannot pass CS-01."""
+
+    keypair, manifest, dossier, plan = _authorized_inputs()
+    assert plan["policy_bundle_sha256"] == manifest.runtime_authority_sha256
+    stale = _resign(
+        plan,
+        keypair,
+        payload_changes={"policy_bundle_sha256": "a" * 64},
+        plan_changes={"policy_bundle_sha256": "a" * 64},
+    )
+    decision = _evaluate(_tmpdir(), manifest, dossier, stale, keypair)
+    cs01 = [v for v in decision.verdicts if v.gate_id == "CS-01"]
+    assert cs01[0].status == GateStatus.BLOCKED.value
+    assert "POLICY_BUNDLE_DIGEST_MISMATCH" in cs01[0].evidence["reasons"]
+    assert not decision.authorized
+
+
+def test_campaign_id_is_not_accepted_as_policy_digest():
+    """F6: substituting the campaign id for the policy digest is a mismatch,
+    never an accepted binding."""
+
+    keypair, manifest, dossier, plan = _authorized_inputs()
+    assert manifest.campaign_id != manifest.runtime_authority_sha256
+    substituted = _resign(
+        plan,
+        keypair,
+        payload_changes={"policy_bundle_sha256": manifest.campaign_id},
+        plan_changes={"policy_bundle_sha256": manifest.campaign_id},
+    )
+    decision = _evaluate(_tmpdir(), manifest, dossier, substituted, keypair)
+    cs01 = [v for v in decision.verdicts if v.gate_id == "CS-01"]
+    assert cs01[0].status == GateStatus.BLOCKED.value
+    assert "POLICY_BUNDLE_DIGEST_MISMATCH" in cs01[0].evidence["reasons"]
+
+
+def test_missing_policy_bundle_digest_is_plan_invalid():
+    """F6: a plan without a policy bundle digest fails closed at load."""
+
+    keypair, manifest, dossier, plan = _authorized_inputs()
+    raw = copy.deepcopy(plan)
+    raw.pop("policy_bundle_sha256", None)
+    raw["approval_payload"].pop("policy_bundle_sha256", None)
+    with pytest.raises(ValueError):
+        load_plan_from_raw(raw)
+
+
+# ------------------------------------------- F7: signed storage budget
+
+
+def _evidence_store(tmp_path, cap):
+    from src.market.streams import RecoverableStreamJournal
+    from src.qualification_campaign.evidence import CampaignEvidenceStore
+
+    _, manifest, _, _ = _authorized_inputs()
+    journal = RecoverableStreamJournal(
+        tmp_path / "campaign-evidence.sqlite",
+        max_events=10_000,
+        max_payload_bytes=cap,
+    )
+    store = CampaignEvidenceStore(journal, manifest, max_payload_bytes=cap)
+    return store, journal
+
+
+def test_effective_blob_ceiling_never_exceeds_signed_cap(tmp_path):
+    store, journal = _evidence_store(tmp_path, 200_000)
+    assert store.max_payload_bytes == 200_000
+    assert store.max_blob_bytes == 200_000
+    assert journal.max_payload_bytes == 200_000
+
+
+def test_signed_storage_cap_blocks_oversized_inline_write(tmp_path):
+    """F7: an inline payload above the signed cap is rejected before write."""
+
+    store, _ = _evidence_store(tmp_path, 200_000)
+    with pytest.raises(ValueError):
+        store.append("s", {"kind": "x", "blob": "a" * 300_000}, observed_at_ns=1)
+
+
+def test_signed_storage_cap_blocks_oversized_blob_write(tmp_path):
+    """F7: a blob payload above the signed cap is rejected by the lowered
+    16 MiB ceiling, not accepted under the legacy default."""
+
+    store, _ = _evidence_store(tmp_path, 200_000)
+    with pytest.raises(ValueError):
+        store.append("s", {"kind": "x", "blob": "a" * 800_000}, observed_at_ns=1)
+
+
+def test_signed_storage_cap_allows_in_budget_write(tmp_path):
+    store, _ = _evidence_store(tmp_path, 200_000)
+    identity = store.append("s", {"kind": "x", "value": "small"}, observed_at_ns=1)
+    assert isinstance(identity, str) and len(identity) == 64
+
+
+def test_signed_storage_cap_invalid_fails_closed():
+    from src.qualification_campaign.cli import _signed_storage_bytes_max
+
+    class _Missing:
+        budgets = {}
+
+    class _Zero:
+        budgets = {"storage_bytes_max": 0}
+
+    class _WrongType:
+        budgets = {"storage_bytes_max": "1000"}
+
+    for plan in (_Missing(), _Zero(), _WrongType()):
+        with pytest.raises(ValueError):
+            _signed_storage_bytes_max(plan)

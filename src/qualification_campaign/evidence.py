@@ -27,10 +27,21 @@ class CampaignEvidenceStore:
         manifest: CampaignManifest,
         *,
         wall_ns=time.time_ns,
+        max_payload_bytes: int | None = None,
     ):
         self.wall_ns = wall_ns
         self.journal = journal
         self.manifest = manifest
+        # SECURITY CLOSURE (Codex finding 7): the signed per-plan storage
+        # bound constrains both the journal and the blob path.  The effective
+        # ceiling is the stricter of the signed cap and the legacy 16 MiB
+        # hard ceiling; it is never raised above the journal budget.
+        self.max_payload_bytes = (
+            journal.max_payload_bytes
+            if max_payload_bytes is None
+            else min(max_payload_bytes, journal.max_payload_bytes)
+        )
+        self.max_blob_bytes = min(16 * 1024 * 1024, self.max_payload_bytes)
         db_path = journal.db.execute("PRAGMA database_list").fetchone()[2]
         self.lock_path = Path(db_path + ".campaign-lock")
         self.blob_dir = Path(db_path + ".blobs")
@@ -62,7 +73,7 @@ class CampaignEvidenceStore:
         stored = body
         encoded = canonical_bytes(body)
         if len(encoded) > 750_000:
-            if len(encoded) > 16 * 1024 * 1024:
+            if len(encoded) > self.max_blob_bytes:
                 raise ValueError("EVIDENCE_BLOB_TOO_LARGE")
             self.blob_dir.mkdir(exist_ok=True)
             name = digest(body)

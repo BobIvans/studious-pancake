@@ -156,3 +156,121 @@ Do not place terabytes of raw conversation/audio/video data into Git history. Do
 - Access-control tests reject unauthorized retrieval.
 - Secret-redaction tests cover prompt, archive, embedding, logs and export paths.
 - Tests prove no raw history object is lost when extraction/transcription fails.
+
+
+## 13. Evidence-linked Type-2 decision review
+
+Use a fast deterministic/low-cost ingestion path for routine data and a deliberate Type-2 review path only when uncertainty, conflict, privacy, irreversible merges or architectural/financial impact justify it.
+
+### Fast path
+
+1. Preserve the original source object and each source occurrence before extraction.
+2. Compute content hashes, stable source/message/artifact IDs, timestamps and language metadata.
+3. Parse structured formats deterministically where possible.
+4. Extract candidate topics, ideas, decisions and data references in bounded batches.
+5. Search exact IDs and metadata first; then lexical/BM25; then repository graph and optional semantic/vector retrieval.
+6. Create candidate links/aliases without deleting or overwriting source records.
+7. Emit a retrieval/ingestion receipt outside the model prompt.
+
+### Type-2 adjudication path
+
+Invoke a stronger deliberate review only when:
+- two candidate ideas may be the same but their constraints differ;
+- sources conflict or a decision appears superseded;
+- a merge could hide a distinct function, implementation, dependency or use;
+- a decision affects architecture, security, cost, permissions or Web3/financial operations;
+- evidence freshness or source identity is uncertain;
+- a retrieval answer is high-impact or the first evaluator rejects it.
+
+The review must:
+1. Retrieve the exact source occurrences and the existing candidate records.
+2. Compare similarities and material differences, including constraints, date, scope, actor and implementation.
+3. Identify supporting and contradicting evidence.
+4. Separate user-authored facts, assistant-derived proposals, code/tool observations and external research.
+5. Choose a typed outcome: `SAME_IDEA`, `RELATED_BUT_DISTINCT`, `EVOLUTION`, `REVIVAL`, `CONFLICT`, `SUPERSEDES`, or `UNRESOLVED`.
+6. Use a separate verifier or evaluator for consequential/ambiguous outcomes.
+7. Require human approval for destructive, privacy-sensitive or externally visible changes. Uncertainty remains `UNRESOLVED`; never force a merge.
+
+Do not store hidden chain-of-thought or private model deliberation. Store a concise, inspectable decision receipt containing:
+- decision ID and schema version;
+- subject topic/idea/data/decision/function IDs;
+- exact source occurrence IDs and immutable source hashes;
+- candidate alternatives considered;
+- evidence references and contradictions;
+- outcome and confidence/calibration version;
+- reviewer role, model/provider/version and policy version;
+- concise user-readable rationale;
+- author/time, approval status and reversal/supersession links.
+
+This makes Type-2 checking auditable without treating a reasoning transcript as project memory.
+
+## 14. SOTA retrieval patterns and local efficiency qualification
+
+Current public vendor-published benchmarks are useful reference points, not proof that any one system will outperform this project's typed records.
+
+### Reference results checked 2026-12-04
+
+- Mem0's April 16, 2026 memory algorithm reports 92.5 on LoCoMo and 94.4 on LongMemEval with approximately 6.7–7.0K tokens per retrieval, compared with 25K+ tokens for full-context approaches in its described benchmark setup. Mem0 says the algorithm uses single-pass ADD-only extraction, entity linking and parallel semantic/keyword/entity retrieval. Its GitHub benchmark notes that the managed platform includes proprietary optimizations not necessarily present in the open-source SDK.
+- Zep reports 94.7% on LoCoMo with 5,760 median context tokens and 90.2% on LongMemEval with 4,408 tokens. Its simpler auto-search mode reports 86.5% LoCoMo with 2,680 tokens, trading some accuracy for a smaller context.
+- Anthropic's context-engineering cookbook distinguishes persistent memory, high-fidelity transcript compaction and clearing bulky re-fetchable tool results while retaining the tool-call record.
+
+These benchmark results are provider-reported and use different model stacks, data settings and retrieval policies; they are not apples-to-apples rankings. Do not claim that a vendor result is faster or more accurate than the project's typed ledger until measured on the same corpus and hardware.
+
+### Recommended implementation
+
+Keep the typed source/topic/idea/decision/function ledger as the canonical semantic and provenance layer. Add retrieval optimization around it rather than replacing it:
+
+- exact ID / hash / source-reference lookups;
+- relational metadata and temporal filters;
+- BM25/FTS keyword retrieval;
+- entity linking and aliases;
+- optional vector search for paraphrase recall;
+- repository/function graph expansion;
+- temporal validity and supersession handling;
+- query-time reranking and bounded context packing;
+- progressive retrieval from compact C0/C1 to evidence-rich C2/C3.
+
+Use single-pass ADD-only ingestion for immutable facts and source occurrences. Build derived current-state projections with temporal relations; never overwrite the historical record.
+
+Large tool outputs should remain in the artifact store and be re-fetched by reference when needed. Do not paste the same file dump, repository map, benchmark log or transcript into every subsequent model prompt.
+
+### Required same-corpus comparison
+
+Build an evaluation set from permitted sources, with a chronological holdout and gold source references. Include at least these query classes:
+- exact message/source recall;
+- topic → all linked ideas and source occurrences;
+- new vs existing vs revival vs evolution;
+- temporal change and contradictory decisions;
+- distinct-function and same-name-function discrimination;
+- repo/function/task retrieval at an exact commit SHA;
+- multi-session, multi-hop and handoff continuation;
+- attachment/transcript/timecode retrieval;
+- privacy/ACL denial and source-completeness questions.
+
+Compare four configurations:
+1. Raw-history / large-context baseline.
+2. Current typed-ID/metadata/FTS ledger.
+3. Hybrid typed + BM25 + entity + graph + vector + temporal retrieval.
+4. Configuration 3 with Type-2 adjudication only for ambiguous or high-impact cases.
+
+Report:
+- answer accuracy and source-grounded accuracy;
+- Recall@K / Precision@K / MRR or nDCG where ranking applies;
+- exact source/message/function ID accuracy;
+- false-merge and false-split rates;
+- stale/conflicting fact rate;
+- p50/p95 retrieval latency;
+- input/output tokens per query and context tokens returned;
+- retrieval cost and extraction cost;
+- ingest throughput, restart/resume correctness and dedup savings;
+- downstream task acceptance / correction rate.
+
+The proposed target is not simply fewer tokens. It is fewer tokens **per correct, source-grounded answer or accepted task**, while preserving recall and provenance. Any claimed efficiency gain must be measured on the same fixed evaluation set and model/runtime versions.
+
+### External references
+
+- Mem0 token-efficient memory algorithm: https://mem0.ai/blog/mem0-the-token-efficient-memory-algorithm
+- Mem0 open-source implementation / benchmark notes: https://github.com/mem0ai/mem0
+- Zep agent-memory benchmarks: https://www.getzep.com/research/memory-benchmarks/
+- Graphiti temporal graph framework: https://github.com/getzep/graphiti
+- Anthropic context engineering cookbook: https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools

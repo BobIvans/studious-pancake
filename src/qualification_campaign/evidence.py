@@ -231,6 +231,7 @@ class CampaignEvidenceStore:
         campaign_budgets: CampaignBudgets | None = None,
         ledger_path: Path | None = None,
         extra_artifacts: tuple[Path, ...] = (),
+        max_payload_bytes: int | None = None,
     ):
         self.wall_ns = wall_ns
         self.journal = journal
@@ -251,6 +252,16 @@ class CampaignEvidenceStore:
         # restart cannot let journal appends consume a store's reserved
         # budget, and they are released only when the store is materialized
         # and reconciled against its actual DB/WAL/SHM footprint.
+        # SECURITY CLOSURE (Codex finding 7): the signed per-plan storage
+        # bound constrains both the journal and the blob path.  The effective
+        # ceiling is the stricter of the signed cap and the legacy 16 MiB
+        # hard ceiling; it is never raised above the journal budget.
+        self.max_payload_bytes = (
+            journal.max_payload_bytes
+            if max_payload_bytes is None
+            else min(max_payload_bytes, journal.max_payload_bytes)
+        )
+        self.max_blob_bytes = min(16 * 1024 * 1024, self.max_payload_bytes)
         db_path = journal.db.execute("PRAGMA database_list").fetchone()[2]
         self.db_path = Path(db_path)
         self.lock_path = Path(db_path + ".campaign-lock")
@@ -357,6 +368,11 @@ class CampaignEvidenceStore:
             observed_at_ns=observed_at_ns,
             previous_events=previous_events,
         )
+        # SECURITY CLOSURE (Codex finding 7): the signed per-plan cap lowers
+        # the legacy 16 MiB blob ceiling; an oversized blob fails closed
+        # before any blob or journal write.
+        if is_blob and len(encoded) > self.max_blob_bytes:
+            raise ValueError("EVIDENCE_BLOB_TOO_LARGE")
         blob_bytes = len(encoded) if is_blob else 0
         if self.campaign_budgets is not None:
             # STRICT PHYSICAL CEILING: reserve the exact serialized journal

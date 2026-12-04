@@ -1015,9 +1015,12 @@ def test_preflight_exact_limit_proceeds_and_one_byte_under_writes_nothing(
     )
     assert (out2 / "campaign-manifest.json").exists()
     from src.qualification_campaign.cli import campaign_ledger_path
+    from src.qualification_campaign.identity import manifest_from_dict
 
-    manifest2 = json.loads((out2 / "campaign-manifest.json").read_text())
-    assert campaign_ledger_path(manifest2["campaign_id"]).exists()
+    manifest2 = manifest_from_dict(
+        json.loads((out2 / "campaign-manifest.json").read_text())
+    )
+    assert campaign_ledger_path(manifest2.campaign_id).exists()
 
     # One byte under: nothing persistent is created.
     out3 = tmp_path / "out-under"

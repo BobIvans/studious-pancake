@@ -152,3 +152,35 @@ Before claiming all historical memory is imported:
 This PR seed contains the three visible current-conversation user messages, assistant-derived architecture notes and historical Library source references. It does not contain every previous ChatGPT message, every prior AI transcript, every audio file or every browser event.
 
 All unverified capabilities remain PLANNED, PARTIAL, SIMULATED, BLOCKED or UNKNOWN until the relevant code and receipts prove otherwise.
+
+
+## 10. Follow-up source occurrence — privacy-safe public projection
+
+- Public record ID: `REQ-2026-12-04-MEMORY-EFFICIENCY-004`
+- Source pointer: this ChatGPT conversation, 2026-12-04.
+- Capture status: `NORMALIZED_ONLY_PUBLIC`.
+- Verbatim source text: intentionally not copied into this public repository because the repository is public. Preserve the exact source occurrence in a private archive when a private destination is available.
+- Authorship: user requirement; normalized English projection below is derived, not a verbatim quotation.
+
+**Normalized English requirement**
+
+Audit the existing memory and command-center PRs; continue preserving the user's messages and project history with stable source/topic/data/idea/decision/function identifiers. Classify each idea as new, existing, revived, evolved, conflicting or unknown. Deduplicate repeated derived concepts without deleting original message occurrences, vocabulary evidence, distinct implementations, functions or evidence of use. Compare the typed project-memory design against current agent-memory retrieval approaches using reproducible benchmarks. Use a deliberate Type-2 review pass for ambiguous or high-impact decisions, store concise evidence-linked decision receipts, and never store hidden model chain-of-thought.
+
+**Linked topic / idea records**
+
+| Record ID | Canonical English title | Classification |
+|---|---|---|
+| TOP-MEM-002 | Memory Retrieval Efficiency and Benchmarking | EVOLUTION |
+| TOP-DEC-001 | Evidence-Linked Type-2 Decision Review | NEW_IN_THIS_CAPTURE |
+| TOP-DEDUP-002 | Evidence-Preserving Semantic Deduplication | EVOLUTION |
+| IDEA-MEM-004 | Benchmark typed memory against hybrid retrieval using task-specific context budgets | NEW_IN_THIS_CAPTURE |
+| IDEA-DEC-001 | Escalate ambiguous or consequential merges to independent Type-2 adjudication | NEW_IN_THIS_CAPTURE |
+| IDEA-DEDUP-001 | Merge aliases/projections while preserving source occurrences and distinct code functions | EXISTING_CONCEPT_REAFFIRMED |
+
+**Privacy and completeness**
+
+This public projection does not satisfy verbatim message archival for this follow-up. It must not be reported as a complete MSG record. The original conversation remains the source of truth until an authorized private archive has stored it with a source hash and verified retrieval receipt.
+
+## 11. Public repository disclosure
+
+This repository is public. The original wording in MSG-001 through MSG-003 is therefore publicly readable on GitHub. Do not add further verbatim conversations, personal archives, private browser history, recordings, attachments, credentials or sensitive know-how to this repository. Use a private archive for original bytes; keep only sanitized projections, identifiers, schemas and non-sensitive provenance in public Git.

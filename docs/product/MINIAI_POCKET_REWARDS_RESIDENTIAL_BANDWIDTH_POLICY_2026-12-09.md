@@ -122,3 +122,73 @@ This copy does not promise daily earnings, residential-IP income, government all
 - [ ] Public copy reviewed against the evidence ledger.
 
 Until all required gates pass, market the AI learning/workspace proposition only, not IP sharing or cash earnings.
+
+
+## 9. Founder follow-up — $5/day maximum task reward experiment (9 December 2026)
+
+The product ambition is updated from the earlier $3–$4/day idea to a proposed **up to $5/day ceiling** for qualifying users. This is a task-reward design, not payment for residential-IP access.
+
+### Proposed campaign wording — after the programme is funded and operational
+
+> **MiniAI Pocket — earn up to $5/day on approved AI tasks.**  
+> Help test coding assistants, reproduce bugs, review multilingual outputs and verify AI results. Get paid for accepted work under published task rules. Availability depends on your country, age eligibility, task supply and acceptance. Daily rewards are capped; income is not guaranteed.
+
+Do not publish this wording until there is:
+- an actual funded task-bounty pool;
+- live task availability and fixed acceptance rules;
+- a working payment provider for the target countries;
+- a published median/percentile earnings report and percentage of users reaching the cap;
+- legal, tax, consumer and app-store review.
+
+### Reward-budget arithmetic
+
+At a full $5/day payout ceiling for 365 days:
+
+| Fully active earning cohort | Maximum daily budget | Maximum annual budget |
+|---:|---:|---:|
+| 1,000 users | $5,000 | $1.825M |
+| 10,000 users | $50,000 | $18.25M |
+| 100,000 users | $500,000 | $182.5M |
+| 1,000,000 users | $5M | $1.825B |
+
+These figures are maximum exposure illustrations, not expected participation or payout forecasts. The real budget is driven by accepted tasks, country eligibility, task supply and the number of days users qualify.
+
+### Funding sources for the reward pool
+
+- Corporate-sponsored coding and model-evaluation bounties.
+- Research grants and approved university/industry projects.
+- Paid benchmark, localisation, bug reproduction and quality-review contracts.
+- Enterprise subscriptions that explicitly subsidise a student task pool.
+- Philanthropic or education sponsorships with published terms.
+- Clearly labelled advertising revenue allocated to rewards only after it has actually been earned.
+
+The payment ledger must distinguish gross sponsor budget, task acceptance, payout owed, payout completed, fees, withholding/tax and unused funds. Compute/API credits remain separate from cash compensation.
+
+### Eligible task examples
+
+- Reproduce a documented software bug in a clean environment.
+- Run a supplied test suite and report exact outcomes.
+- Verify citations and provenance against permitted sources.
+- Evaluate translation quality or accessibility.
+- Review model outputs against a fixed rubric.
+- Label licensed, permitted benchmark data.
+- Validate a workflow's behaviour on a low-end device.
+- Submit reproducible safety/usability findings.
+
+No rewards for silent collection of private data, undisclosed model training, account sharing, credential access, residential proxy traffic or circumventing platform rules.
+
+### Local compute contribution — separate opt-in research
+
+A future opt-in PC/laptop compute programme may test bounded, sandboxed jobs on user-owned hardware. It requires visible workload descriptions, allowlisted tasks, fixed resource caps, power/thermal controls, revocation, security review and a clear compensation formula. It is not a mobile residential-IP resale network and must not be a condition of using MiniAI Pocket.
+
+### Claims audit
+
+Before publishing earnings claims, report the whole eligible cohort, including participants who earned zero:
+- median and percentile net payouts;
+- share of users earning anything;
+- share reaching the $5 maximum;
+- time spent, task rejection and payout delays;
+- costs and fees;
+- the time period and countries covered.
+
+The words "up to" do not replace substantiation or make a typical-earnings impression accurate when most users receive materially less.

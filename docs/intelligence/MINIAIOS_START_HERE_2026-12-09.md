@@ -23,3 +23,6 @@ The public receipt contains the exact SHA-256 and capture-quality facts for the 
 ## Current baseline
 
 Studious main SHA at authoring: d0f4f61e09229b774e6db67273b624fce404dd93.
+
+
+5. [Institutional AI capital map and Miniature market-entry thesis](INSTITUTIONAL_AI_CAPITAL_MARKET_RESEARCH_MAP_2026-12-09.md) — source-backed 2026 capital-platform evidence, institutional targets, financing categories, OpenAI boundaries and clean-competition rules. Scenario research only; no commitments or outreach are claimed.

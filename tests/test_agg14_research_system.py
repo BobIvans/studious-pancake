@@ -314,6 +314,18 @@ def test_nf324_compute_payment_missing_observation_and_expiry_fail_closed() -> N
     )
     assert expired_now.status is ComputePaymentMatchStatus.EXPIRED
 
+    exact_expiry = evaluate_compute_payment_match(
+        intent=intent, observation=observed_compute_payment(), now_ns=10_000
+    )
+    assert exact_expiry.status is ComputePaymentMatchStatus.EXPIRED
+
+    observation_at_expiry = evaluate_compute_payment_match(
+        intent=intent,
+        observation=observed_compute_payment(observed_at_ns=10_000),
+        now_ns=9_500,
+    )
+    assert observation_at_expiry.status is ComputePaymentMatchStatus.EXPIRED
+
     late_observation = evaluate_compute_payment_match(
         intent=intent,
         observation=observed_compute_payment(observed_at_ns=10_001),

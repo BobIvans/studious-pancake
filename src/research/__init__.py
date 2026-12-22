@@ -13,7 +13,6 @@ from .benchmarks import (
     QuboBenchmark,
     QuantumModelExperiment,
     compare_measurements,
-    evaluate_compute_payment_match,
 )
 from .verifiability import FederatedExperiment, VerifiabilityPrototype
 from .common import (
@@ -60,6 +59,7 @@ from .product import (
     SponsoredExecutionPlan,
     plan_keeper_operation,
     plan_sponsored_execution,
+    evaluate_compute_payment_match,
 )
 from .promotion import (
     PromotionDecisionKind,

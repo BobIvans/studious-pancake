@@ -611,7 +611,7 @@ def evaluate_compute_payment_match(
         "agg14/compute-payment-observation/v1", observation_payload
     )
 
-    if now_ns > intent.expires_at_ns or observation.observed_at_ns > intent.expires_at_ns:
+    if now_ns >= intent.expires_at_ns or observation.observed_at_ns >= intent.expires_at_ns:
         status = ComputePaymentMatchStatus.EXPIRED
         mismatches: tuple[str, ...] = ()
     else:

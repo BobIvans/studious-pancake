@@ -629,11 +629,16 @@ def evaluate_compute_payment_match(
             "amount_base_units": observation.amount_base_units,
             "reference": observation.reference,
         }
-        mismatches = tuple(
+        mismatch_fields = [
             field_name
             for field_name, expected_value in expected.items()
             if actual[field_name] != expected_value
-        )
+        ]
+        if observation.observed_at_ns > now_ns:
+            mismatch_fields.append("observed_at_ns")
+        if observation.claimed_finality == "failed":
+            mismatch_fields.append("claimed_finality")
+        mismatches = tuple(mismatch_fields)
         status = (
             ComputePaymentMatchStatus.MISMATCH
             if mismatches

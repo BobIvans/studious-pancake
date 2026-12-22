@@ -589,7 +589,7 @@ def evaluate_compute_payment_match(
 
     if observation is None:
         status = ComputePaymentMatchStatus.AWAITING_OBSERVATION
-        body = {
+        body: dict[str, object] = {
             "status": status.value,
             "intent_digest": intent_digest,
             "observation_digest": None,
@@ -645,7 +645,7 @@ def evaluate_compute_payment_match(
             else ComputePaymentMatchStatus.MATCH_UNATTESTED
         )
 
-    body = {
+    body: dict[str, object] = {
         "status": status.value,
         "intent_digest": intent_digest,
         "observation_digest": observation_digest,

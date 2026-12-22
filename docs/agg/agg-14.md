@@ -77,6 +77,7 @@ from inflating arbitrage PnL.
 - product attribution separates arbitrage PnL, service fees, rebates, grants,
   rent recovery, investments and client funds, and rejects one external event
   being double-attributed to trading and product revenue.
+- a follow-on compute-payment evidence preflight compares expected payment intent fields against a caller-supplied observation (chain, canonical asset/mint, recipient, exact base-unit amount and reference). Even an exact field match is labelled MATCH_UNATTESTED because this pure function performs no RPC query, signature verification, quorum/finality proof or settlement. It never issues compute credits or recognizes revenue. Use the existing MPR-15 treasury/settlement owner and Miniature billing authority for any future real reconciliation; do not extend AGG-14 into a wallet or payment processor.
 
 ### RND-04 — NF-323
 

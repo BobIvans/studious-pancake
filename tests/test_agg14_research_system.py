@@ -221,3 +221,132 @@ def test_integrated_agg14_benchmark_to_review_keeps_product_revenue_separate() -
     ledger.record(RevenueCashflow("trade", "trade-event", RevenueCategory.ARBITRAGE_PNL, "USDC", 7, "market", CashState.SETTLED, A))
     ledger.record(RevenueCashflow("service", "service-event", RevenueCategory.SERVICE_FEE, "USDC", 3, "customer", CashState.SETTLED, B))
     assert ledger.trading_pnl("USDC") == 7 and ledger.product_revenue("USDC") == 3
+
+
+
+def compute_payment_intent(**overrides):
+    from src.research import ComputePaymentIntent
+
+    values = {
+        "intent_id": "compute-intent-001",
+        "customer_ref": "customer-001",
+        "chain_id": "solana-mainnet",
+        "asset_id": "solana:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "recipient_ref": "merchant-wallet",
+        "amount_base_units": 5_000_000,
+        "reference": "compute-intent-001",
+        "expires_at_ns": 10_000,
+    }
+    values.update(overrides)
+    return ComputePaymentIntent(**values)
+
+
+def observed_compute_payment(**overrides):
+    from src.research import ObservedComputePayment
+
+    values = {
+        "observation_id": "rpc-observation-001",
+        "tx_signature": "transaction-signature-001",
+        "chain_id": "solana-mainnet",
+        "asset_id": "solana:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "recipient_ref": "merchant-wallet",
+        "amount_base_units": 5_000_000,
+        "reference": "compute-intent-001",
+        "source_provider_id": "rpc-observer-01",
+        "source_response_sha256": A,
+        "observed_at_ns": 9_000,
+        "claimed_finality": "finalized",
+    }
+    values.update(overrides)
+    return ObservedComputePayment(**values)
+
+
+def test_nf324_compute_payment_exact_match_remains_unattested_and_has_no_authority() -> None:
+    from src.research import ComputePaymentMatchStatus, evaluate_compute_payment_match
+
+    decision = evaluate_compute_payment_match(
+        intent=compute_payment_intent(),
+        observation=observed_compute_payment(),
+        now_ns=9_500,
+    )
+    assert decision.status is ComputePaymentMatchStatus.MATCH_UNATTESTED
+    assert decision.mismatch_fields == ()
+    assert decision.rpc_fetch_performed is False
+    assert decision.signature_verified is False
+    assert decision.finality_verified is False
+    assert decision.credits_issued is False
+    assert decision.revenue_recognized is False
+    assert decision.settlement_authority is False
+    assert len(decision.intent_digest) == len(decision.observation_digest) == 64
+    assert len(decision.decision_digest) == 64
+
+
+def test_nf324_compute_payment_compares_chain_mint_recipient_amount_and_reference_exactly() -> None:
+    from src.research import ComputePaymentMatchStatus, evaluate_compute_payment_match
+
+    intent = compute_payment_intent()
+    for field_name, wrong_value in (
+        ("chain_id", "another-chain"),
+        ("asset_id", "solana:wrong-mint"),
+        ("recipient_ref", "another-recipient"),
+        ("amount_base_units", 4_999_999),
+        ("reference", "another-intent"),
+    ):
+        decision = evaluate_compute_payment_match(
+            intent=intent,
+            observation=observed_compute_payment(**{field_name: wrong_value}),
+            now_ns=9_500,
+        )
+        assert decision.status is ComputePaymentMatchStatus.MISMATCH
+        assert field_name in decision.mismatch_fields
+        assert decision.credits_issued is False
+
+
+def test_nf324_compute_payment_missing_observation_and_expiry_fail_closed() -> None:
+    from src.research import ComputePaymentMatchStatus, evaluate_compute_payment_match
+
+    intent = compute_payment_intent()
+    waiting = evaluate_compute_payment_match(intent=intent, observation=None, now_ns=9_500)
+    assert waiting.status is ComputePaymentMatchStatus.AWAITING_OBSERVATION
+
+    expired_now = evaluate_compute_payment_match(
+        intent=intent, observation=observed_compute_payment(), now_ns=10_001
+    )
+    assert expired_now.status is ComputePaymentMatchStatus.EXPIRED
+
+    late_observation = evaluate_compute_payment_match(
+        intent=intent,
+        observation=observed_compute_payment(observed_at_ns=10_001),
+        now_ns=9_500,
+    )
+    assert late_observation.status is ComputePaymentMatchStatus.EXPIRED
+
+
+def test_nf324_compute_payment_claimed_finality_is_not_verified_and_failed_claim_is_not_positive() -> None:
+    from src.research import ComputePaymentMatchStatus, evaluate_compute_payment_match
+
+    intent = compute_payment_intent()
+    finalized_claim = evaluate_compute_payment_match(
+        intent=intent,
+        observation=observed_compute_payment(claimed_finality="finalized"),
+        now_ns=9_500,
+    )
+    assert finalized_claim.status is ComputePaymentMatchStatus.MATCH_UNATTESTED
+    assert finalized_claim.finality_verified is False
+
+    failed_claim = evaluate_compute_payment_match(
+        intent=intent,
+        observation=observed_compute_payment(claimed_finality="failed"),
+        now_ns=9_500,
+    )
+    assert failed_claim.status is ComputePaymentMatchStatus.MISMATCH
+    assert "claimed_finality" in failed_claim.mismatch_fields
+
+
+def test_nf324_compute_payment_contracts_reject_negative_or_malformed_values() -> None:
+    with pytest.raises(ValueError, match="positive integer"):
+        compute_payment_intent(amount_base_units=0)
+    with pytest.raises(ValueError, match="lowercase sha256"):
+        observed_compute_payment(source_response_sha256="not-a-digest")
+    with pytest.raises(ValueError, match="known observation label"):
+        observed_compute_payment(claimed_finality="trusted-final")

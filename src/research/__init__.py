@@ -13,6 +13,7 @@ from .benchmarks import (
     QuboBenchmark,
     QuantumModelExperiment,
     compare_measurements,
+    evaluate_compute_payment_match,
 )
 from .verifiability import FederatedExperiment, VerifiabilityPrototype
 from .common import (
@@ -41,6 +42,9 @@ from .evidence import (
 from .product import (
     ApplicationOrDisclosureReceipt,
     CashState,
+    ComputePaymentIntent,
+    ComputePaymentMatchDecision,
+    ComputePaymentMatchStatus,
     DataEvidenceApi,
     DataEvidenceArtifact,
     DataEvidenceKind,
@@ -50,6 +54,7 @@ from .product import (
     PaymasterCapability,
     RevenueAttributionLedger,
     RevenueCashflow,
+    ObservedComputePayment,
     RevenueCategory,
     SponsorBudget,
     SponsoredExecutionPlan,
@@ -70,6 +75,9 @@ __all__ = [
     "BenchmarkClass",
     "BenchmarkMeasurement",
     "CashState",
+    "ComputePaymentIntent",
+    "ComputePaymentMatchDecision",
+    "ComputePaymentMatchStatus",
     "ComparativeBenchmark",
     "DataEvidenceApi",
     "DataEvidenceArtifact",
@@ -99,6 +107,7 @@ __all__ = [
     "ResearchSource",
     "RevenueAttributionLedger",
     "RevenueCashflow",
+    "ObservedComputePayment",
     "RevenueCategory",
     "SourceKind",
     "SponsorBudget",
@@ -106,6 +115,7 @@ __all__ = [
     "VerifiabilityPrototype",
     "build_cited_research_result",
     "compare_measurements",
+    "evaluate_compute_payment_match",
     "evaluate_research_promotion",
     "hash_json",
     "plan_keeper_operation",

@@ -645,7 +645,7 @@ def evaluate_compute_payment_match(
             else ComputePaymentMatchStatus.MATCH_UNATTESTED
         )
 
-    body: dict[str, object] = {
+    decision_body: dict[str, object] = {
         "status": status.value,
         "intent_digest": intent_digest,
         "observation_digest": observation_digest,
@@ -659,7 +659,7 @@ def evaluate_compute_payment_match(
         mismatch_fields=mismatches,
         intent_digest=intent_digest,
         observation_digest=observation_digest,
-        decision_digest=hash_json("agg14/compute-payment-match/v1", body),
+        decision_digest=hash_json("agg14/compute-payment-match/v1", decision_body),
     )
 
 

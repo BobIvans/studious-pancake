@@ -307,7 +307,9 @@ def test_nf324_compute_payment_missing_observation_and_expiry_fail_closed() -> N
 
     intent = compute_payment_intent()
     waiting = evaluate_compute_payment_match(intent=intent, observation=None, now_ns=9_500)
+    waiting_again = evaluate_compute_payment_match(intent=intent, observation=None, now_ns=9_500)
     assert waiting.status is ComputePaymentMatchStatus.AWAITING_OBSERVATION
+    assert waiting.decision_digest == waiting_again.decision_digest
 
     expired_now = evaluate_compute_payment_match(
         intent=intent, observation=observed_compute_payment(), now_ns=10_001

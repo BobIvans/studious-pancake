@@ -5,11 +5,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from src.intelligence.repo_graph.graph_build import build_graph
 from src.intelligence.repo_graph.service import QueryBackend
 from src.intelligence.universal_data_plane.export_cli import main
-
-import pytest
 
 from tests.intelligence.test_repo_graph import fixture_repo  # noqa: F401
 
@@ -29,7 +29,6 @@ def _args(fixture_repo: Path, state: Path, out: Path, sha: str) -> list[str]:
         "--out",
         str(out),
     ]
-
 
 
 def test_query_backend_rejects_invalid_budget_tokens(

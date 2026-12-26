@@ -167,7 +167,16 @@ class QueryBackend:
             }
         manifest = load_manifest(self._state_root, repo_sha)
         target = artifact_path(self._state_root, repo_sha)
-        budget = (budget_tokens or DEFAULT_BUDGET_TOKENS) * 4
+        if budget_tokens is not None and (
+            isinstance(budget_tokens, bool)
+            or not isinstance(budget_tokens, int)
+            or budget_tokens < 1
+        ):
+            raise ValueError("budget_tokens must be a positive integer or None")
+        effective_budget_tokens = (
+            DEFAULT_BUDGET_TOKENS if budget_tokens is None else budget_tokens
+        )
+        budget = effective_budget_tokens * 4
         must_include = list(must_include_refs or [])
         excluded = set(exclude_refs or [])
         dimensions = list(dimensions or ["auto"])
@@ -239,7 +248,7 @@ class QueryBackend:
                 if omitted
                 else None
             ),
-            "budget_tokens": budget_tokens or DEFAULT_BUDGET_TOKENS,
+            "budget_tokens": effective_budget_tokens,
             "budget_used_bytes": used,
             "budget_cap_bytes": budget,
             "tokenizer": tokenizer_meta["tokenizer"],

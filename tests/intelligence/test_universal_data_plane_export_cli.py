@@ -6,7 +6,10 @@ import json
 from pathlib import Path
 
 from src.intelligence.repo_graph.graph_build import build_graph
+from src.intelligence.repo_graph.service import QueryBackend
 from src.intelligence.universal_data_plane.export_cli import main
+
+import pytest
 
 from tests.intelligence.test_repo_graph import fixture_repo  # noqa: F401
 
@@ -26,6 +29,25 @@ def _args(fixture_repo: Path, state: Path, out: Path, sha: str) -> list[str]:
         "--out",
         str(out),
     ]
+
+
+
+def test_query_backend_rejects_invalid_budget_tokens(
+    fixture_repo: Path, tmp_path: Path
+) -> None:
+    state = tmp_path / "state"
+    graph = build_graph(fixture_repo, state)
+    backend = QueryBackend(str(state), str(fixture_repo))
+
+    for invalid_budget in (0, -1, False, True, 1.5):
+        with pytest.raises(
+            ValueError, match="budget_tokens must be a positive integer or None"
+        ):
+            backend.task_context(
+                "Trace the function and its related tests",
+                repo_sha=graph["repo_sha"],
+                budget_tokens=invalid_budget,  # type: ignore[arg-type]
+            )
 
 
 def test_export_cli_creates_fresh_hash_bound_capsule(

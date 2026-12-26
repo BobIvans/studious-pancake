@@ -39,8 +39,11 @@ def _project_direct_pins() -> dict[str, str]:
     with (ROOT / "pyproject.toml").open("rb") as handle:
         project = tomllib.load(handle)["project"]
     values: list[str] = list(project["dependencies"])
-    for entries in project["optional-dependencies"].values():
-        values.extend(entries)
+    # The standard development lock intentionally aggregates the analytics,
+    # service and dev profiles. Specialized parser dependencies stay opt-in.
+    optional_profiles = ("analytics", "service", "dev")
+    for profile in optional_profiles:
+        values.extend(project["optional-dependencies"][profile])
 
     direct: dict[str, str] = {}
     for value in values:
@@ -65,7 +68,23 @@ def test_pyproject_is_the_single_typed_package_contract():
         "flashloan-external-resources": "src.external_resources.cli:main",
         "flashloan-release-evidence": "src.release_gate.materialized_evidence:main",
     }
-    assert set(project["optional-dependencies"]) == {"analytics", "service", "dev"}
+    assert set(project["optional-dependencies"]) == {
+        "analytics",
+        "dev",
+        "repo-graph-parsers",
+        "service",
+    }
+    parser_profile = {
+        _canonical_name(PIN_RE.match(pin).group(1))
+        for pin in project["optional-dependencies"]["repo-graph-parsers"]
+    }
+    assert parser_profile == {
+        "tree-sitter",
+        "tree-sitter-bash",
+        "tree-sitter-markdown",
+        "tree-sitter-yaml",
+    }
+    assert parser_profile.isdisjoint(_pins(ROOT / "requirements-dev.txt"))
     assert not (ROOT / "requirements.in").exists()
     assert not (ROOT / "requirements-dev.in").exists()
 

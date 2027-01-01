@@ -1,0 +1,13 @@
+project_id = "replace-with-your-google-cloud-project-id"
+
+# Defaults target an EU region and a small shared-core VM.
+region = "europe-west4"
+zone   = "europe-west4-a"
+
+# Cloud NAT has recurring charges. It is enabled for initial host package
+# installation and Google API access while the VM has no public IP.
+enable_cloud_nat = true
+
+github_repository    = "BobIvans/studious-pancake"
+github_repository_id = "1299975158"
+github_owner_id      = "130351128"

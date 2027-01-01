@@ -86,10 +86,11 @@ def validate_manifest(
     if not isinstance(image_uri, str):
         raise AgentError("IMAGE_URI_INVALID")
     prefix = expected_image_prefix(project_id, region, repository)
-    if not image_uri.startswith(prefix) or not SHA256_RE.fullmatch(image_uri[len(prefix) - len("sha256:"):]):
-        # A digest-pinned image URI must end in @sha256:<64 lowercase hex>.
-        if not image_uri.startswith(prefix) or not SHA256_RE.fullmatch("sha256:" + image_uri.rsplit("sha256:", 1)[-1]):
-            raise AgentError("IMAGE_URI_NOT_APPROVED")
+    if not image_uri.startswith(prefix):
+        raise AgentError("IMAGE_URI_NOT_APPROVED")
+    digest = image_uri[len(prefix):]
+    if not SHA256_RE.fullmatch(digest):
+        raise AgentError("IMAGE_URI_NOT_APPROVED")
     if not isinstance(created_at, str):
         raise AgentError("CREATED_AT_INVALID")
     try:

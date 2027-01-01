@@ -117,6 +117,17 @@ resource "google_storage_bucket" "releases" {
     }
   }
 
+  lifecycle_rule {
+    action {
+      type = "Delete"
+    }
+
+    condition {
+      age            = 14
+      matches_prefix = ["status/"]
+    }
+  }
+
   depends_on = [google_project_service.required]
 }
 

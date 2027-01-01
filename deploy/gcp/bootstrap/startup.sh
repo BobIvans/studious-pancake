@@ -32,7 +32,7 @@ systemctl enable --now docker
 gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
 
 install -d -m 0750 /var/lib/studious-pancake-release-agent
-install -d -m 0750 /var/lib/flashloan-bot /var/log/flashloan-bot
+install -d -o 10001 -g 10001 -m 0750 /var/lib/flashloan-bot /var/log/flashloan-bot
 curl --fail --silent --show-error \
   -H "Metadata-Flavor: Google" \
   "${META}/release-agent-script" \

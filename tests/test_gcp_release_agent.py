@@ -27,7 +27,7 @@ class ReleaseManifestTests(unittest.TestCase):
                 "europe-west4-docker.pkg.dev/example-project/"
                 "studious-pancake/runtime@sha256:" + "b" * 64
             ),
-            "created_at": "2027-01-02T00:00:00Z",
+            "created_at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat().replace("+00:00", "Z"),
         }
 
     def test_accepts_digest_pinned_release(self) -> None:

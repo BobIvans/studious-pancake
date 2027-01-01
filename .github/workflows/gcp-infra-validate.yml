@@ -37,4 +37,4 @@ jobs:
       - name: Static GCP safety contract
         run: python3 scripts/verify_gcp_vps_foundation.py
       - name: Release-agent tests
-        run: python3 -m unittest tests/test_gcp_release_agent.py -v
+        run: python3 -m unittest discover -s tests -p "test_gcp_release_agent.py" -v

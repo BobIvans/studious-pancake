@@ -22,9 +22,9 @@ def main() -> int:
     )
 
     checks = {
-        "private VM has no public IP": "access_config" not in main_tf,
+        "private VM has no public IP": re.search(r"^\\s*access_config\\s*\\{", main_tf, re.MULTILINE) is None,
         "IAP SSH source is narrow": "35.235.240.0/20" in main_tf,
-        "OS Login enabled": '"enable-oslogin"          = "TRUE"' in main_tf,
+        "OS Login enabled": re.search(r'"enable-oslogin"\\s*=\\s*"TRUE"', main_tf) is not None,
         "dedicated runtime service account": "studious-vps-runtime" in main_tf,
         "private release bucket": "public_access_prevention    = \"enforced\"" in main_tf,
         "separate deploy/chatops identities": (

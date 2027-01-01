@@ -22,9 +22,9 @@ def main() -> int:
     )
 
     checks = {
-        "private VM has no public IP": re.search(r"^\\s*access_config\\s*\\{", main_tf, re.MULTILINE) is None,
+        "private VM has no public IP": re.search(r"^\s*access_config\s*\{", main_tf, re.MULTILINE) is None,
         "IAP SSH source is narrow": "35.235.240.0/20" in main_tf,
-        "OS Login enabled": re.search(r'"enable-oslogin"\\s*=\\s*"TRUE"', main_tf) is not None,
+        "OS Login enabled": re.search(r'"enable-oslogin"\s*=\s*"TRUE"', main_tf) is not None,
         "dedicated runtime service account": "studious-vps-runtime" in main_tf,
         "private release bucket": "public_access_prevention    = \"enforced\"" in main_tf,
         "separate deploy/chatops identities": (
@@ -35,6 +35,8 @@ def main() -> int:
             and "gcp-chatops.yml@refs/heads/main" in main_tf
         ),
         "container stays network-isolated": '"--network", "none"' in agent,
+        "container uses existing AppArmor profile": "apparmor=flashloan-bot-runtime" in agent,
+        "container uses existing seccomp profile": "seccomp=/etc/docker/seccomp-runtime.json" in agent,
         "live is hard-disabled": "LIVE_TRADING_ENABLED=false" in agent,
         "sender-free deployment": "transactions_sent" in agent and "signer_reachable" in agent,
         "sandbox manifest already requires no-new-privileges": (

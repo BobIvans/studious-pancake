@@ -161,6 +161,8 @@ def runtime_capabilities_pass(image_uri: str) -> bool:
         [
             "docker", "run", "--rm", "--network", "none", "--read-only",
             "--cap-drop=ALL", "--security-opt", "no-new-privileges:true",
+            "--security-opt", "apparmor=flashloan-bot-runtime",
+            "--security-opt", "seccomp=/etc/docker/seccomp-runtime.json",
             "-e", "PAPER_TRADING_ONLY=true",
             "-e", "LIVE_TRADING_ENABLED=false",
             "-e", "JITO_ENABLED=false",
@@ -202,9 +204,13 @@ def wait_healthy(container: str, timeout_seconds: int = 60) -> bool:
 
 def start_container(image_uri: str) -> None:
     run(["docker", "run", "-d", "--name", "flashloan-bot", "--restart", "unless-stopped",
+         "--init", "--stop-timeout", "30",
          "--network", "none", "--user", "10001:10001", "--read-only", "--cap-drop=ALL",
-         "--security-opt", "no-new-privileges:true", "--pids-limit", "256",
-         "--memory", "768m", "--cpus", "1.0",
+         "--security-opt", "no-new-privileges:true",
+         "--security-opt", "apparmor=flashloan-bot-runtime",
+         "--security-opt", "seccomp=/etc/docker/seccomp-runtime.json",
+         "--pids-limit", "256", "--memory", "768m", "--cpus", "1.0",
+         "--ulimit", "nofile=1024:4096", "--ulimit", "nproc=256",
          "--tmpfs", "/tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777",
          "--tmpfs", "/run/flashloan-bot:rw,noexec,nosuid,nodev,size=16m,uid=10001,gid=10001,mode=0750",
          "--mount", "type=bind,src=/var/lib/flashloan-bot,dst=/var/lib/flashloan-bot",

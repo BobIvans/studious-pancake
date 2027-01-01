@@ -27,7 +27,7 @@ jobs:
           terraform_version: 1.17.3
           terraform_wrapper: false
       - name: Format check
-        run: terraform fmt -check -recursive deploy/gcp/terraform
+        run: terraform fmt -check -diff -recursive deploy/gcp/terraform
       - name: Initialize without credentials or backend
         working-directory: deploy/gcp/terraform
         run: terraform init -backend=false -input=false

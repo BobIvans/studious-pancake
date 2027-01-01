@@ -11,10 +11,12 @@ PROJECT_ID="$(meta project-id)"
 REGION="$(meta region)"
 REPOSITORY="$(meta artifact-repository)"
 RELEASE_BUCKET="$(meta release-bucket)"
+APPARMOR_PROFILE="$(meta apparmor-profile)"
+SECCOMP_PROFILE="$(meta seccomp-profile)"
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
-apt-get install -y --no-install-recommends ca-certificates curl gnupg docker.io python3
+apt-get install -y --no-install-recommends ca-certificates curl gnupg docker.io apparmor apparmor-utils python3
 
 install -d -m 0755 /etc/apt/keyrings
 curl --fail --silent --show-error https://packages.cloud.google.com/apt/doc/apt-key.gpg \
@@ -28,6 +30,12 @@ apt-get install -y --no-install-recommends google-cloud-cli
 apt-get clean
 rm -rf /var/lib/apt/lists/*
 
+systemctl enable --now apparmor
+install -d -m 0755 /etc/apparmor.d /etc/docker
+printf '%s\n' "$APPARMOR_PROFILE" > /etc/apparmor.d/flashloan-bot-runtime
+printf '%s\n' "$SECCOMP_PROFILE" > /etc/docker/seccomp-runtime.json
+chmod 0644 /etc/apparmor.d/flashloan-bot-runtime /etc/docker/seccomp-runtime.json
+apparmor_parser -r -W /etc/apparmor.d/flashloan-bot-runtime
 systemctl enable --now docker
 gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
 

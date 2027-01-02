@@ -4,7 +4,7 @@ import base64
 import time
 import os
 import aiohttp
-import orjson
+from src import json_compat as orjson
 from typing import Optional
 from solders.pubkey import Pubkey
 from solders.transaction import VersionedTransaction

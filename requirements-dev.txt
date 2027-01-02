@@ -16,6 +16,7 @@ construct==2.10.70
 construct-typing==0.7.0
 duckdb==1.4.4
 fastapi==0.139.2
+filelock==4.7.0
 flake8==7.3.0
 h2==4.4.1
 httpx==0.28.1
@@ -27,7 +28,6 @@ multidict==6.9.1
 mutmut==3.3.1
 mypy==1.18.2
 numpy==2.4.2
-orjson==3.11.6
 pandas==3.0.0
 pip-audit==2.9.0
 prometheus-client==0.20.0

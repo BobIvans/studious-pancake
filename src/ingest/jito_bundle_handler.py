@@ -10,7 +10,7 @@ from solders.hash import Hash
 from solders.message import MessageV0
 from solders.transaction import VersionedTransaction
 import asyncio
-import orjson
+from src import json_compat as orjson
 import base58
 import logging
 import time

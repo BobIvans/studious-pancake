@@ -270,3 +270,18 @@ def test_receipt_sequences_reject_strings_and_unhashable_values(field, value):
     with pytest.raises(ResearchWorkflowError, match="INVALID"):
         ResearchStageReceipt(**options)
 
+@pytest.mark.parametrize("receipts", ["receipt", b"receipt", bytearray(b"receipt"), None])
+def test_evaluator_rejects_non_sequence_receipt_collections(receipts):
+    with pytest.raises(ResearchWorkflowError, match="RECEIPT_SEQUENCE_INVALID"):
+        evaluate_research_workflow(task(), receipts, now=NOW)
+
+
+@pytest.mark.parametrize("receipts", [[None], ["not-a-receipt"], [object()]])
+def test_evaluator_rejects_malformed_receipt_items(receipts):
+    with pytest.raises(ResearchWorkflowError, match="RECEIPT_ITEM_INVALID"):
+        evaluate_research_workflow(task(), receipts, now=NOW)
+
+
+def test_evaluator_rejects_wrong_task_packet_type():
+    with pytest.raises(ResearchWorkflowError, match="TASK_PACKET_INVALID"):
+        evaluate_research_workflow(object(), receipts(), now=NOW)

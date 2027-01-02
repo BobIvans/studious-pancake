@@ -319,6 +319,12 @@ def evaluate_research_workflow(
     now: int,
 ) -> WorkflowDecision:
     """Evaluate existing stage receipts without running workers or mutating state."""
+    if not isinstance(task, ResearchTaskPacket):
+        raise ResearchWorkflowError("TASK_PACKET_INVALID")
+    if isinstance(receipts, (str, bytes, bytearray)) or not isinstance(receipts, Sequence):
+        raise ResearchWorkflowError("RECEIPT_SEQUENCE_INVALID")
+    if any(not isinstance(item, ResearchStageReceipt) for item in receipts):
+        raise ResearchWorkflowError("RECEIPT_ITEM_INVALID")
     now = _require_int(now, "EVALUATION_TIME")
     blockers: list[str] = []
     accepted: list[str] = []

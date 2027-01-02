@@ -6,7 +6,7 @@ __quarantined__ = True
 from dotenv import load_dotenv
 
 load_dotenv(override=False)  # FIX 128: Allow Docker env overrides
-import orjson
+from src import json_compat as orjson
 import asyncio
 import aiohttp
 import time
@@ -270,7 +270,9 @@ MIN_RESERVE_SOL = 0.005
 # trades.jsonl asynchronously every FLUSH_INTERVAL seconds or on idle.
 # No write() call ever blocks the hot loop.
 
-import orjson, time, pathlib
+import time, pathlib
+
+from src import json_compat as orjson
 
 TRADE_LOG_QUEUE: asyncio.Queue | None = None  # Set by start_async_trade_logger()
 _async_log_task: asyncio.Task | None = None
@@ -478,8 +480,7 @@ from solders.system_program import transfer, TransferParams
 
 import logging
 from logging.handlers import RotatingFileHandler
-import orjson
-
+from src import json_compat as orjson
 # FIX 163: Safe integer parsing for environment configuration
 def get_env_int(key: str, default: int) -> int:
     val = os.getenv(key)

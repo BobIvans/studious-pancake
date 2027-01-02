@@ -4,7 +4,7 @@ import os
 import re
 import hmac
 import hashlib
-import orjson
+from src import json_compat as orjson
 import logging
 import asyncio
 import time

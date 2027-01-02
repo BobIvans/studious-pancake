@@ -1,0 +1,144 @@
+name: GCP staging release publisher
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "Dockerfile"
+      - "src/**"
+      - "pyproject.toml"
+      - "requirements.lock"
+      - "deploy/gcp/**"
+      - ".github/workflows/gcp-build-deploy.yml"
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "DRY_RUN builds and inspects only. PUBLISH_STAGING requires the protected gcp-staging environment."
+        type: choice
+        required: true
+        default: DRY_RUN
+        options:
+          - DRY_RUN
+          - PUBLISH_STAGING
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gcp-staging-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  image-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+      - name: Build the reviewed runtime image
+        run: docker build --pull --tag studious-pancake:smoke-${GITHUB_SHA} .
+      - name: Verify the installed CLI reports the live gate closed
+        run: |
+          set -euo pipefail
+          docker run --rm --network none \
+            -e PAPER_TRADING_ONLY=true \
+            -e LIVE_TRADING_ENABLED=false \
+            -e JITO_ENABLED=false \
+            -e KAMINO_LIQUIDATION_ENABLED=false \
+            studious-pancake:smoke-${GITHUB_SHA} status --json \
+            > "$RUNNER_TEMP/runtime-status.json"
+          docker run --rm --network none \
+            -e PAPER_TRADING_ONLY=true \
+            -e LIVE_TRADING_ENABLED=false \
+            -e JITO_ENABLED=false \
+            -e KAMINO_LIQUIDATION_ENABLED=false \
+            studious-pancake:smoke-${GITHUB_SHA} capabilities --json \
+            > "$RUNNER_TEMP/runtime-capabilities.json"
+          python3 - "$RUNNER_TEMP/runtime-capabilities.json" <<'PY'
+          import json, pathlib, sys
+          payload = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          live = payload.get("runtime_modes", {}).get("live", {})
+          assert live.get("available") is False, "live mode must remain unavailable"
+          print("RUNTIME_IMAGE_SMOKE: PASS (live unavailable)")
+          PY
+
+  publish-staging:
+    needs: image-smoke
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      inputs.release == 'PUBLISH_STAGING'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment:
+      name: gcp-staging
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      GCP_REGION: ${{ vars.GCP_REGION }}
+      GCP_ARTIFACT_REPOSITORY: ${{ vars.GCP_ARTIFACT_REPOSITORY }}
+      GCP_RELEASE_BUCKET: ${{ vars.GCP_RELEASE_BUCKET }}
+      GCP_DEPLOY_WIF_PROVIDER: ${{ vars.GCP_DEPLOY_WIF_PROVIDER }}
+      GCP_DEPLOY_SERVICE_ACCOUNT: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+      - name: Validate required non-secret configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in GCP_PROJECT_ID GCP_REGION GCP_ARTIFACT_REPOSITORY GCP_RELEASE_BUCKET GCP_DEPLOY_WIF_PROVIDER GCP_DEPLOY_SERVICE_ACCOUNT; do
+            value="${!name:-}"
+            if [[ -z "$value" ]]; then
+              echo "Missing Actions repository variable: $name" >&2
+              exit 1
+            fi
+          done
+          [[ "$GCP_REGION" =~ ^[a-z]+-[a-z]+[0-9]$ ]]
+          [[ "$GCP_ARTIFACT_REPOSITORY" =~ ^[a-z][a-z0-9-]{1,62}$ ]]
+      - id: auth
+        name: Authenticate with short-lived GitHub OIDC identity
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          workload_identity_provider: ${{ vars.GCP_DEPLOY_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - name: Set up Google Cloud CLI
+        uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+      - name: Build and push immutable SHA tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          REGISTRY="${GCP_REGION}-docker.pkg.dev"
+          IMAGE_TAG="${REGISTRY}/${GCP_PROJECT_ID}/${GCP_ARTIFACT_REPOSITORY}/runtime:${GITHUB_SHA}"
+          IMAGE_BASE="${REGISTRY}/${GCP_PROJECT_ID}/${GCP_ARTIFACT_REPOSITORY}/runtime"
+          gcloud auth configure-docker "$REGISTRY" --quiet
+          docker build --pull --tag "$IMAGE_TAG" .
+          docker push "$IMAGE_TAG"
+          DIGEST="$(gcloud artifacts docker images describe "$IMAGE_TAG" --format='value(image_summary.digest)')"
+          [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+          echo "IMAGE_URI=${IMAGE_BASE}@${DIGEST}" >> "$GITHUB_ENV"
+          echo "IMAGE_DIGEST=$DIGEST" >> "$GITHUB_ENV"
+      - name: Publish uniquely named approved release manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          payload = {
+              "schema_version": "studious-pancake.release.v1",
+              "release_id": f"{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}",
+              "source_sha": os.environ["GITHUB_SHA"],
+              "image_uri": os.environ["IMAGE_URI"],
+              "created_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+          }
+          with open(os.environ["RUNNER_TEMP"] + "/release.json", "w", encoding="utf-8") as handle:
+              json.dump(payload, handle, sort_keys=True, separators=(",", ":"))
+              handle.write("\n")
+          PY
+          RELEASE_KEY="releases/$(date -u +%Y%m%dT%H%M%SZ)-${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json"
+          gcloud storage cp "$RUNNER_TEMP/release.json" "gs://${GCP_RELEASE_BUCKET}/${RELEASE_KEY}"
+          echo "Published approved release manifest: gs://${GCP_RELEASE_BUCKET}/${RELEASE_KEY}"

@@ -182,7 +182,75 @@ Do not optimize for the number of integrations or assume that a website/API with
 
 **Expected output:** a sourced provider scorecard and a gap-based order of integrations. Verify official docs and current API/version details when doing this research; do not rely on old notes or marketing claims.
 
-## 6. Definition of done for each next PR
+## 6. Code-level findings that should anchor the next audit
+
+These observations were checked against the current `main` source snapshot. They are more actionable than a generic greenfield design. Re-fetch the file SHAs before relying on them later.
+
+### A. The workflow evaluator has a real evidence-binding question
+
+Current owner: `src/research/flashloan_workflow.py` (blob at review time: `a542170da5df502b6f879be12c7ea7e98c4606a6`).
+
+What already exists:
+- Versioned `ResearchTaskPacket` schema v1 with task ID, idempotency key, objective, Studious source SHA, control-plane repository/SHA, creation/deadline window, maximum evidence age, source/capability allowlists, and a hard zero-spend budget.
+- `ResearchStageReceipt` is immutable and validates stage/outcome, producer SHA, recorded time, source IDs, artifact SHA-256 values, budget usage, expiry, blocker codes, and independent-review fields.
+- The evaluator enforces a fixed eight-stage order, one receipt per stage, source allowlisting, producer-SHA equality, task deadline, evidence-age/expiry, budget totals, and explicit `ACCEPTED` / `REJECTED` / `BLOCKED` / `NO_TRADE` workflow statuses.
+- `UNKNOWN` is a stage outcome but not a workflow status. Stale/expired evidence currently adds blocker codes and results in `BLOCKED`, not a separate workflow status.
+- Miniature Inference owns Task DAGs and leases; the Studious module explicitly says it is not a scheduler or worker runtime.
+
+Observed gaps to investigate (do not change schema until compatibility/ownership is understood):
+1. A stage receipt has no explicit task ID, task idempotency key, attempt ID, or predecessor-receipt digest. The evaluator receives a task and a receipt sequence, but the receipt itself is not cryptographically bound to that task/attempt.
+2. The workflow hash is computed from the task plus the summarized decision (statuses, accepted/blocked stages, blockers and aggregate budgets); it does not directly include the complete receipt payloads or artifact hashes. Test whether swapping a valid artifact hash while preserving the same decision changes the workflow hash. If it does not, the final result digest is not a full evidence-set digest.
+3. A receipt carries `recorded_at` and optional `expires_at`, but no source-observed timestamp, source watermark/cursor, block/slot/checkpoint, or exact input digest. Market source owners already have some of this information; identify the minimal references/digests needed to bind it without copying whole payloads.
+4. Every stage receipt currently has to use the task's single `source_commit_sha`. Confirm whether that is the intended Studious producer pin, how separate control-plane/worker code versions are represented, and whether a future multi-repo producer needs a versioned producer identity map. Do not silently relax the equality check.
+5. The stage model is a fixed linear order, not a DAG. Keep graph scheduling in Miniature Inference; decide whether this evaluator should remain a linear validator for one workflow profile or needs a versioned stage-profile contract for optional/branching evidence.
+
+**Best next functional PR candidate, only after the audit:** a narrowly scoped, versioned evidence-binding improvement so receipts are task/attempt-bound and the final digest commits to the evidence set (including artifact references), with backward-compatibility tests and a clean-checkout verifier. Acceptance should include: cross-task receipt substitution rejected; changed artifact/source evidence changes the evidence digest even if the status is unchanged; byte-identical replay yields the same digest; malformed and legacy schema behaviour is explicit. Do not implement this as a second scheduler or payload database.
+
+### B. Market evidence and anomaly foundations already exist
+
+Current owners:
+- `src/market/observations.py` (blob: `4b92fe8a1485166cb97967976badfc39fc946dda`).
+- `src/market/fabric.py` (blob: `ff52751ae0cf7a669e7d49eae512d90fd69cf08f`).
+- `src/research/correlation_ledger/ledger.py` (blob: `05589876c52890ab2cb7fbb49c2c6719af1c9f19`).
+- `src/discovery/dynamic_universe/universe.py` (blob: `0db27cdbed61eb6a870db1a759d7831e29c3228f`).
+
+Observed capabilities:
+- `MarketObservationV2` holds provider/source, mint pair, input/expected/guaranteed amounts, slot, observed/provider timestamps, quote ID, confidence, commitment, expiry, request/response fingerprints, generation identity, cursor, correction/retraction kind, and supersession link.
+- `ObservationBatch` derives or validates a watermark with source cursors, offsets, slot range and reconnect epoch; it evaluates a completeness policy with COMPLETE/DEGRADED/BLOCKED states and does not permit a caller to override an incomplete policy as COMPLETE. Quote matching requires an admissible batch and fresh, non-retracted observations.
+- Market Fabric exports per-observation immutable, producer-SHA-bound envelopes and hashes the canonical payload. It preserves watermarks, generation, cursors, completeness, staleness and correction/retraction evidence.
+- `DynamicUniverse` records evidence references and lifecycle transitions. A complete snapshot can retire a disappeared entity only if no other source still reports it; truncated/incomplete snapshots must not be interpreted as complete absence.
+- `CorrelationLedger` already stores normalized residuals with explicit time-alignment provenance. Its feature set includes `depth_shock`, `flash_capacity_change`, `vwap_execution_residual`, `oracle_residual`, route topology and basis residuals. Findings remain `DISCOVERY_ONLY` and cannot alter execution or promotion state.
+
+**Research implication:** build an anomaly-to-gate crosswalk over these existing records first. Map each anomaly to existing fields, evidence refs, completeness/watermark state, and downstream fail-closed response. Only add a new typed signal if the current record model cannot express the evidence. Do not create a second market feed, observation DB, or black-box risk score.
+
+### C. Capital evidence, builders and exact simulation have dedicated owners
+
+- `src/economics/flash_capital_graph/graph.py` (blob: `753fadf67e783abd56ad9d384e528bb4ed4b5b19`) defines `FlashCapitalEdge` with chain/provider/asset/resource identity, integer capacity, exact fee numerator/denominator and rounding, atomicity class, typed evidence and evidence refs. Positive edges require a pinned slot/checkpoint and positive provenance; `LOCAL_ATOMIC_CANDIDATE` is a candidate classification, not execution permission.
+- `docs/roadmap/agent-execution-master-2026-11-13/tasks/R02_CAPITAL_READERS.md` contains provider-specific reader requirements for Jupiter Lend, Kamino, NAVI and Project 0. It requires exact resource identity, mint/coin type, decimals, effective capacity, fee/rounding, utilization/liabilities, freshness and rooted-slot/checkpoint evidence. Off-chain asset lists, TVL, vault cash, admin flags, and documentation fees are not capacity proof.
+- `docs/roadmap/agent-execution-master-2026-11-13/tasks/R03_UNSIGNED_BUILDERS.md` keeps builder conformance separate from capacity: an offline unsigned build is never execution-ready. It defines exact provider-specific ordering/repayment/object checks and prohibits signing/sending.
+- `docs/roadmap/agent-execution-master-2026-11-13/tasks/R05_EXACT_ATOMIC_SIMULATION.md` requires R-02 capacity and R-03 builder evidence first, then an exact complete unsigned transaction/PTB at rooted state, exact quote amount and repayment, with negative fixtures.
+- `docs/pr118_non_monotonic_sizing.md` already addresses route-size non-monotonicity using explicit exact points and a typed cost ledger. Do not revert to binary search or add another sizing solver.
+
+**Research implication:** build a chain/venue evidence map of which R-02/R-03/R-05 gates have current merged owners, which readers/adapters are actually qualified, and which remaining gaps are real. Keep build status, capacity status, simulation status, and authority separate.
+
+### D. Exact simulation and PR115 need a documentation/runtime reconciliation
+
+Current owners:
+- `src/execution/exact_simulation.py` (blob: `1333a53e92ab043b3dbac97eb15f4054c91de56b`).
+- `src/execution/state_evidence_pr115.py` (blob: `5c559a37d9cec1296d20fcb2f530637308ff7d57`).
+
+Current source shows that `RpcSimulationEvidence` supports bounded canonical `returned_account_json` as well as account hashes. The exact finalizer requests targeted account snapshots, bounds raw account evidence size, records message/response/log hashes, slot, compute units and account hashes, and binds the final compiled message to the report. `build_pr115_proof_from_report()` consumes the preserved final account snapshots and checks them against the returned account hashes before deriving state deltas.
+
+**Documentation drift:** `docs/pr115_simulation_owned_economic_proof.md` still says the current report preserves only hashes and that raw account preservation must be added later. That statement conflicts with the current source snapshot. Do not blindly create the old proposed integration. First inspect tests, call sites, legacy hash-only reports, how pre-state accounts are acquired/pinned, and whether the PR115 proof is actually used in the installed paper path. Then update the stale doc and add only any remaining missing link.
+
+### E. Paper-shadow and lifecycle ownership already exist
+
+Current owner: `src/paper_shadow/immutable_lifecycle_pr191.py` (blob: `2e004886ec366dbbff947618bf126ecbdaa3a54d`).
+
+The PR-191 store records immutable transition payload hashes, enforces replay identity against transition ID or run/cycle, rejects a replay with changed semantic content, writes a separate immutable outbox event and consumer-owned delivery row, and exposes pending/leased/sent/acknowledged/retry/dead-letter/superseded delivery states. Reuse this lifecycle and test its integration rather than adding a second event store or lifecycle owner.
+
+
+## 7. Definition of done for each next PR
 
 - A narrow scope is tied to an existing issue and a clearly identified canonical owner.
 - The PR fills a demonstrated gap; it does not duplicate a service, database, scheduler, graph, registry, or lifecycle.
@@ -194,10 +262,10 @@ Do not optimize for the number of integrations or assume that a website/API with
 - No live, signer, sender, wallet, provider activation, deployment, or paid-spend capability is added.
 - Follow `AGENTS.md`: implementation PRs are not merged without explicit human approval. Documentation PR merge also requires explicit user request plus diff/provenance/conflict checks.
 
-## 7. Fresh-chat trigger — copy and paste
+## 8. Fresh-chat trigger — copy and paste
 
 > Continue the Studious Pancake work from `docs/continuity/WAVE_B_CHAT_HANDOFF_2027-01-02.md`. First read `AGENTS.md`, `CODEX_START_HERE.md`, the master execution plan, `TASK_INDEX.md`, and this handoff; refresh main, open PRs, CI, and issue dependencies from GitHub before acting. Wave A and Wave B (#742, #743, #745) are already merged; main was `6727bf4…` at the handoff snapshot. Reconcile PR #747's exact-head checks and issue #744's Pillow advisory deadline, then deep-audit issue #734 and the canonical owners before proposing the smallest missing integration PR. Prioritize task/receipt trust semantics, market-data anomalies, capital feasibility, quote/builder/simulation provenance, and paper-shadow replay. Reuse existing owners. Keep everything offline/read-only/paper-only with all authority flags disabled. Do not deploy, spend, activate providers, access wallets, sign, send, or merge implementation PRs without my explicit approval.
 
-## 8. Operating principle
+## 9. Operating principle
 
 **Close debt before expanding surface area.** Reduce uncertainty in the evidence chain, reuse the owner already responsible for each fact, make every failure explicit, and make each paper decision independently reproducible. More agents, more providers, or more code are not progress unless they improve evidence quality, failure handling, or reproducibility.

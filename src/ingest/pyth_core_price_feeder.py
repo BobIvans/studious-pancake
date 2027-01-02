@@ -15,7 +15,7 @@ Usage:
 """
 
 import asyncio
-import orjson
+from src import json_compat as orjson
 import logging
 import time
 from typing import Dict, Optional, Any, Callable

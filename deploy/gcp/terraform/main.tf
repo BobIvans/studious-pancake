@@ -107,28 +107,6 @@ resource "google_storage_bucket" "releases" {
     enabled = true
   }
 
-  lifecycle_rule {
-    action {
-      type = "Delete"
-    }
-
-    condition {
-      age     = 14
-      is_live = false
-    }
-  }
-
-  lifecycle_rule {
-    action {
-      type = "Delete"
-    }
-
-    condition {
-      age            = 14
-      matches_prefix = ["status/"]
-    }
-  }
-
   depends_on = [google_project_service.required]
 }
 

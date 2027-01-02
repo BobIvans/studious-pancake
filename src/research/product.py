@@ -466,6 +466,203 @@ class RevenueAttributionLedger:
         }
 
 
+
+class ComputePaymentMatchStatus(StrEnum):
+    """Untrusted observation result; no status here settles funds or issues credits."""
+
+    AWAITING_OBSERVATION = "awaiting_observation"
+    MATCH_UNATTESTED = "match_unattested"
+    MISMATCH = "mismatch"
+    EXPIRED = "expired"
+
+
+@dataclass(frozen=True, slots=True)
+class ComputePaymentIntent:
+    """Expected payment fields created by the upstream billing control plane.
+
+    This is a read-only research projection. It is not a wallet request, invoice
+    issuer, checkout session or customer-balance authority.
+    """
+
+    intent_id: str
+    customer_ref: str
+    chain_id: str
+    asset_id: str
+    recipient_ref: str
+    amount_base_units: int
+    reference: str
+    expires_at_ns: int
+
+    def __post_init__(self) -> None:
+        for field_name in (
+            "intent_id", "customer_ref", "chain_id", "asset_id",
+            "recipient_ref", "reference",
+        ):
+            require_id(getattr(self, field_name), field_name)
+        require_positive(self.amount_base_units, "amount_base_units")
+        require_positive(self.expires_at_ns, "expires_at_ns")
+
+
+@dataclass(frozen=True, slots=True)
+class ObservedComputePayment:
+    """Caller-supplied payment observation; all source claims remain untrusted."""
+
+    observation_id: str
+    tx_signature: str
+    chain_id: str
+    asset_id: str
+    recipient_ref: str
+    amount_base_units: int
+    reference: str
+    source_provider_id: str
+    source_response_sha256: str
+    observed_at_ns: int
+    claimed_finality: str = "unknown"
+
+    def __post_init__(self) -> None:
+        for field_name in (
+            "observation_id", "tx_signature", "chain_id", "asset_id",
+            "recipient_ref", "reference", "source_provider_id",
+        ):
+            require_id(getattr(self, field_name), field_name)
+        require_positive(self.amount_base_units, "amount_base_units")
+        require_sha256(self.source_response_sha256, "source_response_sha256")
+        require_positive(self.observed_at_ns, "observed_at_ns")
+        if self.claimed_finality not in {
+            "unknown", "processed", "confirmed", "finalized", "failed"
+        }:
+            raise ValueError("claimed_finality must be a known observation label")
+
+
+@dataclass(frozen=True, slots=True)
+class ComputePaymentMatchDecision:
+    """Pure field-comparison receipt; explicitly not settlement evidence."""
+
+    status: ComputePaymentMatchStatus
+    intent_id: str
+    observation_id: str | None
+    tx_signature: str | None
+    mismatch_fields: tuple[str, ...]
+    intent_digest: str
+    observation_digest: str | None
+    decision_digest: str
+    rpc_fetch_performed: bool = False
+    signature_verified: bool = False
+    finality_verified: bool = False
+    credits_issued: bool = False
+    revenue_recognized: bool = False
+    settlement_authority: bool = False
+
+    def __post_init__(self) -> None:
+        if (
+            self.rpc_fetch_performed
+            or self.signature_verified
+            or self.finality_verified
+            or self.credits_issued
+            or self.revenue_recognized
+            or self.settlement_authority
+        ):
+            raise ValueError("offline payment match cannot grant settlement or credit authority")
+        if self.status is ComputePaymentMatchStatus.MATCH_UNATTESTED and self.mismatch_fields:
+            raise ValueError("matching payment decision cannot contain mismatches")
+        if self.status is ComputePaymentMatchStatus.MISMATCH and not self.mismatch_fields:
+            raise ValueError("mismatch decision must identify at least one mismatched field")
+
+
+def evaluate_compute_payment_match(
+    *,
+    intent: ComputePaymentIntent,
+    observation: ObservedComputePayment | None,
+    now_ns: int,
+) -> ComputePaymentMatchDecision:
+    """Compare exact payment fields without verifying a network transaction.
+
+    A caller may provide a claim that the payment is finalized. This function
+    deliberately does not trust that claim: matching fields result only in
+    MATCH_UNATTESTED. An RPC verifier, finality/quorum policy, idempotent billing
+    ledger and credit issuer must remain separate, explicit Miniature authorities.
+    """
+
+    require_positive(now_ns, "now_ns")
+    intent_payload = asdict(intent)
+    intent_digest = hash_json("agg14/compute-payment-intent/v1", intent_payload)
+
+    if observation is None:
+        status = ComputePaymentMatchStatus.AWAITING_OBSERVATION
+        body: dict[str, object] = {
+            "status": status.value,
+            "intent_digest": intent_digest,
+            "observation_digest": None,
+            "mismatch_fields": [],
+        }
+        return ComputePaymentMatchDecision(
+            status=status,
+            intent_id=intent.intent_id,
+            observation_id=None,
+            tx_signature=None,
+            mismatch_fields=(),
+            intent_digest=intent_digest,
+            observation_digest=None,
+            decision_digest=hash_json("agg14/compute-payment-match/v1", body),
+        )
+
+    observation_payload = asdict(observation)
+    observation_digest = hash_json(
+        "agg14/compute-payment-observation/v1", observation_payload
+    )
+
+    if now_ns >= intent.expires_at_ns or observation.observed_at_ns >= intent.expires_at_ns:
+        status = ComputePaymentMatchStatus.EXPIRED
+        mismatches: tuple[str, ...] = ()
+    else:
+        expected = {
+            "chain_id": intent.chain_id,
+            "asset_id": intent.asset_id,
+            "recipient_ref": intent.recipient_ref,
+            "amount_base_units": intent.amount_base_units,
+            "reference": intent.reference,
+        }
+        actual = {
+            "chain_id": observation.chain_id,
+            "asset_id": observation.asset_id,
+            "recipient_ref": observation.recipient_ref,
+            "amount_base_units": observation.amount_base_units,
+            "reference": observation.reference,
+        }
+        mismatch_fields = [
+            field_name
+            for field_name, expected_value in expected.items()
+            if actual[field_name] != expected_value
+        ]
+        if observation.observed_at_ns > now_ns:
+            mismatch_fields.append("observed_at_ns")
+        if observation.claimed_finality == "failed":
+            mismatch_fields.append("claimed_finality")
+        mismatches = tuple(mismatch_fields)
+        status = (
+            ComputePaymentMatchStatus.MISMATCH
+            if mismatches
+            else ComputePaymentMatchStatus.MATCH_UNATTESTED
+        )
+
+    decision_body: dict[str, object] = {
+        "status": status.value,
+        "intent_digest": intent_digest,
+        "observation_digest": observation_digest,
+        "mismatch_fields": list(mismatches),
+    }
+    return ComputePaymentMatchDecision(
+        status=status,
+        intent_id=intent.intent_id,
+        observation_id=observation.observation_id,
+        tx_signature=observation.tx_signature,
+        mismatch_fields=mismatches,
+        intent_digest=intent_digest,
+        observation_digest=observation_digest,
+        decision_digest=hash_json("agg14/compute-payment-match/v1", decision_body),
+    )
+
+
 __all__ = [
     "ApplicationOrDisclosureReceipt",
     "CashState",

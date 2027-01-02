@@ -317,7 +317,7 @@ def once() -> int:
         return 0
     except AgentError as exc:
         last_error = str(exc).split(":", 1)[0]
-        publish_status(bucket, release_id=release_id, image_uri=current_image,
+        publish_status(status_bucket, release_id=release_id, image_uri=current_image,
                        container_state=container_health("flashloan-bot"), last_error=last_error)
         print(last_error, file=sys.stderr)
         return 1

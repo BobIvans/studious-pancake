@@ -11,8 +11,7 @@ import logging
 import os
 from typing import List, Dict, Set
 from datetime import datetime, timedelta
-import orjson
-
+from src import json_compat as orjson
 logger = logging.getLogger(__name__)
 
 class DexScreenerClient:

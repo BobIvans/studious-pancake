@@ -1,7 +1,7 @@
 """Data Aggregator for Flash Loan Bot - Unified Event Logging and Analytics."""
 
 import sqlite3
-import orjson
+from src import json_compat as orjson
 import asyncio
 import time
 import os

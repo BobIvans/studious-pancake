@@ -1,0 +1,12 @@
+{
+  "schema_version": "dependency-audit-policy.v1",
+  "exceptions": [
+    {
+      "package": "pillow",
+      "version": "13.0.0",
+      "advisory_id": "GHSA-rr9w-vmjp-9cg9",
+      "expires_on": "2027-01-09",
+      "reason": "The advisory has no published fixed version at audit time. Pillow 13.1.0 is scheduled for 2027-01-02 and maintainers confirmed this fix will be included; this temporary exception expires after one week and only applies while pip-audit reports no fix_versions."
+    }
+  ]
+}

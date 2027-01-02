@@ -8,7 +8,7 @@ import logging
 import random
 import base58
 import base64
-import orjson
+from src import json_compat as orjson
 import time
 import hashlib
 import os

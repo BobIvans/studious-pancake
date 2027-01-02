@@ -9,7 +9,7 @@ import time
 from typing import Any, Dict, Optional
 import aiohttp
 import socket
-import orjson
+from src import json_compat as orjson
 from solders.transaction import VersionedTransaction
 from aiolimiter import AsyncLimiter
 

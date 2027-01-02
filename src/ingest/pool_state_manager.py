@@ -14,7 +14,7 @@ from typing import Any, Callable, Dict, List, Optional
 from decimal import Decimal
 
 import aiohttp
-import orjson
+from src import json_compat as orjson
 from aiohttp.resolver import AbstractResolver
 from solders.pubkey import Pubkey
 

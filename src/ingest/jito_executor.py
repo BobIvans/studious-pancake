@@ -530,7 +530,7 @@ class JitoExecutor:
             request_headers["x-jito-auth"] = str(auth_key)
         
         try:
-            import orjson
+            from src import json_compat as orjson
             raw_body = orjson.dumps(payload)
             request_headers["Content-Length"] = str(len(raw_body))
             

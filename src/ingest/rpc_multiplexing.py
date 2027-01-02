@@ -5,7 +5,7 @@ import asyncio
 import logging
 import time
 import aiohttp
-import orjson
+from src import json_compat as orjson
 import requests
 from typing import List, Dict, Any, Optional, Set, TYPE_CHECKING
 import random

@@ -4,7 +4,7 @@ Hermes WebSocket integration for price feeds with on-chain RPC fallback.
 """
 
 import asyncio
-import orjson
+from src import json_compat as orjson
 import logging
 import socket
 from typing import Dict, Optional, Any

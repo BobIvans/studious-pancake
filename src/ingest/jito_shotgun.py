@@ -225,7 +225,7 @@ class JitoShotgun:
 
             # Phase 14: Conditional Auth Headers (Jito vs bloXroute)
             headers = {"Content-Type": "application/json"}
-            import orjson
+            from src import json_compat as orjson
             raw_body = orjson.dumps(payload)
             # Phase 22: Explicit Content-Length prevents HTTP 411 Length Required from strict CDN/WAF
             headers["Content-Length"] = str(len(raw_body))

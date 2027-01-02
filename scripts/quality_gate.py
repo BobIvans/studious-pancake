@@ -98,20 +98,7 @@ def main() -> int:
     )
 
     if args.with_dependency_audit:
-        _run(
-            [
-                sys.executable,
-                "-m",
-                "pip_audit",
-                "-r",
-                "requirements.lock",
-                "-r",
-                "requirements-dev.lock",
-                "--strict",
-                "--progress-spinner",
-                "off",
-            ]
-        )
+        _run([sys.executable, "scripts/run_dependency_audit.py"])
 
     print("\nPR-024/PR-025 quality gates passed.")
     return 0

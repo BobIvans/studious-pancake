@@ -17,7 +17,7 @@ import hashlib
 import json
 import subprocess
 from dataclasses import asdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import httpx
@@ -212,8 +212,8 @@ def _plan_for(tmp_path: Path, source_config: Path, rpc) -> Path:
         schema_version="prequal.campaign-start-envelope.v1",
         environment="research",
         key_id="cam04-e2e-key-1",
-        issued_at=datetime(2026, 11, 1, tzinfo=timezone.utc),
-        expires_at=datetime(2027, 1, 1, tzinfo=timezone.utc),
+        issued_at=NOW - timedelta(minutes=1),
+        expires_at=NOW + timedelta(days=1),
         payload_sha256=hashlib.sha256(signable_payload_bytes(payload)).hexdigest(),
         signature_base58=_sign(_keypair(), b"placeholder"),
     )
@@ -277,8 +277,8 @@ def _registry() -> TrustAnchorRegistry:
         usages=(TrustUsage.OPERATOR_APPROVAL,),
         issuer="cam04-e2e",
         environment="research",
-        valid_from=datetime(2026, 10, 1, tzinfo=timezone.utc),
-        valid_until=datetime(2027, 6, 1, tzinfo=timezone.utc),
+        valid_from=NOW - timedelta(days=1),
+        valid_until=NOW + timedelta(days=365),
         state=TrustAnchorState.ACTIVE,
     )
     return TrustAnchorRegistry((anchor,), generation="e2e-gen-1")

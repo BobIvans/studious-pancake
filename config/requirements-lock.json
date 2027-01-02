@@ -4,7 +4,7 @@
       "extras": [
         "analytics"
       ],
-      "sha256": "9cf1934c3e8b00f23559d055fe5b9ef47ff67d686ba5e45fdf89fb2bd51797ea"
+      "sha256": "0892cb08196bc48f82927c03f7cfa1e2f3692300c5ddf91c76cd3b4213f809b7"
     },
     "requirements-dev.txt": {
       "extras": [
@@ -12,11 +12,11 @@
         "service",
         "dev"
       ],
-      "sha256": "079bd45a99de8c146f64e78ff309c0e7d1b9fc96e85b0e28d3388f211b4c1672"
+      "sha256": "780ff01892deec3ec3e68b6d651bf837b33b16f2c04f47cc5bdff5d15a2e0af9"
     },
     "requirements.txt": {
       "extras": [],
-      "sha256": "f5f09c583afe7f988f09125a1d4b2b3076f3c3bbf416d46e30dc3c069011891c"
+      "sha256": "a17d3cbb579511560a2bb70c7bd15ca4be7ea7289b0f8f9e8181344ec6df6654"
     }
   },
   "platforms": [
@@ -26,10 +26,10 @@
   "python": "3.13",
   "resolved_locks": {
     "requirements-dev.lock": {
-      "sha256": "b7249504334304da166483bbec3b4c20255814b1f7d1e06ca21880e0c2c29023"
+      "sha256": "0f9b91d475c14ff1b0c6297eb17537c4b23fd8564d2b371f5bf87156bb9a8ba6"
     },
     "requirements.lock": {
-      "sha256": "6e77c8b1d8fd8e2a8e0018d4b0595c5ead9ad926f17579f974c633d57603339d"
+      "sha256": "c0f63fcaccbb16c33efd3f951264656f42f277bf3024086970cde24884bcb6f1"
     }
   },
   "resolver": {

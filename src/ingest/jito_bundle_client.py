@@ -282,7 +282,7 @@ class JitoBundleClient:
         if not self.session:
             return {"success": False, "error": "No session"}
         try:
-            import orjson
+            from src import json_compat as orjson
             raw_body = orjson.dumps(payload)
             headers = {"Content-Type": "application/json"}
             # Phase 22: Explicit Content-Length prevents HTTP 411 Length Required from strict CDN/WAF

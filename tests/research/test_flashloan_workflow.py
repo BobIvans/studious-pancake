@@ -214,3 +214,59 @@ def test_duplicate_stage_receipt_invalidates_that_stage_and_downstream():
     assert "source_dossier" in decision.blocked_stages
     assert "identity_state" in decision.blocked_stages
     assert decision.accepted_stages == ()
+
+def test_rejected_stage_preserves_rejected_workflow_status():
+    items = list(receipts())
+    items[2] = replace(
+        items[2],
+        outcome=StageOutcome.REJECTED,
+        artifact_hashes=(),
+        blocker_codes=("CAPITAL_CAPACITY_UNPROVEN",),
+    )
+    decision = evaluate_research_workflow(task(), items, now=NOW)
+    assert decision.status is WorkflowStatus.REJECTED
+    assert "STAGE_REJECTED:capital_evidence" in decision.blocker_codes
+    assert "builder_conformance" in decision.blocked_stages
+    assert decision.execution_authority == "NONE"
+    assert decision.live_enabled is False
+    assert decision.sign_enabled is False
+    assert decision.send_enabled is False
+
+
+@pytest.mark.parametrize(
+    "field, value",
+    [
+        ("source_allowlist", "jupiter"),
+        ("source_allowlist", ["jupiter", []]),
+        ("capability_allowlist", "market_read"),
+    ],
+)
+def test_task_allowlists_reject_strings_and_unhashable_values(field, value):
+    with pytest.raises(ResearchWorkflowError, match="INVALID"):
+        task(**{field: value})
+
+
+@pytest.mark.parametrize(
+    "field, value",
+    [
+        ("source_ids", "jupiter"),
+        ("source_ids", ("jupiter", [])),
+        ("artifact_hashes", (HASH, [])),
+        ("blocker_codes", ("BLOCKED", [])),
+    ],
+)
+def test_receipt_sequences_reject_strings_and_unhashable_values(field, value):
+    options = {
+        "stage": "source_dossier",
+        "outcome": StageOutcome.ACCEPTED,
+        "producer_commit_sha": SOURCE_SHA,
+        "recorded_at": NOW,
+        "source_ids": ("jupiter",),
+        "artifact_hashes": (HASH,),
+        "compute_units": 1,
+        "external_calls": 0,
+    }
+    options[field] = value
+    with pytest.raises(ResearchWorkflowError, match="INVALID"):
+        ResearchStageReceipt(**options)
+

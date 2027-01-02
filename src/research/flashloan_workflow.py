@@ -91,6 +91,8 @@ def _require_digest(value: object, field: str, *, length: int) -> str:
 
 
 def _unique(values: Sequence[str], field: str) -> tuple[str, ...]:
+    if isinstance(values, (str, bytes, bytearray)):
+        raise ResearchWorkflowError(f"{field}_INVALID")
     try:
         result = tuple(values)
     except TypeError as exc:
@@ -355,6 +357,7 @@ def evaluate_research_workflow(
 
     prior_ok = task_window_valid and budget_valid and not duplicate_stages
     paper_no_trade = False
+    stage_rejected = False
     last_recorded_at = task.created_at
 
     for stage in STAGE_ORDER:
@@ -407,6 +410,7 @@ def evaluate_research_workflow(
         else:
             blocked.append(stage)
             if receipt.outcome is StageOutcome.REJECTED:
+                stage_rejected = True
                 blockers.extend(receipt.blocker_codes)
                 blockers.append(f"STAGE_REJECTED:{stage}")
             elif receipt.outcome in {StageOutcome.BLOCKED, StageOutcome.UNKNOWN}:
@@ -422,7 +426,9 @@ def evaluate_research_workflow(
         if not reviewer.independent_review or not reviewer.reviewer_commit_sha:
             blockers.append("INDEPENDENT_EVALUATION_NOT_PROVEN")
 
-    if blockers:
+    if stage_rejected:
+        status = WorkflowStatus.REJECTED
+    elif blockers:
         status = WorkflowStatus.BLOCKED
     elif paper_no_trade:
         status = WorkflowStatus.NO_TRADE

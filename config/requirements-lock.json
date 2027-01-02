@@ -26,7 +26,7 @@
   "python": "3.13",
   "resolved_locks": {
     "requirements-dev.lock": {
-      "sha256": "b7249504334304da166483bbec3b4c20255814b1f7d1e06ca21880e0c2c29023"
+      "sha256": "0f9b91d475c14ff1b0c6297eb17537c4b23fd8564d2b371f5bf87156bb9a8ba6"
     },
     "requirements.lock": {
       "sha256": "c0f63fcaccbb16c33efd3f951264656f42f277bf3024086970cde24884bcb6f1"

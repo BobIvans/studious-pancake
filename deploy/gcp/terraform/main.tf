@@ -1,5 +1,5 @@
 locals {
-  required_services   = toset([
+  required_services = toset([
     "artifactregistry.googleapis.com",
     "cloudresourcemanager.googleapis.com",
     "compute.googleapis.com",
@@ -21,7 +21,7 @@ data "google_project" "current" {
 }
 
 resource "google_project_service" "required" {
-  for_each           = local.required_services
+  for_each = local.required_services
 
   project            = var.project_id
   service            = each.value
@@ -69,10 +69,10 @@ resource "google_compute_router_nat" "runtime" {
 }
 
 resource "google_compute_firewall" "iap_ssh" {
-  name          = "studious-pancake-iap-ssh"
-  network       = google_compute_network.runtime.name
-  direction     = "INGRESS"
-  priority      = 1000
+  name      = "studious-pancake-iap-ssh"
+  network   = google_compute_network.runtime.name
+  direction = "INGRESS"
+  priority  = 1000
 
   source_ranges = ["35.235.240.0/20"]
   target_tags   = ["studious-pancake-vps"]
@@ -90,7 +90,7 @@ resource "google_artifact_registry_repository" "runtime" {
   format        = "DOCKER"
   labels        = var.labels
 
-  depends_on    = [google_project_service.required]
+  depends_on = [google_project_service.required]
 }
 
 resource "google_storage_bucket" "releases" {
@@ -128,7 +128,7 @@ resource "google_storage_bucket" "releases" {
     }
   }
 
-  depends_on                  = [google_project_service.required]
+  depends_on = [google_project_service.required]
 }
 
 resource "google_service_account" "runtime" {
@@ -195,12 +195,12 @@ resource "google_iam_workload_identity_pool_provider" "github_deploy" {
   workload_identity_pool_provider_id = "studious-main-release"
   display_name                       = "Studious main release workflow"
 
-  attribute_mapping                  = {
+  attribute_mapping = {
     "google.subject"          = "assertion.sub"
     "attribute.repository_id" = "assertion.repository_id"
   }
 
-  attribute_condition                = "assertion.repository_id == '${var.github_repository_id}' && assertion.repository_owner_id == '${var.github_owner_id}' && assertion.ref == 'refs/heads/main' && assertion.workflow_ref == '${var.github_repository}/.github/workflows/gcp-build-deploy.yml@refs/heads/main' && assertion.event_name == 'workflow_dispatch'"
+  attribute_condition = "assertion.repository_id == '${var.github_repository_id}' && assertion.repository_owner_id == '${var.github_owner_id}' && assertion.ref == 'refs/heads/main' && assertion.workflow_ref == '${var.github_repository}/.github/workflows/gcp-build-deploy.yml@refs/heads/main' && assertion.event_name == 'workflow_dispatch'"
 
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"
@@ -277,7 +277,7 @@ resource "google_compute_instance" "runtime" {
     enable_integrity_monitoring = true
   }
 
-  metadata                  = {
+  metadata = {
     "enable-oslogin"         = "TRUE"
     "block-project-ssh-keys" = "TRUE"
     "project-id"             = var.project_id
@@ -285,11 +285,13 @@ resource "google_compute_instance" "runtime" {
     "artifact-repository"    = google_artifact_registry_repository.runtime.repository_id
     "release-bucket"         = google_storage_bucket.releases.name
     "release-agent-script"   = file("${path.module}/../bootstrap/release_agent.py")
+    "apparmor-profile"       = file("${path.module}/../../production/apparmor-flashloan-bot")
+    "seccomp-profile"        = file("${path.module}/../../production/seccomp-runtime.json")
   }
 
-  metadata_startup_script   = file("${path.module}/../bootstrap/startup.sh")
+  metadata_startup_script = file("${path.module}/../bootstrap/startup.sh")
 
-  depends_on                = [
+  depends_on = [
     google_compute_router_nat.runtime,
     google_compute_firewall.iap_ssh,
     google_artifact_registry_repository_iam_member.runtime_reader,

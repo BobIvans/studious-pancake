@@ -224,12 +224,12 @@ resource "google_iam_workload_identity_pool_provider" "github_chatops" {
   workload_identity_pool_provider_id = "studious-owner-issues"
   display_name                       = "Studious owner-only issue workflow"
 
-  attribute_mapping                  = {
+  attribute_mapping = {
     "google.subject"          = "assertion.sub"
     "attribute.repository_id" = "assertion.repository_id"
   }
 
-  attribute_condition                = "assertion.repository_id == '${var.github_repository_id}' && assertion.repository_owner_id == '${var.github_owner_id}' && assertion.actor_id == '${var.github_owner_id}' && assertion.ref == 'refs/heads/main' && assertion.workflow_ref == '${var.github_repository}/.github/workflows/gcp-chatops.yml@refs/heads/main' && assertion.event_name == 'issues'"
+  attribute_condition = "assertion.repository_id == '${var.github_repository_id}' && assertion.repository_owner_id == '${var.github_owner_id}' && assertion.actor_id == '${var.github_owner_id}' && assertion.ref == 'refs/heads/main' && assertion.workflow_ref == '${var.github_repository}/.github/workflows/gcp-chatops.yml@refs/heads/main' && assertion.event_name == 'issues'"
 
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"
@@ -285,6 +285,8 @@ resource "google_compute_instance" "runtime" {
     "artifact-repository"    = google_artifact_registry_repository.runtime.repository_id
     "release-bucket"         = google_storage_bucket.releases.name
     "release-agent-script"   = file("${path.module}/../bootstrap/release_agent.py")
+    "apparmor-profile"       = file("${path.module}/../../production/apparmor-flashloan-bot")
+    "seccomp-profile"        = file("${path.module}/../../production/seccomp-runtime.json")
     "apparmor-profile"       = file("${path.module}/../../production/apparmor-flashloan-bot")
     "seccomp-profile"        = file("${path.module}/../../production/seccomp-runtime.json")
   }

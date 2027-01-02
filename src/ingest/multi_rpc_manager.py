@@ -7,7 +7,7 @@ latency in arbitrage scenarios.
 """
 
 import asyncio
-import orjson
+from src import json_compat as orjson
 import logging
 import socket
 import time

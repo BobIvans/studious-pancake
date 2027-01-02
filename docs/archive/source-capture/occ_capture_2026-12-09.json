@@ -1,0 +1,56 @@
+{
+  "schema_version": "miniature.source-capture-receipt.v1",
+  "source_id": "SRC-OCC-2026-12-09-001",
+  "source_kind": "USER_SUPPLIED_CHAT_EXPORT",
+  "provider": "ChatGPT",
+  "captured_at": "2026-12-09T11:37:52.343Z",
+  "capture_method": "OCC_CAPTURE_V3_SINGLE_TOP_TO_BOTTOM_SCAN",
+  "capture_status": "DOM_CAPTURE_UNVERIFIED",
+  "reported_message_count": 1634,
+  "file_name": "occ_full_page_2026-12-09-11-37-56.txt",
+  "file_bytes": 291172,
+  "file_lines": 4952,
+  "sha256": "f91ba88fb9a0a2e2b817d5ddcb9f0f4cd77416c9db003c0ef4e0418167d04efb",
+  "coverage": {
+    "top_stable": true,
+    "bottom_stable": true,
+    "verification_stable": true,
+    "expanded_controls": 0,
+    "history_loads": 0,
+    "unresolved_controls": 0,
+    "message_containers_recognized": false,
+    "page_changed_during_capture": true,
+    "collapsed_content_possible": true,
+    "message_identity_verified": false,
+    "message_order_conflicts_observed": true,
+    "server_side_history_completeness_verified": false,
+    "coverage_status": "PARTIAL_UNVERIFIED"
+  },
+  "privacy": {
+    "raw_chat_url_published": false,
+    "raw_transcript_embedded_in_public_repository": false,
+    "raw_archive_location": "PRIVATE_USER_CONTROLLED_ARCHIVE_PENDING",
+    "agent_access_to_raw_archive": "NOT_GRANTED_BY_THIS_MANIFEST",
+    "public_projection_allowed": true
+  },
+  "limitations": [
+    "This receipt fingerprints the exact user-supplied upload; it does not prove that the export contains all server-side messages.",
+    "The captured source contains a private ChatGPT conversation locator. That locator is deliberately not copied into public Git.",
+    "A public SHA-256 receipt cannot provide future agents access to the private original.",
+    "The source text must be imported into an authorized private archive/object store before agents can retrieve raw spans.",
+    "Derived summaries, intent frames and task links must retain source-span references and must not overwrite the original."
+  ],
+  "related_design": [
+    "docs/intelligence/MINIAIOS_CROSS_REPO_INTENT_DELTA_AND_CONTEXT_CAPSULE_CONTRACT_2026-12-09.md",
+    "docs/intelligence/UNIVERSAL_GOAL_EVALUATOR_AND_SOTA_BENCHMARK_PROTOCOL_2026-12-09.md",
+    "docs/product/MINIAI_POCKET_REWARDS_RESIDENTIAL_BANDWIDTH_POLICY_2026-12-09.md"
+  ],
+  "repository_fallback_evidence": {
+    "repository": "BobIvans/studious-pancake",
+    "main_sha": "d0f4f61e09229b774e6db67273b624fce404dd93",
+    "tree_sha": "5363234d26589364c12153747289bd209a1b1bf6",
+    "repo_intel_mcp_connected_in_this_chat": false,
+    "repo_intel_current_graph_build_verified": false,
+    "note": "GitHub source fallback used. No RepoIntel MCP tools were exposed in the ChatGPT conversation."
+  }
+}

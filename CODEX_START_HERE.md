@@ -49,3 +49,15 @@ For Codex CLI, GLM-5.3-Flash and other coding agents:
 R-04 selector → R-05 complete unsigned transaction/PTB simulation → R-06 paper qualification remain gated by exact quotes, relevant effective capital capacity, matching builder conformance, complete same-state simulation and QPR readiness.
 
 Keep the research universe broad, while separating LOCAL_ATOMIC, CONDITIONAL_HYPEREDGE, HEDGED_NON_ATOMIC, SIGNAL_ONLY and EXCLUDED classes. Robinhood Stock Tokens and tokenized equities remain excluded. No private keys, accounts/ATAs/obligations creation, signing, sending, borrowing, spending, deployments, provider enabling or production promotion. Live stays hard-denied.
+
+
+## MiniAIOS / cross-repository intelligence design — 2026-12-09
+
+For MiniAIOS, Intent Delta, context capsules, task planning and universal evaluation, read:
+- docs/intelligence/MINIAIOS_START_HERE_2026-12-09.md
+- docs/intelligence/MINIAIOS_CROSS_REPO_INTENT_DELTA_AND_CONTEXT_CAPSULE_CONTRACT_2026-12-09.md
+- docs/intelligence/UNIVERSAL_GOAL_EVALUATOR_AND_SOTA_BENCHMARK_PROTOCOL_2026-12-09.md
+- docs/product/MINIAI_POCKET_REWARDS_RESIDENTIAL_BANDWIDTH_POLICY_2026-12-09.md
+- docs/archive/source-capture/occ_capture_2026-12-09.json
+
+Do not create a duplicate repository graph, task ledger, scheduler or memory store. Studious is the read-only intelligence/capsule producer; Miniature is the context consumer and execution/evaluation owner. See the documents for the verified SHA, graph/MCP branch-only status, capture limitations and privacy controls.

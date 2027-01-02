@@ -71,3 +71,9 @@ variable "labels" {
     managed_by  = "terraform"
   }
 }
+
+variable "status_bucket_name" {
+  description = "Optional globally unique GCS bucket name for sanitized VM heartbeat only."
+  type        = string
+  default     = ""
+}

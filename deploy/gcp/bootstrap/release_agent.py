@@ -291,6 +291,7 @@ def once() -> int:
     region = required_env("GCP_REGION")
     repository = required_env("GCP_ARTIFACT_REPOSITORY")
     bucket = required_env("GCP_RELEASE_BUCKET")
+    status_bucket = required_env("GCP_STATUS_BUCKET")
     state_file = Path("/var/lib/studious-pancake-release-agent/current-image")
     current_image = state_file.read_text(encoding="utf-8").strip() if state_file.exists() else ""
     release_id = "none"
@@ -311,7 +312,7 @@ def once() -> int:
                 deploy(image_uri, state_file)
                 current_image = image_uri
         container = container_health("flashloan-bot")
-        publish_status(bucket, release_id=release_id, image_uri=current_image,
+        publish_status(status_bucket, release_id=release_id, image_uri=current_image,
                        container_state=container, last_error=None)
         return 0
     except AgentError as exc:

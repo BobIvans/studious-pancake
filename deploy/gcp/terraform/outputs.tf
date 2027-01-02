@@ -47,3 +47,8 @@ output "chatops_service_account" {
   value       = google_service_account.github_chatops.email
   description = "Set as the GCP_CHATOPS_SERVICE_ACCOUNT GitHub Actions variable."
 }
+
+output "status_bucket" {
+  value       = google_storage_bucket.status.name
+  description = "Separate private bucket for sanitized VPS status heartbeats."
+}

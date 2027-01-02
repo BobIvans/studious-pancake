@@ -30,6 +30,10 @@ def main() -> int:
         "separate deploy/chatops identities": (
             "studious-gha-publisher" in main_tf and "studious-gha-chatops" in main_tf
         ),
+        "release and status buckets are distinct": (
+            "google_storage_bucket.releases.name" in main_tf
+            and "google_storage_bucket.status.name" in main_tf
+        ),
         "issuer condition pins exact workflows": (
             "gcp-build-deploy.yml@refs/heads/main" in main_tf
             and "gcp-chatops.yml@refs/heads/main" in main_tf

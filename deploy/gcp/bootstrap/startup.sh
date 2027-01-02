@@ -11,6 +11,7 @@ PROJECT_ID="$(meta project-id)"
 REGION="$(meta region)"
 REPOSITORY="$(meta artifact-repository)"
 RELEASE_BUCKET="$(meta release-bucket)"
+STATUS_BUCKET="$(meta status-bucket)"
 APPARMOR_PROFILE="$(meta apparmor-profile)"
 SECCOMP_PROFILE="$(meta seccomp-profile)"
 
@@ -52,6 +53,7 @@ GCP_PROJECT_ID=${PROJECT_ID}
 GCP_REGION=${REGION}
 GCP_ARTIFACT_REPOSITORY=${REPOSITORY}
 GCP_RELEASE_BUCKET=${RELEASE_BUCKET}
+GCP_STATUS_BUCKET=${STATUS_BUCKET}
 EOF
 chmod 0640 /etc/default/studious-pancake-release-agent
 

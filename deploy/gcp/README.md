@@ -46,6 +46,7 @@ After Terraform apply, configure these non-secret Actions variables from Terrafo
 - `GCP_REGION`
 - `GCP_ARTIFACT_REPOSITORY`
 - `GCP_RELEASE_BUCKET`
+- `GCP_STATUS_BUCKET`
 - `GCP_DEPLOY_WIF_PROVIDER`
 - `GCP_DEPLOY_SERVICE_ACCOUNT`
 - `GCP_CHATOPS_WIF_PROVIDER`
@@ -60,7 +61,7 @@ Create a protected GitHub Environment named `gcp-staging` and require a human re
 - Firewall allowing SSH only from the Google IAP TCP forwarding range.
 - One Debian 12 E2-medium VM with no external IP, OS Login and Shielded VM settings.
 - Docker, Google Cloud CLI and a systemd pull-based release agent.
-- Docker Artifact Registry repository and a private GCS release/status bucket.
+- Docker Artifact Registry repository and a separate private GCS release-manifest and status-heartbeat buckets.
 - Separate runtime, GitHub publisher and read-only ChatOps service accounts.
 - Separate GitHub OIDC Workload Identity Federation pools/providers for the release workflow and the issue-triggered read-only ChatOps workflow.
 

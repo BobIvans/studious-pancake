@@ -12,6 +12,7 @@ locals {
   ])
 
   release_bucket_name = var.release_bucket_name != "" ? var.release_bucket_name : "${var.project_id}-studious-releases"
+  status_bucket_name  = var.status_bucket_name != "" ? var.status_bucket_name : "${var.project_id}-studious-status"
   artifact_repository = "studious-pancake"
   vm_name             = "studious-pancake-vps"
 }
@@ -131,19 +132,44 @@ resource "google_storage_bucket" "releases" {
   depends_on = [google_project_service.required]
 }
 
+resource "google_storage_bucket" "status" {
+  name                        = local.status_bucket_name
+  location                    = var.region
+  storage_class               = "STANDARD"
+  uniform_bucket_level_access = true
+  public_access_prevention    = "enforced"
+  force_destroy               = false
+  labels                      = var.labels
+
+  lifecycle_rule {
+    action {
+      type = "Delete"
+    }
+
+    condition {
+      age = 14
+    }
+  }
+
+  depends_on = [google_project_service.required]
+}
+
 resource "google_service_account" "runtime" {
   account_id   = "studious-vps-runtime"
   display_name = "Studious Pancake VPS runtime (read release, write status)"
+  depends_on   = [google_project_service.required]
 }
 
 resource "google_service_account" "github_deploy" {
   account_id   = "studious-gha-publisher"
   display_name = "GitHub Actions image publisher (no VM login)"
+  depends_on   = [google_project_service.required]
 }
 
 resource "google_service_account" "github_chatops" {
   account_id   = "studious-gha-chatops"
   display_name = "GitHub Actions read-only ChatOps status reader"
+  depends_on   = [google_project_service.required]
 }
 
 resource "google_artifact_registry_repository_iam_member" "runtime_reader" {
@@ -167,7 +193,7 @@ resource "google_storage_bucket_iam_member" "runtime_release_reader" {
 }
 
 resource "google_storage_bucket_iam_member" "runtime_status_writer" {
-  bucket = google_storage_bucket.releases.name
+  bucket = google_storage_bucket.status.name
   role   = "roles/storage.objectCreator"
   member = "serviceAccount:${google_service_account.runtime.email}"
 }
@@ -179,7 +205,7 @@ resource "google_storage_bucket_iam_member" "github_release_writer" {
 }
 
 resource "google_storage_bucket_iam_member" "github_status_reader" {
-  bucket = google_storage_bucket.releases.name
+  bucket = google_storage_bucket.status.name
   role   = "roles/storage.objectViewer"
   member = "serviceAccount:${google_service_account.github_chatops.email}"
 }
@@ -188,6 +214,7 @@ resource "google_iam_workload_identity_pool" "github_deploy" {
   workload_identity_pool_id = "studious-github-deploy"
   display_name              = "Studious Pancake release publisher"
   description               = "Only the protected main-branch GCP release workflow."
+  depends_on                = [google_project_service.required]
 }
 
 resource "google_iam_workload_identity_pool_provider" "github_deploy" {
@@ -217,6 +244,7 @@ resource "google_iam_workload_identity_pool" "github_chatops" {
   workload_identity_pool_id = "studious-github-chatops"
   display_name              = "Studious Pancake read-only ChatOps"
   description               = "Only owner-authored issues handled by the protected ChatOps workflow."
+  depends_on                = [google_project_service.required]
 }
 
 resource "google_iam_workload_identity_pool_provider" "github_chatops" {
@@ -287,8 +315,7 @@ resource "google_compute_instance" "runtime" {
     "release-agent-script"   = file("${path.module}/../bootstrap/release_agent.py")
     "apparmor-profile"       = file("${path.module}/../../production/apparmor-flashloan-bot")
     "seccomp-profile"        = file("${path.module}/../../production/seccomp-runtime.json")
-    "apparmor-profile"       = file("${path.module}/../../production/apparmor-flashloan-bot")
-    "seccomp-profile"        = file("${path.module}/../../production/seccomp-runtime.json")
+    "status-bucket"          = google_storage_bucket.status.name
   }
 
   metadata_startup_script = file("${path.module}/../bootstrap/startup.sh")

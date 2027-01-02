@@ -1,0 +1,26 @@
+{
+  "schema_version": "krypton.chatops-actions.v1",
+  "commands": {
+    "CHECK_REPO": {
+      "description": "Run installed CLI status and capabilities against the exact GitHub event commit.",
+      "cloud_access": false,
+      "side_effects": false
+    },
+    "GET_VPS_STATUS": {
+      "description": "Read the newest sanitized VPS heartbeat from the private GCS status prefix.",
+      "cloud_access": "read-only",
+      "side_effects": false
+    }
+  },
+  "forbidden": [
+    "ARBITRARY_SHELL",
+    "DEPLOY",
+    "RUN_PAPER",
+    "SIGN",
+    "SUBMIT_TRANSACTION",
+    "BORROW",
+    "TRANSFER",
+    "CHANGE_IAM",
+    "CHANGE_BILLING"
+  ]
+}

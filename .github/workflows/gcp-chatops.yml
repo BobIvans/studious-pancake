@@ -1,0 +1,121 @@
+name: GCP ChatOps command gateway
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+  id-token: write
+
+concurrency:
+  group: gcp-chatops-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  command:
+    if: github.event.issue.user.id == 130351128 && startsWith(github.event.issue.title, '[OPS]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: "3.13"
+      - name: Validate owner, schema, command allowlist and expiry
+        id: request
+        env:
+          EVENT_FILE: ${{ github.event_path }}
+          RESULT_FILE: ${{ runner.temp }}/chatops-request.json
+        run: |
+          python scripts/validate_chatops_request.py --event-file "$EVENT_FILE" --output-file "$RESULT_FILE"
+          python - "$RESULT_FILE" "$GITHUB_OUTPUT" <<'PY'
+          import json, pathlib, sys
+          result = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          with open(sys.argv[2], "a", encoding="utf-8") as output:
+              output.write(f"valid={str(result.get('valid') is True).lower()}\n")
+              if result.get("valid") is True:
+                  output.write(f"action={result['action']}\n")
+                  output.write(f"request_id={result['request_id']}\n")
+                  output.write(f"issue_number={result['issue_number']}\n")
+              else:
+                  output.write(f"reason_code={result.get('reason_code', 'REQUEST_INVALID')}\n")
+          PY
+      - name: Install pinned Python runtime dependencies
+        if: steps.request.outputs.valid == 'true' && steps.request.outputs.action == 'CHECK_REPO'
+        run: |
+          python -m pip install --requirement requirements.txt
+          python -m pip install --no-deps .
+      - name: Check installed repository runtime
+        if: steps.request.outputs.valid == 'true' && steps.request.outputs.action == 'CHECK_REPO'
+        run: |
+          set -euo pipefail
+          flashloan-bot status --json > "$RUNNER_TEMP/repo-status.json"
+          flashloan-bot capabilities --json > "$RUNNER_TEMP/repo-capabilities.json"
+          python - "$RUNNER_TEMP/repo-status.json" "$RUNNER_TEMP/repo-capabilities.json" "$RUNNER_TEMP/chatops-result.json" <<'PY'
+          import json, pathlib, sys
+          status = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          capabilities = json.loads(pathlib.Path(sys.argv[2]).read_text())
+          live = capabilities.get("runtime_modes", {}).get("live", {})
+          assert live.get("available") is False
+          payload = {
+              "schema_version": "krypton.chatops-result.v1",
+              "action": "CHECK_REPO",
+              "source_sha": "${{ github.sha }}",
+              "product_state": status.get("product_state"),
+              "diagnostic": status.get("diagnostic"),
+              "live_available": False
+          }
+          pathlib.Path(sys.argv[3]).write_text(json.dumps(payload, sort_keys=True))
+          PY
+      - name: Authenticate read-only ChatOps identity
+        if: steps.request.outputs.valid == 'true' && steps.request.outputs.action == 'GET_VPS_STATUS'
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          workload_identity_provider: ${{ vars.GCP_CHATOPS_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_CHATOPS_SERVICE_ACCOUNT }}
+      - name: Set up Google Cloud CLI
+        if: steps.request.outputs.valid == 'true' && steps.request.outputs.action == 'GET_VPS_STATUS'
+        uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+      - name: Read and redact latest VPS heartbeat
+        if: steps.request.outputs.valid == 'true' && steps.request.outputs.action == 'GET_VPS_STATUS'
+        env:
+          GCP_STATUS_BUCKET: ${{ vars.GCP_STATUS_BUCKET }}
+        run: |
+          set -euo pipefail
+          [[ -n "$GCP_STATUS_BUCKET" ]]
+          STATUS_URI="$(gcloud storage ls "gs://${GCP_STATUS_BUCKET}/status/" | sort | tail -n 1)"
+          [[ "$STATUS_URI" == gs://*/status/* ]]
+          gcloud storage cat "$STATUS_URI" > "$RUNNER_TEMP/vps-status.json"
+          python scripts/validate_chatops_vps_status.py \
+            --input "$RUNNER_TEMP/vps-status.json" \
+            > "$RUNNER_TEMP/chatops-result.json"
+      - name: Publish safe result or rejection comment
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REQUEST_RESULT: ${{ runner.temp }}/chatops-request.json
+          RESULT_FILE: ${{ runner.temp }}/chatops-result.json
+          ACTION_OUTCOME: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python - "$REQUEST_RESULT" "$RESULT_FILE" "$ACTION_OUTCOME" "$RUN_URL" "$RUNNER_TEMP/comment.md" <<'PY'
+          import json, pathlib, sys
+          request_path, result_path, outcome, run_url, comment_path = sys.argv[1:]
+          request = json.loads(pathlib.Path(request_path).read_text()) if pathlib.Path(request_path).exists() else {"valid": False, "reason_code": "REQUEST_VALIDATION_MISSING"}
+          if request.get("valid") is not True:
+              text = f"ChatOps request rejected. Reason: {request.get('reason_code', 'REQUEST_INVALID')}."
+          elif pathlib.Path(result_path).exists():
+              result = json.loads(pathlib.Path(result_path).read_text())
+              text = json.dumps(result, indent=2, sort_keys=True)
+          else:
+              text = f"ChatOps command did not complete. Status: {outcome}. Workflow run: {run_url}"
+          pathlib.Path(comment_path).write_text(text, encoding="utf-8")
+          PY
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/issues/${ISSUE_NUMBER}/comments" \
+            -f body="$(cat "$RUNNER_TEMP/comment.md")"
